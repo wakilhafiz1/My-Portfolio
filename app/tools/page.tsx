@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { GoogleSnippetPreview } from "@/components/sections/GoogleSnippetPreview";
+import { AiSearchReadinessCheck } from "@/components/sections/AiSearchReadinessCheck";
+import { SectionLabel } from "@/components/ui";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+
+export const metadata: Metadata = {
+  title: "Free SEO & AI-Search Tools",
+  description:
+    "Interactive browser-based tools: Google SERP snippet preview with character limits and AI search readiness checklist for AEO/GEO.",
+  alternates: { canonical: "/tools" },
+  openGraph: { url: `${siteUrl}/tools` },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+    { "@type": "ListItem", position: 2, name: "Free Tools", item: `${siteUrl}/tools` },
+  ],
+};
+
+export default function ToolsPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionLabel>Free tools</SectionLabel>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Free SEO &amp; AI-search tools
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-slate-500 max-w-2xl leading-relaxed">
+            Two quick tools I use when reviewing a page. They run in your browser, nothing is stored.
+          </p>
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <GoogleSnippetPreview />
+            <AiSearchReadinessCheck />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

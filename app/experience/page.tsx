@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import { experience } from "@/lib/data";
+import { SectionLabel } from "@/components/ui";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+
+export const metadata: Metadata = {
+  title: "Experience",
+  description:
+    "Professional SEO experience of Sayed Waqilul Hafiz across ScaleUp Ads Agency, Intellec IT Ltd., and BizMappers Ltd.",
+  alternates: { canonical: "/experience" },
+  openGraph: { url: `${siteUrl}/experience` },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+    { "@type": "ListItem", position: 2, name: "Experience", item: `${siteUrl}/experience` },
+  ],
+};
+
+export default function ExperiencePage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <SectionLabel>Experience</SectionLabel>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Experience
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-slate-500 max-w-2xl leading-relaxed">
+            My path in SEO and digital marketing.
+          </p>
+
+          <div className="mt-12 relative border-l-2 border-[#E4E8F2] ml-4 sm:ml-6 pl-6 sm:pl-8 space-y-12">
+            {experience.map((job) => (
+              <div key={job.id} className="relative">
+                {/* Node indicator */}
+                <div className="absolute -left-[33px] sm:-left-[41px] top-1.5 h-4 w-4 rounded-full border-4 border-indigo-600 bg-white" />
+
+                <div className="rounded-2xl border border-[#E4E8F2] bg-white p-6 sm:p-7 shadow-xs">
+                  <span className="text-xs font-bold text-indigo-600 tracking-wide uppercase">
+                    {job.period}
+                  </span>
+                  <h2 className="mt-1 text-xl font-bold text-slate-900">
+                    {job.role}
+                  </h2>
+                  <p className="text-sm font-medium text-slate-500">
+                    {job.company}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5">
+                    {job.bullets.map((b, i) => (
+                      <li key={i} className="flex items-start text-sm text-slate-600 leading-relaxed">
+                        <span className="text-indigo-500 mr-2 font-bold">•</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

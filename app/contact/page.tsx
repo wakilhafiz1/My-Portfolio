@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/sections/ContactForm";
+import { ContactInfo } from "@/components/sections/ContactInfo";
+import { SectionLabel } from "@/components/ui";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with Sayed Waqilul Hafiz for SEO audits, consulting, technical fixes, and organic growth strategies.",
+  alternates: { canonical: "/contact" },
+  openGraph: { url: `${siteUrl}/contact` },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+    { "@type": "ListItem", position: 2, name: "Contact", item: `${siteUrl}/contact` },
+  ],
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionLabel>Contact</SectionLabel>
+          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Let&apos;s talk about your growth.
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-slate-500 max-w-2xl leading-relaxed">
+            Tell me about your website and what you want to achieve. I&apos;ll review it and come back with a clear next step.
+          </p>
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-6">
+              <ContactInfo />
+            </div>
+            <div className="lg:col-span-6 sticky top-24">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

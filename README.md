@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sayed Waqilul Hafiz — SEO Expert & Digital Marketer Portfolio
 
-## Getting Started
+A modern, production-ready, server-side rendered (SSR) personal portfolio website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 16 (App Router, Server Components by default, SSR)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4, Inter font via `next/font`
+- **Icons**: `lucide-react`
+- **Forms & Validation**: Zod
+- **Email Service**: Resend
+- **Rate Limiting**: In-memory sliding window fallback + optional Upstash Redis
+- **Security**: Honeypot bot protection, sanitization, optional Cloudflare Turnstile CAPTCHA
+
+---
+
+## 🛠️ Local Development Setup
+
+1. **Clone & Navigate:**
+   ```bash
+   cd sayed-portfolio
+   ```
+
+2. **Install Dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment Variables:**
+   Copy `.env.example` to `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Add your Resend API credentials:
+   ```env
+   RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
+   CONTACT_TO_EMAIL=waqilhafiz333@gmail.com
+   CONTACT_FROM_EMAIL=onboarding@resend.dev
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
+
+4. **Run Development Server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## ⚙️ Environment Variables Guide
+
+| Variable | Description | Required |
+| :--- | :--- | :--- |
+| `RESEND_API_KEY` | Resend API key for contact form emails | **Yes** (in production) |
+| `CONTACT_TO_EMAIL` | Destination email (default: `waqilhafiz333@gmail.com`) | **Yes** |
+| `CONTACT_FROM_EMAIL` | Verified sending sender (e.g., `contact@yourdomain.com`) | **Yes** |
+| `NEXT_PUBLIC_SITE_URL` | Canonical production site URL | **Yes** |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST URL for distributed rate limiting | *Optional* |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST Token | *Optional* |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile public site key | *Optional* |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret key | *Optional* |
+
+---
+
+## 📝 How to Add Case Studies & Blog Posts (MDX)
+
+Both **Case Studies** and the **Blog** are scaffolded using a markdown-driven architecture in `/content`. 
+By default, both sections are hidden from the navigation and sitemap to preserve crawl budget until content is created.
+
+### 1. Adding a Case Study
+Create a new file in `content/case-studies/<slug>.md` (e.g. `content/case-studies/ecommerce-organic-boost.md`):
+
+```markdown
+---
+title: "How We Increased Organic Traffic by 140% in 5 Months"
+description: "A comprehensive technical SEO audit and internal link re-architecture for a Shopify store."
+date: "March 2026"
+---
+
+## The Challenge
+Detailed breakdown of technical debt, indexing blockers, and competitor gap...
+
+## The Solution
+- Canonical fixes
+- Semantic entity markup
+- Keyword mapping
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Once saved, the `/case-studies` listing page and `/case-studies/ecommerce-organic-boost` route will automatically render and become indexed in `sitemap.xml`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Adding a Blog Post
+Create a new file in `content/blog/<slug>.md` (e.g. `content/blog/generative-engine-optimization-guide.md`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```markdown
+---
+title: "The Practical Guide to Generative Engine Optimization (GEO)"
+description: "How to structure website content to be selected and cited by AI engines like Perplexity, ChatGPT, and Google AI Overviews."
+date: "April 2026"
+---
 
-## Learn More
+## Introduction to GEO
+Writing for LLMs requires consistent entity naming, verifiable statistics...
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌐 Google Search Console Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To verify site ownership in Google Search Console:
+1. **DNS TXT Record (Recommended)**: Add the `google-site-verification=...` TXT record at your domain registrar.
+2. **HTML Tag**: Add the verification token in `app/layout.tsx` metadata:
+   ```ts
+   verification: {
+     google: "your-verification-code",
+   }
+   ```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Deploying to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the project into [Vercel](https://vercel.com/new).
+3. In **Project Settings > Environment Variables**, add:
+   - `RESEND_API_KEY`
+   - `CONTACT_TO_EMAIL`
+   - `CONTACT_FROM_EMAIL`
+   - `NEXT_PUBLIC_SITE_URL` (set to your custom domain, e.g., `https://sayedwaqil.com`)
+4. Click **Deploy**. Vercel will automatically generate preview URLs and assign your production domain.

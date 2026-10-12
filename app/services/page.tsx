@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import { Check } from "lucide-react";
+import { SectionLabel, SectionHeading, Card } from "@/components/ui";
+import { services, process as workProcess } from "@/lib/data";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import {
+  FileText, Wrench, Link2, Search, BarChart2, Sparkles,
+} from "lucide-react";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+
+export const metadata: Metadata = {
+  title: "SEO Services",
+  description:
+    "On-page SEO, technical SEO, off-page SEO, keyword research, analytics and AEO/GEO/AI search services by Sayed Waqilul Hafiz.",
+  alternates: { canonical: "/services" },
+  openGraph: { url: `${siteUrl}/services` },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+    { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}/services` },
+  ],
+};
+
+const icons: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+  onpage: FileText,
+  technical: Wrench,
+  offpage: Link2,
+  keyword: Search,
+  analytics: BarChart2,
+  ai: Sparkles,
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Page header */}
+      <section className="bg-white pt-14 pb-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionLabel>Services</SectionLabel>
+          <h1 className="mt-3 text-4xl font-extrabold text-slate-900 sm:text-5xl">
+            What I can do for you
+          </h1>
+          <p className="mt-4 text-slate-500 max-w-2xl text-base">
+            From a first audit to ongoing monthly reporting — every step of the
+            SEO workflow covered.
+          </p>
+        </div>
+      </section>
+
+      {/* Service cards */}
+      <section className="bg-white pb-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((svc) => {
+              const Icon = icons[svc.visual];
+              return (
+                <Card key={svc.id} className="flex flex-col">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 mb-4">
+                    <Icon size={20} />
+                  </div>
+                  <h2 className="text-lg font-semibold text-slate-900">{svc.title}</h2>
+                  <p className="mt-2 text-sm text-slate-500 leading-relaxed flex-1">
+                    {svc.description}
+                  </p>
+                  <ul className="mt-4 space-y-2">
+                    {svc.bullets.map((b) => (
+                      <li key={b} className="flex items-center gap-2 text-sm text-slate-600">
+                        <Check size={14} className="text-indigo-500 flex-shrink-0" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-step process */}
+      <section className="bg-slate-50 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionLabel>Process</SectionLabel>
+          <SectionHeading className="mt-2">How it works</SectionHeading>
+          <p className="mt-3 text-slate-500 text-sm">
+            A clear, repeatable framework for every project.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {workProcess.map((step) => (
+              <div key={step.step} className="relative">
+                <p className="text-4xl font-extrabold text-indigo-100">{step.step}</p>
+                <h3 className="mt-2 text-base font-semibold text-slate-900">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-slate-500 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClosingCta />
+    </>
+  );
+}

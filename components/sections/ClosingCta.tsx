@@ -1,0 +1,38 @@
+import Image from "next/image";
+import Link from "next/link";
+
+export function ClosingCta() {
+  return (
+    <section className="bg-white pb-16 sm:pb-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 border border-slate-100 px-8 py-12 text-center">
+          {/* Round avatar */}
+          <div className="mx-auto mb-5 h-16 w-16 overflow-hidden rounded-full ring-2 ring-white shadow-md">
+            <Image
+              src="/images/sayed.jpg"
+              alt="Sayed Waqilul Hafiz"
+              width={64}
+              height={64}
+              className="h-full w-full object-cover object-top"
+            />
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            Need more organic traffic?
+          </h2>
+          <p className="mt-3 text-slate-500 text-sm max-w-sm mx-auto">
+            Tell me about your website and goals. I&apos;ll get back to you with
+            a clear next step.
+          </p>
+
+          <Link
+            href="/contact"
+            className="mt-7 inline-flex items-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+          >
+            Get in touch
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
