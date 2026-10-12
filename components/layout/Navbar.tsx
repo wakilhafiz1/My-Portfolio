@@ -34,21 +34,21 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white transition-shadow duration-200 ${
+      className={`sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100/80 transition-shadow duration-200 ${
         scrolled ? "shadow-sm" : ""
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-14 items-center justify-between">
+        <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 font-semibold text-slate-900 hover:text-indigo-600 transition-colors"
+            className="flex items-center gap-2.5 font-bold text-slate-900 transition-colors"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white text-xs font-bold">
+            <span className="flex h-7.5 w-7.5 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
               SW
             </span>
-            <span className="text-sm font-semibold">{person.name}</span>
+            <span className="text-[17px] font-bold text-slate-950">{person.name}</span>
           </Link>
 
           {/* Desktop nav */}
@@ -62,16 +62,16 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-3 py-1.5 text-sm font-medium transition-colors rounded-md ${
+                  className={`relative px-3.5 py-1.5 text-[15px] font-medium transition-colors ${
                     active
-                      ? "text-indigo-600"
+                      ? "text-slate-900 font-semibold"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
                   {active && (
-                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-indigo-600 rounded-full" />
+                    <span className="absolute -bottom-1.5 left-2.5 right-2.5 h-0.5 bg-indigo-600 rounded-full" />
                   )}
                 </Link>
               );
@@ -82,7 +82,7 @@ export function Navbar() {
           <div className="hidden md:block">
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+              className="inline-flex items-center rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition-colors shadow-xs"
             >
               Hire me
             </Link>

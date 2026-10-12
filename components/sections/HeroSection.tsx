@@ -4,42 +4,45 @@ import { person } from "@/lib/data";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white pt-6 pb-16 sm:py-20 lg:py-24">
+      {/* Pastel background glow */}
+      <div className="glow-bg" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Left: text */}
           <div className="order-2 lg:order-1">
             {/* Pill */}
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-slate-50 px-3 py-1.5 border border-slate-100">
+            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)]">
               <span
-                className="h-2 w-2 rounded-full bg-emerald-500"
+                className="h-2 w-2 rounded-full bg-[#0E9F6E] shadow-[0_0_0_4px_#D3F3E6]"
                 aria-hidden="true"
               />
-              <span className="text-xs font-medium text-slate-700">
+              <span className="text-[13px] font-semibold text-slate-800">
                 {person.currentRole}
               </span>
             </div>
 
             {/* H1 */}
-            <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-slate-900 mb-6">
-              SEO that wins in Google{" "}
-              <span className="text-indigo-600">and in AI answers.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.1] tracking-tight text-slate-900 mb-6">
+              SEO that wins in<br />
+              Google <span className="hero-gradient-text">and in AI<br />answers.</span>
             </h1>
 
-            <p className="text-base text-slate-600 leading-relaxed mb-8 max-w-lg">
+            <p className="text-[17px] sm:text-[19px] text-slate-600 leading-[1.65] mb-8 max-w-xl">
               {person.heroParagraph}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+                className="inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-all hover:-translate-y-0.5"
               >
                 Work with me
               </Link>
               <Link
                 href="/experience"
-                className="inline-flex items-center text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors"
+                className="inline-flex items-center rounded-full border border-slate-200/90 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs hover:bg-slate-50 hover:border-slate-300 transition-all hover:-translate-y-0.5"
               >
                 See my experience
               </Link>
@@ -48,20 +51,21 @@ export function HeroSection() {
 
           {/* Right: photo */}
           <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div className="relative">
-              {/* Tilted gradient blob behind photo */}
+            <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[430px]">
+              {/* Soft pastel backdrop card */}
               <div
-                className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-indigo-100 via-purple-50 to-emerald-100 rotate-3 opacity-70"
+                className="absolute inset-[6%_-6%_-4%_8%] rounded-[36px] bg-gradient-to-br from-[#E4E7FB] via-[#F1E8FB] 55% to-[#DDF4E8] rotate-3"
                 aria-hidden="true"
               />
-              <div className="relative w-72 sm:w-80 lg:w-[340px] aspect-[2/3] rounded-2xl overflow-hidden shadow-lg">
+              {/* Foreground Photo Card */}
+              <div className="relative aspect-[4/5.2] w-full rounded-[30px] overflow-hidden border-[6px] border-white shadow-[0_30px_60px_rgba(11,18,32,0.14)] bg-[#E9ECF3]">
                 <Image
                   src="/images/sayed.jpg"
                   alt="Sayed Waqilul Hafiz — SEO Expert and Digital Marketer, Dhaka, Bangladesh"
                   fill
-                  sizes="(max-width: 640px) 288px, (max-width: 1024px) 320px, 340px"
+                  sizes="(max-width: 640px) 340px, 430px"
                   priority
-                  className="object-cover object-top"
+                  className="object-cover object-[50%_10%]"
                 />
               </div>
             </div>
