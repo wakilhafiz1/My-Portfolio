@@ -4,6 +4,7 @@ import Link from "next/link";
 import { person, courses, education, language, skills } from "@/lib/data";
 import { SectionLabel, SectionHeading, Chip } from "@/components/ui";
 import { GraduationCap, Award, BookOpen, Layers } from "lucide-react";
+import portraitPhoto from "@/public/images/sayed.jpg";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
 
@@ -40,7 +41,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-slate-100">
                 <Image
-                  src="/images/sayed.jpg"
+                  src={portraitPhoto}
                   alt="Sayed Waqilul Hafiz, SEO expert and digital marketer in Dhaka"
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"

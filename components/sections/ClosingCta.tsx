@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import portraitPhoto from "@/public/images/sayed.jpg";
 
 export function ClosingCta() {
   return (
@@ -9,7 +10,7 @@ export function ClosingCta() {
           {/* Round avatar */}
           <div className="mx-auto mb-5 h-16 w-16 overflow-hidden rounded-full ring-2 ring-white shadow-md">
             <Image
-              src="/images/sayed.jpg"
+              src={portraitPhoto}
               alt="Sayed Waqilul Hafiz"
               width={64}
               height={64}

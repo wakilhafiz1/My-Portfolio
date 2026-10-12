@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Mail, Copy, Check } from "lucide-react";
 import { LinkedInIcon, FacebookIcon } from "@/components/ui/SocialIcons";
 import { person } from "@/lib/data";
+import portraitPhoto from "@/public/images/sayed.jpg";
 
 export function ContactInfo() {
   const [copied, setCopied] = useState(false);
@@ -25,7 +26,7 @@ export function ContactInfo() {
       <div className="flex items-center gap-4">
         <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-full border-4 border-white shadow-md bg-slate-100">
           <Image
-            src="/images/sayed.jpg"
+            src={portraitPhoto}
             alt={person.name}
             fill
             sizes="80px"

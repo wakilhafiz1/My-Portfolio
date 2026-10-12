@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { person } from "@/lib/data";
+import portraitPhoto from "@/public/images/sayed.jpg";
 
 export function HeroSection() {
   return (
@@ -60,7 +61,7 @@ export function HeroSection() {
               {/* Foreground Photo Card */}
               <div className="relative aspect-[4/5.2] w-full rounded-[30px] overflow-hidden border-[6px] border-white shadow-[0_30px_60px_rgba(11,18,32,0.14)] bg-[#E9ECF3]">
                 <Image
-                  src="/images/sayed.jpg"
+                  src={portraitPhoto}
                   alt="Sayed Waqilul Hafiz — SEO Expert and Digital Marketer, Dhaka, Bangladesh"
                   fill
                   sizes="(max-width: 640px) 340px, 430px"
