@@ -129,7 +129,7 @@ export function ServicesGrid() {
             return (
               <div
                 key={svc.id}
-                className={`rounded-2xl border border-[#E4E8F2] transition-all hover:-translate-y-0.5 hover:border-indigo-200 ${spanClass}`}
+                className={`rounded-2xl border border-[#E4E8F2] transition-all duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg ${spanClass}`}
               >
                 {isLast ? (
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">

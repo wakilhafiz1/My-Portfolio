@@ -12,7 +12,7 @@ export function ExperienceList() {
           {experience.map((job) => (
             <div
               key={job.id}
-              className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-5 gap-1"
+              className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between py-5 px-4 -mx-4 gap-1 rounded-2xl transition-all duration-200 hover:bg-slate-50/90 hover:translate-x-1"
             >
               <div>
                 <p className="font-semibold text-slate-900">{job.role}</p>

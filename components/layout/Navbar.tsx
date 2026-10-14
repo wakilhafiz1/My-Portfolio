@@ -43,7 +43,7 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 font-bold text-slate-900 transition-colors"
+            className="flex items-center gap-2.5 font-bold text-slate-900 transition-all duration-200 hover:opacity-85 hover:-translate-y-0.5"
           >
             <span className="flex h-7.5 w-7.5 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
               SW
@@ -52,7 +52,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-1.5" aria-label="Main navigation">
             {navLinks.map((link) => {
               const active =
                 link.href === "/"
@@ -62,16 +62,16 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-3.5 py-1.5 text-[15px] font-medium transition-colors ${
+                  className={`relative rounded-full px-4 py-2 text-[15px] font-medium transition-all duration-200 ${
                     active
-                      ? "text-slate-900 font-semibold"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "text-slate-950 font-semibold bg-slate-100/90 shadow-2xs"
+                      : "text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 hover:-translate-y-0.5"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
                   {active && (
-                    <span className="absolute -bottom-1.5 left-2.5 right-2.5 h-0.5 bg-indigo-600 rounded-full" />
+                    <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-indigo-600 rounded-full" />
                   )}
                 </Link>
               );
@@ -82,7 +82,7 @@ export function Navbar() {
           <div className="hidden md:block">
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition-colors shadow-xs"
+              className="inline-flex items-center rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 active:scale-95"
             >
               Hire me
             </Link>
@@ -116,10 +116,10 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`block px-4 py-2.5 text-sm font-medium rounded-md transition-colors ${
+                  className={`block px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 ${
                     active
-                      ? "text-indigo-600 bg-indigo-50"
-                      : "text-slate-700 hover:bg-slate-50"
+                      ? "text-indigo-600 bg-indigo-50 font-semibold"
+                      : "text-slate-700 hover:bg-slate-100 hover:text-slate-950 hover:translate-x-1"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >

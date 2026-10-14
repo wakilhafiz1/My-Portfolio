@@ -16,10 +16,10 @@ function FaqItem({ q, a, idx }: { q: string; a: string; idx: number }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={id}
-        className="flex w-full items-center justify-between py-4 text-left gap-4"
+        className="flex w-full items-center justify-between py-4 text-left gap-4 group transition-colors"
       >
-        <span className="text-sm font-medium text-slate-800">{q}</span>
-        <span className="flex-shrink-0 text-indigo-600">
+        <span className="text-sm font-medium text-slate-800 group-hover:text-indigo-600 transition-colors">{q}</span>
+        <span className="flex-shrink-0 text-indigo-600 group-hover:scale-110 transition-transform">
           {open ? <Minus size={16} /> : <Plus size={16} />}
         </span>
       </button>

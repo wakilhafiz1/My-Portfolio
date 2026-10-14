@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Download } from "lucide-react";
@@ -5,6 +8,9 @@ import { person } from "@/lib/data";
 import portraitPhoto from "@/public/images/sayed.jpg";
 
 export function HeroSection() {
+  const [hoveredBtn, setHoveredBtn] = useState<"cv" | "work" | "exp" | null>(null);
+  const activeBtn = hoveredBtn || "work";
+
   return (
     <section className="relative overflow-hidden bg-white pt-6 pb-16 sm:py-20 lg:py-24">
       {/* Pastel background glow */}
@@ -16,12 +22,12 @@ export function HeroSection() {
           <div className="order-2 lg:order-1">
             {/* Pills */}
             <div className="mb-6 flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)]">
+              <div className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-default">
                 <span className="text-[13px] font-semibold text-slate-800">
                   SEO Expert
                 </span>
               </div>
-              <div className="inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)]">
+              <div className="inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-default">
                 <span
                   className="h-2 w-2 rounded-full bg-[#0E9F6E] shadow-[0_0_0_4px_#D3F3E6]"
                   aria-hidden="true"
@@ -42,26 +48,49 @@ export function HeroSection() {
               {person.heroParagraph}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            {/* Interactive Hero Buttons Row */}
+            <div
+              className="flex flex-wrap items-center gap-3.5"
+              onMouseLeave={() => setHoveredBtn(null)}
+            >
               <a
                 href="/cv.pdf"
                 download="Sayed-Waqilul-Hafiz-CV.pdf"
-                className="group inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-5 sm:px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:bg-slate-950 hover:text-white hover:border-slate-950 hover:shadow-md hover:-translate-y-0.5"
+                onMouseEnter={() => setHoveredBtn("cv")}
+                className={`inline-flex items-center gap-2 rounded-full px-5 sm:px-6 py-3 text-sm font-semibold transition-all duration-200 ${
+                  activeBtn === "cv"
+                    ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
+                    : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
+                }`}
               >
-                <Download className="h-4 w-4 text-indigo-600 group-hover:text-white transition-colors" />
+                <Download
+                  className={`h-4 w-4 transition-colors ${
+                    activeBtn === "cv" ? "text-white" : "text-indigo-600"
+                  }`}
+                />
                 Download CV
               </a>
               <Link
                 href="/contact"
-                className="group inline-flex items-center rounded-full border border-slate-200/90 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:bg-slate-950 hover:text-white hover:border-slate-950 hover:shadow-md hover:-translate-y-0.5"
+                onMouseEnter={() => setHoveredBtn("work")}
+                className={`inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 ${
+                  activeBtn === "work"
+                    ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
+                    : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
+                }`}
               >
-                Work with me
+                Work With Me
               </Link>
               <Link
                 href="/experience"
-                className="group inline-flex items-center rounded-full border border-slate-200/90 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:bg-slate-950 hover:text-white hover:border-slate-950 hover:shadow-md hover:-translate-y-0.5"
+                onMouseEnter={() => setHoveredBtn("exp")}
+                className={`inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 ${
+                  activeBtn === "exp"
+                    ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
+                    : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
+                }`}
               >
-                See my experience
+                See My Experience
               </Link>
             </div>
           </div>

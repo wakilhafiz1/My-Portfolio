@@ -53,10 +53,11 @@ export function Button({
   const base =
     "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-60 disabled:cursor-not-allowed";
   const variants = {
-    primary: "bg-slate-900 text-white hover:bg-slate-700 px-5 py-2.5 text-sm",
+    primary:
+      "bg-slate-950 text-white shadow-xs hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 px-5 py-2.5 text-sm",
     secondary:
-      "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-5 py-2.5 text-sm",
-    ghost: "text-slate-700 hover:text-slate-900 px-3 py-1.5 text-sm",
+      "bg-white border border-slate-200 text-slate-800 shadow-2xs hover:bg-slate-950 hover:text-white hover:border-slate-950 hover:shadow-md hover:-translate-y-0.5 px-5 py-2.5 text-sm",
+    ghost: "text-slate-700 hover:text-slate-950 hover:bg-slate-100/80 px-3.5 py-1.5 text-sm",
   };
 
   if (href) {
@@ -90,7 +91,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-100 bg-white p-6 shadow-sm ${className}`}
+      className={`rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md hover:border-slate-200 hover:-translate-y-0.5 ${className}`}
     >
       {children}
     </div>
@@ -107,7 +108,7 @@ export function Chip({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 ${className}`}
+      className={`inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-all duration-200 hover:border-indigo-300 hover:bg-indigo-50/60 hover:text-indigo-950 hover:-translate-y-0.5 cursor-default ${className}`}
     >
       {children}
     </span>

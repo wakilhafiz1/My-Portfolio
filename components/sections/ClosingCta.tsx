@@ -28,7 +28,7 @@ export function ClosingCta() {
 
           <Link
             href="/contact"
-            className="mt-7 inline-flex items-center rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+            className="mt-7 inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
           >
             Get in touch
           </Link>
