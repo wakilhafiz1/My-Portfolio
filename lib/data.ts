@@ -54,7 +54,7 @@ export const services = [
     title: "Keyword research",
     description:
       "Finding the searches that bring the right visitors, then assigning them to pages.",
-    bullets: ["Informational", "Commercial", "Transactional"],
+    bullets: ["Informational", "Navigational", "Commercial", "Transactional"],
     visual: "keyword",
   },
   {

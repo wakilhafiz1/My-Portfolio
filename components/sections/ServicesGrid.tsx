@@ -66,7 +66,7 @@ function ServiceVisual({ visual }: { visual: string }) {
   if (visual === "keyword") {
     return (
       <div className="flex flex-wrap gap-2 mt-5">
-        {["Informational", "Commercial", "Transactional"].map((t) => (
+        {["Informational", "Navigational", "Commercial", "Transactional"].map((t) => (
           <span
             key={t}
             className="inline-flex items-center text-[13.5px] font-medium bg-[#F5F7FF] border border-[#E4E8F2] rounded-lg px-3 py-1 text-slate-700"
