@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { person } from "@/lib/data";
 import portraitPhoto from "@/public/images/sayed.jpg";
 
@@ -13,15 +14,22 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Left: text */}
           <div className="order-2 lg:order-1">
-            {/* Pill */}
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)]">
-              <span
-                className="h-2 w-2 rounded-full bg-[#0E9F6E] shadow-[0_0_0_4px_#D3F3E6]"
-                aria-hidden="true"
-              />
-              <span className="text-[13px] font-semibold text-slate-800">
-                {person.currentRole}
-              </span>
+            {/* Pills */}
+            <div className="mb-6 flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)]">
+                <span className="text-[13px] font-semibold text-slate-800">
+                  SEO Expert
+                </span>
+              </div>
+              <div className="inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)]">
+                <span
+                  className="h-2 w-2 rounded-full bg-[#0E9F6E] shadow-[0_0_0_4px_#D3F3E6]"
+                  aria-hidden="true"
+                />
+                <span className="text-[13px] font-semibold text-slate-800">
+                  Open To Work Remotely/Hybrid/Onsite
+                </span>
+              </div>
             </div>
 
             {/* H1 */}
@@ -35,6 +43,14 @@ export function HeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
+              <a
+                href="/cv.pdf"
+                download="Sayed-Waqilul-Hafiz-CV.pdf"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-5 sm:px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs hover:bg-slate-50 hover:border-slate-300 transition-all hover:-translate-y-0.5"
+              >
+                <Download className="h-4 w-4 text-indigo-600" />
+                Download CV
+              </a>
               <Link
                 href="/contact"
                 className="inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-all hover:-translate-y-0.5"
