@@ -46,20 +46,20 @@ export function HeroSection() {
               <a
                 href="/cv.pdf"
                 download="Sayed-Waqilul-Hafiz-CV.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-5 sm:px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs hover:bg-slate-50 hover:border-slate-300 transition-all hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-5 sm:px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:bg-slate-950 hover:text-white hover:border-slate-950 hover:shadow-md hover:-translate-y-0.5"
               >
-                <Download className="h-4 w-4 text-indigo-600" />
+                <Download className="h-4 w-4 text-indigo-600 group-hover:text-white transition-colors" />
                 Download CV
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-all hover:-translate-y-0.5"
+                className="group inline-flex items-center rounded-full border border-slate-200/90 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:bg-slate-950 hover:text-white hover:border-slate-950 hover:shadow-md hover:-translate-y-0.5"
               >
                 Work with me
               </Link>
               <Link
                 href="/experience"
-                className="inline-flex items-center rounded-full border border-slate-200/90 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs hover:bg-slate-50 hover:border-slate-300 transition-all hover:-translate-y-0.5"
+                className="group inline-flex items-center rounded-full border border-slate-200/90 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs transition-all duration-200 hover:bg-slate-950 hover:text-white hover:border-slate-950 hover:shadow-md hover:-translate-y-0.5"
               >
                 See my experience
               </Link>
