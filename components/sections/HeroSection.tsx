@@ -27,7 +27,7 @@ export function HeroSection() {
                   aria-hidden="true"
                 />
                 <span className="text-[13px] font-semibold text-slate-800">
-                  Open To Work Remotely/Hybrid/Onsite
+                  Open to Remote / Hybrid / Onsite Roles
                 </span>
               </div>
             </div>
