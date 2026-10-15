@@ -6,7 +6,7 @@ export function ClosingCta() {
   return (
     <section className="bg-white pb-16 sm:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 border border-slate-100 px-8 py-12 text-center">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 border border-slate-100 px-6 sm:px-8 py-10 sm:py-12 text-center">
           {/* Round avatar */}
           <div className="mx-auto mb-5 h-16 w-16 overflow-hidden rounded-full ring-2 ring-white shadow-md">
             <Image

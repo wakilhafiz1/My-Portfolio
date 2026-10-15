@@ -8,8 +8,12 @@ export function StatsStrip() {
           {stats.map((stat, idx) => (
             <div
               key={stat.label}
-              className={`px-6 py-6 ${
-                idx < stats.length - 1 ? "border-r border-slate-100" : ""
+              className={`px-4 sm:px-6 py-5 sm:py-6 ${
+                idx < 2 ? "border-b border-slate-100 md:border-b-0" : ""
+              } ${
+                idx % 2 === 0 ? "border-r border-slate-100 md:border-r-0" : ""
+              } ${
+                idx < stats.length - 1 ? "md:border-r md:border-slate-100" : ""
               }`}
             >
               <p className="text-2xl sm:text-3xl font-bold text-slate-900">

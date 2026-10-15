@@ -13,6 +13,7 @@ function FaqItem({ q, a, idx }: { q: string; a: string; idx: number }) {
     <div className="border-b border-slate-100">
       <button
         type="button"
+        id={`faq-btn-${idx}`}
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={id}

@@ -43,12 +43,12 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 font-bold text-slate-900 transition-all duration-200 hover:opacity-85 hover:-translate-y-0.5"
+            className="flex items-center gap-2 sm:gap-2.5 font-bold text-slate-900 min-w-0 transition-all duration-200 hover:opacity-85 hover:-translate-y-0.5"
           >
-            <span className="flex h-7.5 w-7.5 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
+            <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
               SW
             </span>
-            <span className="text-[17px] font-bold text-slate-950">{person.name}</span>
+            <span className="text-[15px] sm:text-[17px] font-bold text-slate-950 truncate">{person.name}</span>
           </Link>
 
           {/* Desktop nav */}
