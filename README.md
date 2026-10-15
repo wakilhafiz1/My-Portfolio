@@ -128,5 +128,5 @@ To verify site ownership in Google Search Console:
    - `RESEND_API_KEY`
    - `CONTACT_TO_EMAIL`
    - `CONTACT_FROM_EMAIL`
-   - `NEXT_PUBLIC_SITE_URL` (set to your custom domain, e.g., `https://sayedwaqil.com`)
+   - `NEXT_PUBLIC_SITE_URL` (set to your custom domain, e.g., `https://www.wakilhafiz.com`)
 4. Click **Deploy**. Vercel will automatically generate preview URLs and assign your production domain.

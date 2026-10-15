@@ -105,7 +105,7 @@ export default async function Image() {
             {person.location}
           </span>
           <span style={{ fontSize: "18px", color: "#4F46E5", fontWeight: 600 }}>
-            sayedwaqil.com
+            wakilhafiz.com
           </span>
         </div>
       </div>

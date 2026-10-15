@@ -3,7 +3,7 @@ import { GoogleSnippetPreview } from "@/components/sections/GoogleSnippetPreview
 import { AiSearchReadinessCheck } from "@/components/sections/AiSearchReadinessCheck";
 import { SectionLabel } from "@/components/ui";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
   title: "Free SEO & AI-Search Tools",

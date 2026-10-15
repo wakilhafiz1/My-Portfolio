@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactInfo } from "@/components/sections/ContactInfo";
 import { SectionLabel } from "@/components/ui";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
   title: "Contact",

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getMdxFiles } from "@/lib/content";
 import { SectionLabel } from "@/components/ui";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
   title: "Blog & Insights",

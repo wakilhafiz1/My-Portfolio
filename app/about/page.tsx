@@ -6,7 +6,7 @@ import { SectionLabel, SectionHeading, Chip } from "@/components/ui";
 import { GraduationCap, Award, BookOpen, Layers } from "lucide-react";
 import portraitPhoto from "@/public/images/sayed.jpg";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
   title: "About Me",

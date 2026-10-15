@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { getMdxFiles } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sayedwaqil.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
   const now = new Date();
 
   // Core static routes
