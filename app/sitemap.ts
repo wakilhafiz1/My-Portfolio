@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/admin-store";
 import { getMdxFiles } from "@/lib/content";
+import { caseStudiesList } from "@/lib/data";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
@@ -52,24 +53,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dynamic Case Studies (if MDX files exist)
-  const caseStudies = getMdxFiles("case-studies");
-  if (caseStudies.length > 0) {
+  // Case Studies
+  routes.push({
+    url: `${siteUrl}/case-studies`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  });
+
+  caseStudiesList.forEach((cs) => {
     routes.push({
-      url: `${siteUrl}/case-studies`,
+      url: `${siteUrl}/case-studies/${cs.slug}`,
       lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
+      changeFrequency: "monthly",
+      priority: 0.75,
     });
-    caseStudies.forEach((cs) => {
+  });
+
+  const mdxCaseStudies = getMdxFiles("case-studies");
+  mdxCaseStudies.forEach((cs) => {
+    if (!caseStudiesList.some((c) => c.slug === cs.slug)) {
       routes.push({
         url: `${siteUrl}/case-studies/${cs.slug}`,
         lastModified: now,
         changeFrequency: "monthly",
         priority: 0.7,
       });
-    });
-  }
+    }
+  });
 
   // Dynamic Blog Posts from Admin CMS
   try {

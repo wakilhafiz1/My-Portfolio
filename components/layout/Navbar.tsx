@@ -13,6 +13,7 @@ const navLinks = [
   { href: "/tools", label: "Free tools" },
   { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
+  { href: "/case-studies", label: "Case Studies" },
   { href: "/contact", label: "Contact" },
 ];
 

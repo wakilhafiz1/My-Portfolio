@@ -338,3 +338,107 @@ export const process = [
       "Monthly progress reports with ranking changes, traffic trends and next steps.",
   },
 ];
+
+export interface CaseStudyItem {
+  slug: string;
+  title: string;
+  client: string;
+  category: string;
+  date: string;
+  period: string;
+  metrics: { label: string; value: string }[];
+  summary: string;
+  problem: string;
+  solution: string[];
+  results: string[];
+}
+
+export const caseStudiesList: CaseStudyItem[] = [
+  {
+    slug: "ecommerce-seo-traffic-revenue-growth",
+    title: "E-Commerce SEO Scaling: +185% Organic Clicks & 3.2x Non-Brand Rankings",
+    client: "Multi-Category E-Commerce Brand",
+    category: "E-Commerce SEO & Technical Architecture",
+    date: "Jan 2026",
+    period: "6-Month Growth Campaign",
+    metrics: [
+      { label: "Organic Clicks", value: "+185%" },
+      { label: "Non-Brand Keywords", value: "3.2x" },
+      { label: "Core Web Vitals Pass", value: "100%" },
+      { label: "Conversion Rate", value: "+24%" },
+    ],
+    summary:
+      "A fast-growing multi-category store was suffering from severe crawl bloat caused by faceted filtering and thin category content. We rebuilt the indexing architecture and deployed schema markup to drive record organic sales.",
+    problem:
+      "Faceted product filters generated over 45,000 duplicate URLs with low-value canonical tags. Google's crawl budget was wasted on sorting parameters, preventing high-converting category landing pages from getting indexed or ranked.",
+    solution: [
+      "Optimized robots.txt and implemented canonical rules to block filter parameter combinations from diluting crawl budget.",
+      "Introduced keyword-mapped category content hubs with transactional search intent matching.",
+      "Added structured data JSON-LD (Product, Offer, AggregateRating, BreadcrumbList) for rich SERP visual snippets.",
+      "Compressed product images and implemented lazy loading, reducing Largest Contentful Paint (LCP) from 4.1s to 1.8s.",
+    ],
+    results: [
+      "Over 185% increase in total organic search clicks within 180 days.",
+      "1,400+ commercial intent keywords achieved Top 3 positions in Google SERPs.",
+      "Zero indexing errors in Google Search Console with 100% Core Web Vitals passing score.",
+    ],
+  },
+  {
+    slug: "aeo-geo-ai-overviews-perplexity-optimization",
+    title: "AEO & GEO Case Study: Winning Citations in Google AI Overviews & Perplexity",
+    client: "B2B SaaS & Tech Consultancy",
+    category: "AI Search Optimization (AEO / GEO)",
+    date: "Dec 2025",
+    period: "4-Month AI Transition",
+    metrics: [
+      { label: "AI Overview Citations", value: "42%" },
+      { label: "Brand Mentions", value: "+140%" },
+      { label: "Qualified Leads", value: "+75%" },
+      { label: "Domain Trust Score", value: "Top Tier" },
+    ],
+    summary:
+      "With Google AI Overviews and answer engines like Perplexity changing user behavior, this B2B SaaS required a content transition from traditional keyword stuffing to entity-backed Answer Engine Optimization.",
+    problem:
+      "Competitors were appearing in generative AI summaries while this brand's long-form blog articles were being bypassed by LLM crawlers due to unstructured, generic narrative formats.",
+    solution: [
+      "Restructured core guides into direct question-and-answer semantic formats (<H2>, definition blocks, bullet summaries).",
+      "Created structured entity profiles and connected sameAs authority social/knowledge graph signals.",
+      "Implemented comprehensive FAQPage schema markup and citation references for key proprietary statistics.",
+      "Targeted conversational queries, informational comparison intent, and transactional evaluation prompts.",
+    ],
+    results: [
+      "Brand was cited as a primary source in 42% of targeted niche Google AI Overviews.",
+      "Featured as top recommendation across Perplexity Pro and ChatGPT Search queries.",
+      "High-intent inbound demo requests increased by 75% without additional ad spend.",
+    ],
+  },
+  {
+    slug: "technical-seo-core-web-vitals-recovery",
+    title: "Technical SEO Audit & Recovery: Eliminating 1,200+ Crawl Errors & Boosting INP",
+    client: "High-Volume Portal",
+    category: "Technical SEO & Performance Audit",
+    date: "Nov 2025",
+    period: "3-Month Technical Overhaul",
+    metrics: [
+      { label: "Crawl Errors Fixed", value: "1,200+" },
+      { label: "INP Response Time", value: "85ms" },
+      { label: "Organic Impressions", value: "+92%" },
+      { label: "Indexed Pages", value: "100%" },
+    ],
+    summary:
+      "A client website suffered an algorithm drop due to severe internal redirect loops, broken 404 links, slow Interaction to Next Paint (INP), and missing mobile viewport configuration.",
+    problem:
+      "Over 1,200 crawl errors were reported in Google Search Console. Inefficient JavaScript execution was blocking the browser main thread, causing severe lag on mobile devices.",
+    solution: [
+      "Conducted a comprehensive 120-point technical SEO audit across architecture, crawl logs, and server headers.",
+      "Cleaned internal redirect chains (301 > 301 > 200) directly to 200 OK targets, reclaiming massive crawl capacity.",
+      "Restructured XML sitemap into segmented priority groups and submitted directly to GSC.",
+      "Optimized script hydration and third-party tracking pixels, dropping INP from 420ms to 85ms.",
+    ],
+    results: [
+      "100% crawl errors resolved and verified clean in Google Search Console within 3 weeks.",
+      "Immediate bounce back in organic impressions (+92%) following crawl re-evaluation.",
+      "Full Green Core Web Vitals badge awarded across both mobile and desktop in PageSpeed Insights.",
+    ],
+  },
+];
