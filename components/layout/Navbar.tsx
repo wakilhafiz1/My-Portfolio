@@ -9,9 +9,9 @@ import { person, serviceDropdownItems } from "@/lib/data";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/blog", label: "Blog" },
-  { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
+  { href: "/experience", label: "Experience" },
+  { href: "/blog", label: "Blog" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/contact", label: "Contact" },
 ];

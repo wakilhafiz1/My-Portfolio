@@ -28,9 +28,9 @@ export function Footer() {
             <nav className="flex flex-col gap-2" aria-label="Footer Pages">
               <Link href="/" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Home</Link>
               <Link href="/services" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Services</Link>
-              <Link href="/blog" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Blog</Link>
-              <Link href="/experience" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Experience</Link>
               <Link href="/about" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">About</Link>
+              <Link href="/experience" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Experience</Link>
+              <Link href="/blog" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Blog</Link>
               <Link href="/case-studies" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Case Studies</Link>
               <Link href="/contact" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Contact</Link>
             </nav>

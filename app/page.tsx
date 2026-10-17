@@ -3,8 +3,12 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
 import { StatsStrip } from "@/components/sections/StatsStrip";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
+import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ExperienceList } from "@/components/sections/ExperienceList";
+import { CaseStudiesSection } from "@/components/sections/CaseStudiesSection";
+import { InteractiveToolsSection } from "@/components/sections/InteractiveToolsSection";
 import { ToolsChips } from "@/components/sections/ToolsChips";
+import { HomeContactSection } from "@/components/sections/HomeContactSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { person, faqItems } from "@/lib/data";
@@ -97,8 +101,12 @@ export default function HomePage() {
       <SkillsMarquee />
       <StatsStrip />
       <ServicesGrid />
+      <ProcessSection />
       <ExperienceList />
+      <CaseStudiesSection />
+      <InteractiveToolsSection />
       <ToolsChips />
+      <HomeContactSection />
       <FaqSection />
       <ClosingCta />
     </>
