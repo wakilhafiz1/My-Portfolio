@@ -174,6 +174,6 @@ If you did not request this, please ignore this message.
   return {
     success: false,
     error:
-      "ইমেইল সার্ভিস কনফিগার করা নেই। অনুগ্রহ করে Settings পেজ থেকে আপনার Gmail (App Password) অথবা Resend API Key যুক্ত করুন যাতে আপনার প্রবেশ করানো যেকোনো ইমেইলে ওটিপি কোড সরাসরি পাঠানো যায়।",
+      "ইমেইল সার্ভিস এখনও সক্রিয় করা হয়নি। আপনার জিমেইলে ভেরিফিকেশন কোড পাঠানোর জন্য নিচের 'Email Delivery Service' সেকশনে আপনার Gmail ও ১৬ অক্ষরের Google App Password সেভ করে নিন।",
   };
 }

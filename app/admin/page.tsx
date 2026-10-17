@@ -12,6 +12,8 @@ import {
   PlusCircle,
   ExternalLink,
   Sparkles,
+  Shield,
+  KeyRound,
 } from "lucide-react";
 
 export default async function AdminDashboardPage() {
@@ -186,6 +188,35 @@ export default async function AdminDashboardPage() {
             <ArrowRight size={12} />
           </Link>
         </div>
+      </div>
+
+      {/* Password & Security Card */}
+      <div className="bg-gradient-to-r from-indigo-50/90 via-white to-indigo-50/40 rounded-2xl border border-indigo-100 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="p-2.5 rounded-xl bg-indigo-600 text-white shrink-0">
+            <KeyRound size={20} />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span>Admin Password &amp; Username Management</span>
+              <span className="text-[10px] bg-indigo-100 text-indigo-700 font-bold px-2 py-0.5 rounded-full">
+                Gmail OTP Verified
+              </span>
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Change default credentials to your custom username and password securely via Gmail verification code.
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/admin/settings"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white px-4 py-2 text-xs font-semibold shadow-xs transition-colors shrink-0 self-start sm:self-auto"
+        >
+          <Shield size={13} />
+          <span>Change Password &amp; Settings</span>
+          <ArrowRight size={13} />
+        </Link>
       </div>
 
       {/* Pages SEO Quick Table */}

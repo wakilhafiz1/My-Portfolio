@@ -385,14 +385,14 @@ export default function AdminSettingsPage() {
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <span>Set Custom Username &amp; Password</span>
+                <span>Change Password &amp; Username via Gmail</span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">
                   <Mail size={11} />
-                  <span>Real Email OTP</span>
+                  <span>Gmail OTP Verification</span>
                 </span>
               </h2>
               <p className="text-xs text-slate-500">
-                Enter your desired email to receive the code. Only with that code can new credentials be activated.
+                আপনার জিমেইল এড্রেস দিয়ে সিকিউর ওটিপি কোড আনিয়ে পাসওয়ার্ড ও ইউজারনেম পরিবর্তন করুন।
               </p>
             </div>
           </div>
@@ -526,6 +526,18 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
             </div>
+
+            {!hasGmailPass && !hasResendKey && (
+              <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 space-y-1">
+                <div className="flex items-center gap-1.5 font-bold text-amber-950">
+                  <AlertTriangle size={14} className="text-amber-600 shrink-0" />
+                  <span>ইমেইলে ওটিপি পাঠানোর নিয়ম:</span>
+                </div>
+                <p className="text-[11px] text-amber-800 leading-relaxed">
+                  আপনার জিমেইলে স্বয়ংক্রিয়ভাবে ওটিপি পৌঁছানোর জন্য নিচের <strong>&quot;Email Delivery Service&quot;</strong> সেকশনে আপনার Gmail ও একটি ১৬ অক্ষরের <strong>Google App Password</strong> একবার সেভ করে নিন।
+                </p>
+              </div>
+            )}
 
             <div className="pt-2">
               <button

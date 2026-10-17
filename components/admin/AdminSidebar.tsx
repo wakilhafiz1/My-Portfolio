@@ -21,7 +21,7 @@ const navItems = [
   { href: "/admin/seo", label: "On-Page SEO", icon: Search },
   { href: "/admin/blog", label: "Blog Posts", icon: FileText, subItems: [{ href: "/admin/blog/new", label: "Add New Post" }] },
   { href: "/admin/snippets", label: "GSC & Code Snippets", icon: Code2 },
-  { href: "/admin/settings", label: "Settings & Backup", icon: Settings },
+  { href: "/admin/settings", label: "Settings & Password", icon: Settings },
 ];
 
 export function AdminSidebar() {
