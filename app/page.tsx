@@ -5,7 +5,6 @@ import { StatsStrip } from "@/components/sections/StatsStrip";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ExperienceList } from "@/components/sections/ExperienceList";
-import { CaseStudiesSection } from "@/components/sections/CaseStudiesSection";
 import { InteractiveToolsSection } from "@/components/sections/InteractiveToolsSection";
 import { ToolsChips } from "@/components/sections/ToolsChips";
 import { HomeContactSection } from "@/components/sections/HomeContactSection";
@@ -103,7 +102,6 @@ export default function HomePage() {
       <ServicesGrid />
       <ProcessSection />
       <ExperienceList />
-      <CaseStudiesSection />
       <InteractiveToolsSection />
       <ToolsChips />
       <HomeContactSection />
