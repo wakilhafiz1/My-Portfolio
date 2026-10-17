@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { SectionLabel, SectionHeading, Card } from "@/components/ui";
-import { services, process as workProcess } from "@/lib/data";
+import { allServices, process as workProcess } from "@/lib/data";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import {
   FileText, Wrench, Link2, Search, BarChart2, Sparkles,
@@ -61,10 +61,14 @@ export default function ServicesPage() {
       <section className="bg-white pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((svc) => {
-              const Icon = icons[svc.visual];
+            {allServices.map((svc) => {
+              const Icon = icons[svc.visual] || Sparkles;
               return (
-                <Card key={svc.id} className="flex flex-col">
+                <Card
+                  key={svc.id}
+                  id={svc.id}
+                  className="flex flex-col scroll-mt-24 transition-all duration-300 target:ring-2 target:ring-indigo-600 target:ring-offset-4"
+                >
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 mb-4">
                     <Icon size={20} />
                   </div>

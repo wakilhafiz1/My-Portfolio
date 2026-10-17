@@ -75,6 +75,101 @@ export const services = [
   },
 ];
 
+export const serviceDropdownItems = [
+  {
+    title: "All Services",
+    href: "/services",
+    isMain: true,
+  },
+  {
+    title: "SEO Audit & Strategy",
+    href: "/services#seo-audit",
+  },
+  {
+    title: "Technical SEO",
+    href: "/services#technical-seo",
+  },
+  {
+    title: "On-Page SEO & Content Strategy",
+    href: "/services#on-page-seo",
+  },
+  {
+    title: "AI Search Optimization (AEO / GEO)",
+    href: "/services#aeo-geo",
+  },
+  {
+    title: "E-commerce SEO",
+    href: "/services#ecommerce-seo",
+  },
+  {
+    title: "Local SEO / Google Business Profile",
+    href: "/services#local-seo",
+  },
+  {
+    title: "Off-Page SEO & Authority Building",
+    href: "/services#off-page-seo",
+  },
+];
+
+export const allServices = [
+  {
+    id: "seo-audit",
+    title: "SEO Audit & Strategy",
+    description:
+      "In-depth technical and content audits to identify crawl issues, ranking bottlenecks, and high-impact growth opportunities.",
+    bullets: ["Technical & crawl health check", "Competitor gap analysis", "Actionable priority roadmap"],
+    visual: "technical",
+  },
+  {
+    id: "technical-seo",
+    title: "Technical SEO",
+    description:
+      "Crawling, indexing, Core Web Vitals, and site architecture checked and perfected so search engines can read and index your pages.",
+    bullets: ["Crawlable & indexable", "Core Web Vitals & speed", "Schema markup & robots.txt"],
+    visual: "technical",
+  },
+  {
+    id: "on-page-seo",
+    title: "On-Page SEO & Content Strategy",
+    description:
+      "Titles, headings, content structure, and internal links tuned so every page matches exactly what your audience searches.",
+    bullets: ["Title tags & meta descriptions", "H1 & content optimization", "Internal linking & keyword mapping"],
+    visual: "onpage",
+  },
+  {
+    id: "aeo-geo",
+    title: "AI Search Optimization (AEO / GEO)",
+    description:
+      "Making your content easy for AI answer engines (ChatGPT, Perplexity, Gemini, Google AI Overviews) to understand, trust, and cite.",
+    bullets: ["Answer Engine Optimization (AEO)", "Generative Engine Optimization (GEO)", "AI entity trust & citation readiness"],
+    visual: "ai",
+  },
+  {
+    id: "ecommerce-seo",
+    title: "E-commerce SEO",
+    description:
+      "Product category optimization, faceted navigation indexing, rich product schema, and conversion-focused organic traffic growth.",
+    bullets: ["Category & product page SEO", "Product & review schema", "Faceted navigation architecture"],
+    visual: "analytics",
+  },
+  {
+    id: "local-seo",
+    title: "Local SEO / Google Business Profile",
+    description:
+      "Optimizing Google Business Profile, local citations, and geo-targeted landing pages to dominate local map pack rankings.",
+    bullets: ["Google Business Profile optimization", "Local citations & NAP consistency", "Local keyword & map pack rankings"],
+    visual: "keyword",
+  },
+  {
+    id: "off-page-seo",
+    title: "Off-Page SEO & Authority Building",
+    description:
+      "Building genuine domain authority, brand mentions, and high-quality backlink signals that sustain long-term organic rankings.",
+    bullets: ["High-authority link acquisition", "Digital PR & brand mentions", "Backlink profile audit & cleanup"],
+    visual: "offpage",
+  },
+];
+
 export const experience = [
   {
     id: "scaleup",
