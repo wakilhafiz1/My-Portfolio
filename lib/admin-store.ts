@@ -33,10 +33,16 @@ export interface BlogPost {
   seoDescription?: string;
 }
 
+export interface AdminAuthData {
+  username?: string;
+  password?: string;
+}
+
 export interface AdminStoreData {
   seo: Record<string, PageSeo>;
   snippets: SnippetSettings;
   blog: BlogPost[];
+  auth?: AdminAuthData;
 }
 
 const STORE_FILE = path.join(process.cwd(), "data", "admin-store.json");
@@ -106,6 +112,10 @@ const defaultStoreData: AdminStoreData = {
     footerScripts: "",
   },
   blog: [],
+  auth: {
+    username: "admin",
+    password: "seoexpert2026",
+  },
 };
 
 // Memory cache to accelerate serverless read operations
@@ -127,6 +137,7 @@ export async function getAdminStoreData(): Promise<AdminStoreData> {
           seo: { ...defaultStoreData.seo, ...(data.seo || {}) },
           snippets: { ...defaultStoreData.snippets, ...(data.snippets || {}) },
           blog: data.blog || [],
+          auth: data.auth || defaultStoreData.auth,
         };
       }
     } catch (e) {
@@ -143,6 +154,7 @@ export async function getAdminStoreData(): Promise<AdminStoreData> {
         seo: { ...defaultStoreData.seo, ...(parsed.seo || {}) },
         snippets: { ...defaultStoreData.snippets, ...(parsed.snippets || {}) },
         blog: parsed.blog || [],
+        auth: parsed.auth || defaultStoreData.auth,
       };
       return memoryStoreCache;
     }
@@ -289,4 +301,25 @@ export async function deleteBlogPost(idOrSlug: string): Promise<boolean> {
     return true;
   }
   return false;
+}
+
+// Credentials helpers
+export async function getStoredAuthCredentials(): Promise<{ username: string; password: string }> {
+  const store = await getAdminStoreData();
+  return {
+    username: store.auth?.username || "admin",
+    password: store.auth?.password || "seoexpert2026",
+  };
+}
+
+export async function updateStoredAuthCredentials(
+  username: string,
+  password: string
+): Promise<boolean> {
+  const store = await getAdminStoreData();
+  store.auth = {
+    username: username.trim(),
+    password: password.trim(),
+  };
+  return await saveAdminStoreData(store);
 }

@@ -84,5 +84,9 @@
       "seoTitle": "Technical SEO Audit Checklist: 10 Critical Fixes for 2026",
       "seoDescription": "Step-by-step checklist to audit and fix your technical SEO, crawlability, and indexing bottlenecks."
     }
-  ]
+  ],
+  "auth": {
+    "username": "admin",
+    "password": "seoexpert2026"
+  }
 }

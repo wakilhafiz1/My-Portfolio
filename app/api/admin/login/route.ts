@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { username, password } = body;
 
-    const creds = getAdminCredentials();
+    const creds = await getAdminCredentials();
 
     if (!username || !password) {
       return NextResponse.json(

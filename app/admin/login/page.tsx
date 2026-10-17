@@ -138,9 +138,9 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        {/* Quick note on credentials */}
+        {/* Security notice */}
         <p className="text-center text-xs text-slate-400 mt-6">
-          Default username: <code className="text-slate-600 font-semibold">admin</code> • Default password: <code className="text-slate-600 font-semibold">seoexpert2026</code>
+          Authorized personnel only. Sessions are encrypted and monitored.
         </p>
       </div>
     </div>

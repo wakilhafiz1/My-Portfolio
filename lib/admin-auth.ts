@@ -1,34 +1,60 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
+import { getStoredAuthCredentials } from "@/lib/admin-store";
 
 const SESSION_COOKIE_NAME = "admin_session";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
-// Default admin credentials (can be overridden via environment variables)
-export function getAdminCredentials() {
+export function getAdminSecret(): string {
+  return process.env.ADMIN_JWT_SECRET || "sayed-portfolio-admin-secret-key-2026-secure";
+}
+
+// Credentials priority:
+// 1. Vercel environment variables (if set)
+// 2. Custom credentials stored in admin-store (from Admin Settings UI)
+// 3. Fallback defaults (admin / seoexpert2026)
+export async function getAdminCredentials(): Promise<{
+  username: string;
+  password: string;
+  secret: string;
+}> {
+  const secret = getAdminSecret();
+
+  if (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD) {
+    return {
+      username: process.env.ADMIN_USERNAME,
+      password: process.env.ADMIN_PASSWORD,
+      secret,
+    };
+  }
+
+  const stored = await getStoredAuthCredentials();
   return {
-    username: process.env.ADMIN_USERNAME || "admin",
-    password: process.env.ADMIN_PASSWORD || "seoexpert2026",
-    secret: process.env.ADMIN_JWT_SECRET || "sayed-portfolio-admin-secret-key-2026-secure",
+    username: process.env.ADMIN_USERNAME || stored.username || "admin",
+    password: process.env.ADMIN_PASSWORD || stored.password || "seoexpert2026",
+    secret,
   };
 }
 
 export function createSessionToken(username: string): string {
-  const { secret } = getAdminCredentials();
+  const secret = getAdminSecret();
   const expiresAt = Date.now() + SESSION_MAX_AGE * 1000;
   const payload = `${username}:${expiresAt}`;
   const signature = crypto.createHmac("sha256", secret).update(payload).digest("hex");
   return `${Buffer.from(payload).toString("base64")}.${signature}`;
 }
 
-export function verifySessionToken(token: string | undefined): { valid: boolean; username?: string } {
+export function verifySessionToken(token: string | undefined): {
+  valid: boolean;
+  username?: string;
+} {
   if (!token) return { valid: false };
 
   try {
     const [encodedPayload, signature] = token.split(".");
     if (!encodedPayload || !signature) return { valid: false };
 
-    const { secret } = getAdminCredentials();
+    const secret = getAdminSecret();
     const payload = Buffer.from(encodedPayload, "base64").toString("utf-8");
     const [username, expiresAtStr] = payload.split(":");
 
@@ -52,6 +78,13 @@ export async function isAdminAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   return verifySessionToken(token).valid;
+}
+
+export async function getAuthenticatedUsername(): Promise<string | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  const verified = verifySessionToken(token);
+  return verified.valid && verified.username ? verified.username : null;
 }
 
 export async function setAdminSession(username: string) {
