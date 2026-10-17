@@ -73,8 +73,13 @@ export default async function RootLayout({
   const snippets = await getSnippetSettings();
 
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} h-full`}>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`,
+          }}
+        />
         {snippets.googleVerification && (
           <meta name="google-site-verification" content={snippets.googleVerification} />
         )}

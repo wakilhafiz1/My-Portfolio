@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { person, serviceDropdownItems } from "@/lib/data";
 
 const navLinks = [
@@ -182,8 +183,9 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Hire me CTA (always single line) */}
-          <div className="hidden lg:block shrink-0">
+          {/* Theme Toggle & Hire me CTA (always single line) */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <ThemeToggle />
             <Link
               href="/contact"
               className="whitespace-nowrap inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 active:scale-95"
@@ -192,16 +194,19 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="lg:hidden rounded-xl p-2 text-slate-700 hover:bg-slate-100 transition-colors"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          {/* Mobile hamburger + theme toggle */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <button
+              className="rounded-xl p-2 text-slate-700 hover:bg-slate-100 transition-colors"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
