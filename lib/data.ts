@@ -11,17 +11,17 @@ export const person = {
   linkedin: "https://linkedin.com/in/sayed-waqilul/",
   facebook: "https://www.facebook.com/profile.php?id=61552136623404",
   summary:
-    "SEO and digital marketing professional with experience in on-page, technical and off-page SEO, keyword research, website audits, competitor analysis, content optimisation, Google Search Console and Google Analytics. Expanding into AEO, GEO, AI search optimisation and AI automation.",
+    "SEO and digital marketing professional with experience in on-page, technical and off-page SEO, keyword research, website audits, competitor analysis, content optimisation, Google Search Console and Google Analytics. Specializing as an AEO, GEO, and AI search optimization expert.",
   heroParagraph:
-    "I'm Sayed Waqilul Hafiz, an SEO expert and digital marketer in Dhaka. I improve visibility, rankings and organic traffic with technical, on-page and off-page SEO, and I'm building skills in AEO, GEO and AI search optimization.",
+    "I'm Sayed Waqilul Hafiz, an SEO expert and digital marketer in Dhaka. I improve visibility, rankings and organic traffic with technical, on-page and off-page SEO, specializing as an expert in AEO, GEO and AI search optimization.",
   heroHeadline: "SEO that wins in Google and in AI answers.",
 };
 
 export const stats = [
-  { value: "2024", label: "Started in digital marketing" },
+  { value: "2022", label: "Started in digital marketing" },
   { value: "3", label: "Agency roles" },
   { value: "4", label: "Courses & certifications" },
-  { value: "AEO · GEO", label: "Current learning focus" },
+  { value: "AEO · GEO", label: "AEO & GEO Expert" },
 ];
 
 export const services = [
