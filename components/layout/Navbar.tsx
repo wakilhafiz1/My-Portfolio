@@ -9,6 +9,7 @@ import { person, serviceDropdownItems } from "@/lib/data";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/blog", label: "Blog" },
   { href: "/tools", label: "Free tools" },
   { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
@@ -22,6 +23,10 @@ export function Navbar() {
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 10);

@@ -3,15 +3,25 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactInfo } from "@/components/sections/ContactInfo";
 import { SectionLabel } from "@/components/ui";
 
+import { getPageSeo } from "@/lib/admin-store";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with Sayed Waqilul Hafiz for SEO audits, consulting, technical fixes, and organic growth strategies.",
-  alternates: { canonical: "/contact" },
-  openGraph: { url: `${siteUrl}/contact` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("contact");
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonical || "/contact" },
+    openGraph: {
+      url: `${siteUrl}/contact`,
+      title: seo.title,
+      description: seo.description,
+      images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+    },
+    robots: seo.robots || "index, follow",
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",

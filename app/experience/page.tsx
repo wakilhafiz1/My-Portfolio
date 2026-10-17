@@ -2,15 +2,25 @@ import type { Metadata } from "next";
 import { experience } from "@/lib/data";
 import { SectionLabel } from "@/components/ui";
 
+import { getPageSeo } from "@/lib/admin-store";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description:
-    "Professional SEO experience of Sayed Waqilul Hafiz across ScaleUp Ads Agency, Intellec IT Ltd., and BizMappers Ltd.",
-  alternates: { canonical: "/experience" },
-  openGraph: { url: `${siteUrl}/experience` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("experience");
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonical || "/experience" },
+    openGraph: {
+      url: `${siteUrl}/experience`,
+      title: seo.title,
+      description: seo.description,
+      images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+    },
+    robots: seo.robots || "index, follow",
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",

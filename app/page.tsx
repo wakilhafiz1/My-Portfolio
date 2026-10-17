@@ -9,15 +9,25 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { person, faqItems } from "@/lib/data";
 
+import { getPageSeo } from "@/lib/admin-store";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
-export const metadata: Metadata = {
-  title: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
-  description:
-    "Sayed Waqilul Hafiz is an SEO expert in Dhaka, Bangladesh. On-page, technical and off-page SEO, keyword research, AEO, GEO and AI search optimisation.",
-  alternates: { canonical: "/" },
-  openGraph: { url: siteUrl },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("home");
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonical || "/" },
+    openGraph: {
+      url: siteUrl,
+      title: seo.title,
+      description: seo.description,
+      images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+    },
+    robots: seo.robots || "index, follow",
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",

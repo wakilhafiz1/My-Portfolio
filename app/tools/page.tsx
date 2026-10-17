@@ -3,15 +3,25 @@ import { GoogleSnippetPreview } from "@/components/sections/GoogleSnippetPreview
 import { AiSearchReadinessCheck } from "@/components/sections/AiSearchReadinessCheck";
 import { SectionLabel } from "@/components/ui";
 
+import { getPageSeo } from "@/lib/admin-store";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
-export const metadata: Metadata = {
-  title: "Free SEO & AI-Search Tools",
-  description:
-    "Interactive browser-based tools: Google SERP snippet preview with character limits and AI search readiness checklist for AEO/GEO.",
-  alternates: { canonical: "/tools" },
-  openGraph: { url: `${siteUrl}/tools` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("tools");
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonical || "/tools" },
+    openGraph: {
+      url: `${siteUrl}/tools`,
+      title: seo.title,
+      description: seo.description,
+      images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+    },
+    robots: seo.robots || "index, follow",
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",

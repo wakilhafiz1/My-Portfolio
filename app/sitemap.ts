@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
+import { getBlogPosts } from "@/lib/admin-store";
 import { getMdxFiles } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
   const now = new Date();
 
@@ -18,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/blog`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.85,
     },
     {
       url: `${siteUrl}/tools`,
@@ -45,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Dynamic Case Studies (only include when MDX files exist)
+  // Dynamic Case Studies (if MDX files exist)
   const caseStudies = getMdxFiles("case-studies");
   if (caseStudies.length > 0) {
     routes.push({
@@ -64,23 +71,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // Dynamic Blog posts (only include when MDX files exist)
-  const blogPosts = getMdxFiles("blog");
-  if (blogPosts.length > 0) {
-    routes.push({
-      url: `${siteUrl}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    });
-    blogPosts.forEach((post) => {
+  // Dynamic Blog Posts from Admin CMS
+  try {
+    const publishedBlogPosts = await getBlogPosts(true);
+    publishedBlogPosts.forEach((post) => {
       routes.push({
         url: `${siteUrl}/blog/${post.slug}`,
         lastModified: now,
-        changeFrequency: "monthly",
-        priority: 0.7,
+        changeFrequency: "weekly",
+        priority: 0.75,
       });
     });
+  } catch (err) {
+    console.error("Error generating blog sitemap:", err);
   }
 
   return routes;

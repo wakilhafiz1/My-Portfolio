@@ -1,0 +1,88 @@
+{
+  "seo": {
+    "home": {
+      "title": "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
+      "description": "Sayed Waqilul Hafiz is an SEO expert and digital marketer in Dhaka, Bangladesh. On-page, technical and off-page SEO, keyword research, AEO, GEO and AI search optimisation.",
+      "focusKeyword": "SEO expert",
+      "canonical": "https://www.wakilhafiz.com/",
+      "robots": "index, follow",
+      "ogImage": "https://www.wakilhafiz.com/opengraph-image"
+    },
+    "services": {
+      "title": "SEO Services — Sayed Waqilul Hafiz",
+      "description": "On-page SEO, technical SEO, off-page SEO, keyword research, analytics and AEO/GEO/AI search services by Sayed Waqilul Hafiz.",
+      "focusKeyword": "SEO services",
+      "canonical": "https://www.wakilhafiz.com/services",
+      "robots": "index, follow",
+      "ogImage": "https://www.wakilhafiz.com/opengraph-image"
+    },
+    "tools": {
+      "title": "Free SEO & AI-Search Tools — Sayed Waqilul Hafiz",
+      "description": "Interactive browser-based tools: Google SERP snippet preview with character limits and AI search readiness checklist for AEO/GEO.",
+      "focusKeyword": "free SEO tools",
+      "canonical": "https://www.wakilhafiz.com/tools",
+      "robots": "index, follow",
+      "ogImage": "https://www.wakilhafiz.com/opengraph-image"
+    },
+    "experience": {
+      "title": "Professional Experience — Sayed Waqilul Hafiz",
+      "description": "Professional SEO experience of Sayed Waqilul Hafiz across ScaleUp Ads Agency, Intellec IT Ltd., and BizMappers Ltd.",
+      "focusKeyword": "SEO experience",
+      "canonical": "https://www.wakilhafiz.com/experience",
+      "robots": "index, follow",
+      "ogImage": "https://www.wakilhafiz.com/opengraph-image"
+    },
+    "about": {
+      "title": "About Me — Sayed Waqilul Hafiz",
+      "description": "Learn about Sayed Waqilul Hafiz, SEO Expert & Digital Marketer based in Dhaka, Bangladesh. Education, courses, certifications and skills.",
+      "focusKeyword": "Sayed Waqilul Hafiz",
+      "canonical": "https://www.wakilhafiz.com/about",
+      "robots": "index, follow",
+      "ogImage": "https://www.wakilhafiz.com/opengraph-image"
+    },
+    "contact": {
+      "title": "Contact Sayed Waqilul Hafiz — SEO Consultant",
+      "description": "Get in touch with Sayed Waqilul Hafiz for SEO audits, consulting, technical fixes, and organic growth strategies.",
+      "focusKeyword": "contact SEO expert",
+      "canonical": "https://www.wakilhafiz.com/contact",
+      "robots": "index, follow",
+      "ogImage": "https://www.wakilhafiz.com/opengraph-image"
+    }
+  },
+  "snippets": {
+    "googleVerification": "",
+    "googleAnalyticsId": "",
+    "headerScripts": "",
+    "footerScripts": ""
+  },
+  "blog": [
+    {
+      "id": "aeo-geo-future-of-seo",
+      "slug": "aeo-geo-future-of-seo",
+      "title": "AEO & GEO: The Future of SEO in the Age of AI Search",
+      "description": "How Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) are transforming organic search visibility in Google AI Overviews, Perplexity, and ChatGPT.",
+      "content": "Traditional search engine optimization was built around keywords, backlinks, and rankings on ten blue links.\n\nToday, search is transforming rapidly. With Google AI Overviews, Perplexity, and ChatGPT Search, users get synthesized, direct answers without clicking multiple links.\n\n### What is Answer Engine Optimization (AEO)?\nAEO is the practice of structuring your website content so AI answer engines can easily extract direct, high-confidence answers to search queries. Key pillars include:\n- **Direct answers:** Providing a concise 2-sentence answer directly below query headings.\n- **Schema markup:** Feeding semantic structured data (FAQ, HowTo, Person, Organization).\n- **Conversational phrasing:** Optimizing for natural language questions.\n\n### What is Generative Engine Optimization (GEO)?\nGEO focuses on citation readiness. Generative models only cite sources they deem authoritative, factual, and corroborated by secondary sources.\n\nTo succeed in 2026, brands must combine classic technical SEO with entity authority and AI-friendly formatting.",
+      "category": "AI Search",
+      "tags": ["AEO", "GEO", "AI Search", "SEO 2026"],
+      "author": "Sayed Waqilul Hafiz",
+      "date": "Oct 17, 2026",
+      "published": true,
+      "seoTitle": "AEO & GEO: The Future of SEO in the Age of AI Search",
+      "seoDescription": "Discover how Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) are shaping the future of organic search."
+    },
+    {
+      "id": "technical-seo-audit-checklist",
+      "slug": "technical-seo-audit-checklist",
+      "title": "Technical SEO Audit Checklist: 10 Critical Fixes for 2026",
+      "description": "A comprehensive checklist to identify crawl errors, indexing hurdles, Core Web Vitals issues, and structured data gaps.",
+      "content": "A high-ranking website begins with a flawless technical foundation. Even the best content will fail if search engine crawlers cannot parse, render, or index your pages.\n\n### 1. Crawlability & robots.txt\nVerify that your robots.txt file does not accidentally disallow crucial assets (CSS, JS) or content directories. Ensure your XML sitemap URL is declared properly.\n\n### 2. Canonical Tags & Duplicate Content\nEvery page must have an absolute canonical link tag (`rel=\"canonical\"`) pointing to the primary preferred URL version, avoiding www vs non-www or protocol duplicates.\n\n### 3. Core Web Vitals\nGoogle heavily weighs user experience metrics:\n- **Largest Contentful Paint (LCP)**: Aim under 2.5 seconds.\n- **Interaction to Next Paint (INP)**: Ensure UI responds in under 200ms.\n- **Cumulative Layout Shift (CLS)**: Keep layout shifts under 0.1.\n\n### 4. Semantic Schema & Rich Results\nAdd JSON-LD structured data for Breadcrumbs, Articles, and Organization entities to earn rich visual SERP snippets.\n\nPrioritizing these fixes will guarantee your website stays indexable and competitive.",
+      "category": "Technical SEO",
+      "tags": ["Technical SEO", "Site Audit", "Crawlability", "Core Web Vitals"],
+      "author": "Sayed Waqilul Hafiz",
+      "date": "Oct 15, 2026",
+      "published": true,
+      "seoTitle": "Technical SEO Audit Checklist: 10 Critical Fixes for 2026",
+      "seoDescription": "Step-by-step checklist to audit and fix your technical SEO, crawlability, and indexing bottlenecks."
+    }
+  ]
+}

@@ -6,15 +6,25 @@ import { SectionLabel, SectionHeading, Chip } from "@/components/ui";
 import { GraduationCap, Award, BookOpen, Layers } from "lucide-react";
 import portraitPhoto from "@/public/images/sayed.jpg";
 
+import { getPageSeo } from "@/lib/admin-store";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
-export const metadata: Metadata = {
-  title: "About Me",
-  description:
-    "Learn about Sayed Waqilul Hafiz, SEO Expert & Digital Marketer based in Dhaka, Bangladesh. Education, courses, certifications and skills.",
-  alternates: { canonical: "/about" },
-  openGraph: { url: `${siteUrl}/about` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("about");
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonical || "/about" },
+    openGraph: {
+      url: `${siteUrl}/about`,
+      title: seo.title,
+      description: seo.description,
+      images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+    },
+    robots: seo.robots || "index, follow",
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",

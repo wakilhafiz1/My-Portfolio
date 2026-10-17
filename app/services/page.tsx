@@ -7,15 +7,25 @@ import {
   FileText, Wrench, Link2, Search, BarChart2, Sparkles,
 } from "lucide-react";
 
+import { getPageSeo } from "@/lib/admin-store";
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
-export const metadata: Metadata = {
-  title: "SEO Services",
-  description:
-    "On-page SEO, technical SEO, off-page SEO, keyword research, analytics and AEO/GEO/AI search services by Sayed Waqilul Hafiz.",
-  alternates: { canonical: "/services" },
-  openGraph: { url: `${siteUrl}/services` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getPageSeo("services");
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonical || "/services" },
+    openGraph: {
+      url: `${siteUrl}/services`,
+      title: seo.title,
+      description: seo.description,
+      images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+    },
+    robots: seo.robots || "index, follow",
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",

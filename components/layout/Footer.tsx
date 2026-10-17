@@ -1,8 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { person } from "@/lib/data";
 
 export function Footer() {
+  const pathname = usePathname();
   const year = new Date().getFullYear();
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   return (
     <footer className="border-t border-slate-100 bg-white">
@@ -20,6 +28,7 @@ export function Footer() {
             <nav className="flex flex-col gap-2" aria-label="Footer Pages">
               <Link href="/" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Home</Link>
               <Link href="/services" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Services</Link>
+              <Link href="/blog" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Blog</Link>
               <Link href="/tools" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Free tools</Link>
               <Link href="/experience" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">Experience</Link>
               <Link href="/about" className="text-sm text-slate-500 hover:text-indigo-600 transition-colors">About</Link>

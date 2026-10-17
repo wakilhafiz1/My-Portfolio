@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { getSnippetSettings } from "@/lib/admin-store";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -12,58 +14,95 @@ const inter = Inter({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
-    template: "%s | Sayed Waqilul Hafiz",
-  },
-  description:
-    "Sayed Waqilul Hafiz is an SEO expert and digital marketer in Dhaka, Bangladesh, specialising in on-page, technical and off-page SEO, AEO, GEO and AI search optimisation.",
-  keywords: [
-    "SEO expert Bangladesh",
-    "digital marketer Dhaka",
-    "on-page SEO",
-    "technical SEO",
-    "AEO",
-    "GEO",
-    "AI search optimisation",
-  ],
-  authors: [{ name: "Sayed Waqilul Hafiz", url: siteUrl }],
-  creator: "Sayed Waqilul Hafiz",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    siteName: "Sayed Waqilul Hafiz",
-    title: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
-    description:
-      "On-page, technical and off-page SEO, plus AEO, GEO and AI search optimisation. Based in Dhaka, Bangladesh.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
-    description:
-      "On-page, technical and off-page SEO, plus AEO, GEO and AI search optimisation.",
-    images: ["/opengraph-image"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true },
-  },
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const snippets = await getSnippetSettings();
 
-export default function RootLayout({
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
+      template: "%s | Sayed Waqilul Hafiz",
+    },
+    description:
+      "Sayed Waqilul Hafiz is an SEO expert and digital marketer in Dhaka, Bangladesh, specialising in on-page, technical and off-page SEO, AEO, GEO and AI search optimisation.",
+    keywords: [
+      "SEO expert Bangladesh",
+      "digital marketer Dhaka",
+      "on-page SEO",
+      "technical SEO",
+      "AEO",
+      "GEO",
+      "AI search optimisation",
+    ],
+    authors: [{ name: "Sayed Waqilul Hafiz", url: siteUrl }],
+    creator: "Sayed Waqilul Hafiz",
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: siteUrl,
+      siteName: "Sayed Waqilul Hafiz",
+      title: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
+      description:
+        "On-page, technical and off-page SEO, plus AEO, GEO and AI search optimisation. Based in Dhaka, Bangladesh.",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
+      description:
+        "On-page, technical and off-page SEO, plus AEO, GEO and AI search optimisation.",
+      images: ["/opengraph-image"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true },
+    },
+    alternates: { canonical: "/" },
+    verification: snippets.googleVerification
+      ? { google: snippets.googleVerification }
+      : undefined,
+  };
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const snippets = await getSnippetSettings();
+
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
+      <head>
+        {snippets.googleVerification && (
+          <meta name="google-site-verification" content={snippets.googleVerification} />
+        )}
+        {snippets.headerScripts && (
+          <div
+            style={{ display: "none" }}
+            dangerouslySetInnerHTML={{ __html: snippets.headerScripts }}
+          />
+        )}
+      </head>
       <body className="min-h-full flex flex-col bg-white text-slate-900 antialiased">
+        {/* Google Analytics 4 */}
+        {snippets.googleAnalyticsId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${snippets.googleAnalyticsId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${snippets.googleAnalyticsId}');
+              `}
+            </Script>
+          </>
+        )}
         <a href="#main-content" className="skip-to-content">
           Skip to content
         </a>
@@ -72,6 +111,12 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        {snippets.footerScripts && (
+          <div
+            style={{ display: "none" }}
+            dangerouslySetInnerHTML={{ __html: snippets.footerScripts }}
+          />
+        )}
       </body>
     </html>
   );
