@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import os from "os";
 
 export interface PageSeo {
   title: string;
@@ -305,6 +306,23 @@ export async function deleteBlogPost(idOrSlug: string): Promise<boolean> {
 
 // Credentials helpers
 export async function getStoredAuthCredentials(): Promise<{ username: string; password: string }> {
+  // Check /tmp first if running in serverless environment
+  try {
+    const tmpAuthFile = path.join(os.tmpdir(), "admin-auth.json");
+    if (fs.existsSync(tmpAuthFile)) {
+      const content = fs.readFileSync(tmpAuthFile, "utf-8");
+      const parsed = JSON.parse(content);
+      if (parsed.username && parsed.password) {
+        return {
+          username: parsed.username,
+          password: parsed.password,
+        };
+      }
+    }
+  } catch {
+    // ignore
+  }
+
   const store = await getAdminStoreData();
   return {
     username: store.auth?.username || "admin",
@@ -316,10 +334,25 @@ export async function updateStoredAuthCredentials(
   username: string,
   password: string
 ): Promise<boolean> {
+  const cleanUsername = username.trim();
+  const cleanPassword = password.trim();
+
+  // Write to /tmp/admin-auth.json for serverless persistence
+  try {
+    const tmpAuthFile = path.join(os.tmpdir(), "admin-auth.json");
+    fs.writeFileSync(
+      tmpAuthFile,
+      JSON.stringify({ username: cleanUsername, password: cleanPassword }, null, 2),
+      "utf-8"
+    );
+  } catch (e) {
+    console.warn("Could not write /tmp/admin-auth.json:", e);
+  }
+
   const store = await getAdminStoreData();
   store.auth = {
-    username: username.trim(),
-    password: password.trim(),
+    username: cleanUsername,
+    password: cleanPassword,
   };
   return await saveAdminStoreData(store);
 }

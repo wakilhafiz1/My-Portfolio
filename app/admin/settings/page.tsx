@@ -14,7 +14,10 @@ import {
   Eye,
   EyeOff,
   Save,
-  Check,
+  Mail,
+  Send,
+  RefreshCw,
+  Sparkles,
 } from "lucide-react";
 
 export default function AdminSettingsPage() {
@@ -29,7 +32,13 @@ export default function AdminSettingsPage() {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const [updatingCreds, setUpdatingCreds] = useState(false);
+  // Email OTP Verification States
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpCode, setOtpCode] = useState("");
+  const [sendingOtp, setSendingOtp] = useState(false);
+  const [verifyingOtp, setVerifyingOtp] = useState(false);
+  const [devCodeNotice, setDevCodeNotice] = useState<string | null>(null);
+
   const [credsMessage, setCredsMessage] = useState<{
     type: "success" | "error";
     text: string;
@@ -65,17 +74,22 @@ export default function AdminSettingsPage() {
     }
   };
 
-  // Handle password & username update
-  const handleUpdateCredentials = async (e: React.FormEvent) => {
+  // Step 1: Send OTP to Email
+  const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setCredsMessage(null);
+    setDevCodeNotice(null);
 
-    if (!currentPassword) {
-      setCredsMessage({ type: "error", text: "Please enter your current password." });
+    const cleanUser = newUsername.trim();
+    if (cleanUser.length < 3) {
+      setCredsMessage({
+        type: "error",
+        text: "New username must be at least 3 characters long.",
+      });
       return;
     }
 
-    if (newPassword && newPassword.length < 6) {
+    if (!newPassword || newPassword.length < 6) {
       setCredsMessage({
         type: "error",
         text: "New password must be at least 6 characters long.",
@@ -91,15 +105,15 @@ export default function AdminSettingsPage() {
       return;
     }
 
-    setUpdatingCreds(true);
+    setSendingOtp(true);
 
     try {
-      const res = await fetch("/api/admin/credentials", {
+      const res = await fetch("/api/admin/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          currentPassword,
-          newUsername: newUsername.trim(),
+          purpose: "change_credentials",
+          newUsername: cleanUser,
           newPassword,
           confirmPassword,
         }),
@@ -107,25 +121,75 @@ export default function AdminSettingsPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Failed to update credentials.");
+        throw new Error(data.error || "Failed to send verification email.");
+      }
+
+      setOtpSent(true);
+      if (data.isDevFallback && data.devCode) {
+        setDevCodeNotice(data.devCode);
       }
 
       setCredsMessage({
         type: "success",
-        text: "Your username and password have been successfully updated! Use your new credentials for future logins.",
+        text: data.message || "Verification code sent to your email! Please enter the 6 digits below.",
       });
-
-      setCurrentUsername(data.username || newUsername.trim());
-      setCurrentPassword("");
-      setNewPassword("");
-      setConfirmPassword("");
     } catch (err: unknown) {
       setCredsMessage({
         type: "error",
-        text: err instanceof Error ? err.message : "Error updating credentials.",
+        text: err instanceof Error ? err.message : "Error sending verification code.",
       });
     } finally {
-      setUpdatingCreds(false);
+      setSendingOtp(false);
+    }
+  };
+
+  // Step 2: Verify OTP and Activate Credentials
+  const handleVerifyOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCredsMessage(null);
+
+    const cleanOtp = otpCode.trim();
+    if (cleanOtp.length < 6) {
+      setCredsMessage({
+        type: "error",
+        text: "Please enter the complete 6-digit code.",
+      });
+      return;
+    }
+
+    setVerifyingOtp(true);
+
+    try {
+      const res = await fetch("/api/admin/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp: cleanOtp }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Verification failed. Please check the code.");
+      }
+
+      setCredsMessage({
+        type: "success",
+        text: "Congratulations! Your new username and password are now verified and active. You will use these new credentials to log in from now on.",
+      });
+
+      setCurrentUsername(data.username || newUsername.trim());
+      setOtpSent(false);
+      setOtpCode("");
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setDevCodeNotice(null);
+    } catch (err: unknown) {
+      setCredsMessage({
+        type: "error",
+        text: err instanceof Error ? err.message : "Verification error.",
+      });
+    } finally {
+      setVerifyingOtp(false);
     }
   };
 
@@ -227,7 +291,7 @@ export default function AdminSettingsPage() {
           <span>Security &amp; System Settings</span>
         </h1>
         <p className="text-xs text-slate-500 mt-1">
-          Change your admin login credentials, view session security, and manage database backups.
+          Verify and set custom admin login credentials via email, monitor active sessions, and manage backups.
         </p>
       </div>
 
@@ -239,11 +303,15 @@ export default function AdminSettingsPage() {
               <KeyRound size={20} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
-                Change Username &amp; Password
+              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <span>Set Custom Username &amp; Password</span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">
+                  <Mail size={11} />
+                  <span>Email Verified</span>
+                </span>
               </h2>
               <p className="text-xs text-slate-500">
-                Update your login password and administrative username
+                Verify via <strong className="text-slate-700">waqilhafiz333@gmail.com</strong> to activate your new custom credentials
               </p>
             </div>
           </div>
@@ -271,167 +339,177 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
-        <form onSubmit={handleUpdateCredentials} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* New Username */}
+        {devCodeNotice && (
+          <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-2">
             <div>
-              <label
-                htmlFor="newUsername"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
-              >
-                New Username
-              </label>
-              <input
-                id="newUsername"
-                type="text"
-                required
-                value={newUsername}
-                onChange={(e) => setNewUsername(e.target.value)}
-                placeholder="Enter new username"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
-              />
+              <span className="font-bold">Test/Dev Verification Code: </span>
+              <span className="font-mono bg-white px-2 py-0.5 rounded border border-amber-300 font-bold text-sm tracking-wider">
+                {devCodeNotice}
+              </span>
             </div>
-
-            {/* Current Password */}
-            <div>
-              <label
-                htmlFor="currentPassword"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
-              >
-                Current Password <span className="text-rose-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  id="currentPassword"
-                  type={showCurrentPassword ? "text" : "password"}
-                  required
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder="Enter current password"
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
-                >
-                  {showCurrentPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                </button>
-              </div>
-            </div>
-
-            {/* New Password */}
-            <div>
-              <label
-                htmlFor="newPassword"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
-              >
-                New Password (minimum 6 characters)
-              </label>
-              <div className="relative">
-                <input
-                  id="newPassword"
-                  type={showNewPassword ? "text" : "password"}
-                  required
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="Enter strong new password"
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowNewPassword(!showNewPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
-                >
-                  {showNewPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                </button>
-              </div>
-            </div>
-
-            {/* Confirm New Password */}
-            <div>
-              <label
-                htmlFor="confirmPassword"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
-              >
-                Confirm New Password
-              </label>
-              <div className="relative">
-                <input
-                  id="confirmPassword"
-                  type={showConfirmPassword ? "text" : "password"}
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-type new password"
-                  className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
-                >
-                  {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                </button>
-              </div>
-            </div>
+            <span className="text-[11px] text-amber-700">
+              (Use this code below to verify)
+            </span>
           </div>
+        )}
 
-          <div className="pt-2">
-            <button
-              type="submit"
-              disabled={updatingCreds}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
-            >
-              <Save size={15} />
-              <span>{updatingCreds ? "Updating..." : "Save New Password"}</span>
-            </button>
-          </div>
-        </form>
+        {!otpSent ? (
+          /* Step 1: Input New Credentials Form */
+          <form onSubmit={handleSendOtp} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* New Username */}
+              <div>
+                <label
+                  htmlFor="newUsername"
+                  className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
+                >
+                  New Username <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  id="newUsername"
+                  type="text"
+                  required
+                  value={newUsername}
+                  onChange={(e) => setNewUsername(e.target.value)}
+                  placeholder="Enter custom username"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                />
+              </div>
+
+              {/* Notification note */}
+              <div className="flex flex-col justify-end">
+                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 flex items-center gap-2">
+                  <Mail size={15} className="text-indigo-600 shrink-0" />
+                  <span>A 6-digit confirmation code will be sent to <strong>waqilhafiz333@gmail.com</strong></span>
+                </div>
+              </div>
+
+              {/* New Password */}
+              <div>
+                <label
+                  htmlFor="newPassword"
+                  className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
+                >
+                  New Password <span className="text-rose-500">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="newPassword"
+                    type={showNewPassword ? "text" : "password"}
+                    required
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Enter minimum 6 characters"
+                    className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPassword(!showNewPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
+                  >
+                    {showNewPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Confirm New Password */}
+              <div>
+                <label
+                  htmlFor="confirmPassword"
+                  className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
+                >
+                  Confirm New Password <span className="text-rose-500">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="confirmPassword"
+                    type={showConfirmPassword ? "text" : "password"}
+                    required
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter new password"
+                    className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
+                  >
+                    {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={sendingOtp}
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
+              >
+                <Send size={15} />
+                <span>{sendingOtp ? "Sending Verification Code..." : "Send Verification Code to Email"}</span>
+              </button>
+            </div>
+          </form>
+        ) : (
+          /* Step 2: OTP Verification Form */
+          <form onSubmit={handleVerifyOtp} className="space-y-4">
+            <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+              <p className="text-xs text-indigo-900 font-semibold mb-1">
+                Enter Verification Code
+              </p>
+              <p className="text-[11px] text-indigo-700 mb-3">
+                We sent a 6-digit confirmation code to <strong>waqilhafiz333@gmail.com</strong>.
+              </p>
+
+              <div className="max-w-xs">
+                <input
+                  type="text"
+                  required
+                  maxLength={6}
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
+                  placeholder="123456"
+                  className="w-full text-center tracking-[8px] text-xl font-bold py-2.5 rounded-xl border border-indigo-200 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400 font-mono"
+                  autoFocus
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                disabled={verifyingOtp}
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
+              >
+                <CheckCircle2 size={15} />
+                <span>{verifyingOtp ? "Verifying..." : "Verify & Activate New Credentials"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setOtpSent(false)}
+                className="text-xs text-slate-500 hover:text-slate-800 px-3 py-2"
+              >
+                ← Edit details
+              </button>
+            </div>
+          </form>
+        )}
 
         <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950 space-y-2">
           <div className="flex items-center gap-1.5 font-bold text-indigo-900">
             <Lock size={14} />
-            <span>Alternative: Changing Credentials via Vercel Environment Variables</span>
+            <span>Permanent Cross-Device Persistence (Optional Vercel Environment Variables)</span>
           </div>
           <p className="text-indigo-800 leading-relaxed text-[11px]">
-            You can also configure credentials directly in your Vercel Dashboard (<code className="bg-white px-1 py-0.5 rounded font-mono">Settings &rarr; Environment Variables</code>):
+            Once verified, your credentials stay permanently active on this device. If you also want universal sync across every device without cookies, you can set them in your Vercel Dashboard (<code className="bg-white px-1 py-0.5 rounded font-mono">Settings &rarr; Environment Variables</code>):
           </p>
           <div className="bg-white/80 p-3 rounded-xl border border-indigo-200/60 font-mono text-[11px] text-indigo-900 space-y-1">
-            <div><strong>ADMIN_USERNAME</strong> = your_custom_username</div>
-            <div><strong>ADMIN_PASSWORD</strong> = your_custom_password</div>
-            <div><strong>ADMIN_JWT_SECRET</strong> = a_random_32_character_string</div>
-          </div>
-          <p className="text-[11px] text-indigo-700">
-            If environment variables are provided in Vercel, they take highest priority and protect against accidental overwrites.
-          </p>
-        </div>
-      </div>
-
-      {/* Cloud Database / Upstash Card */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-4">
-        <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-          <div className="p-2.5 rounded-xl bg-purple-50 text-purple-600">
-            <Server size={20} />
-          </div>
-          <div>
-            <h2 className="text-sm font-bold text-slate-900">Cloud Data Persistence</h2>
-            <p className="text-xs text-slate-500">
-              Zero-redeploy instant cloud syncing via Upstash Redis
-            </p>
-          </div>
-        </div>
-
-        <div className="text-xs text-slate-600 space-y-2 leading-relaxed">
-          <p>
-            Your admin panel stores SEO changes, GSC codes, blog posts, and credentials directly in <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-800">data/admin-store.json</code>.
-          </p>
-          <p>
-            To enable 100% persistent cloud saves on Vercel without creating git commits for every edit, you can optionally connect a free <strong>Upstash Redis</strong> database in Vercel Environment Variables:
-          </p>
-          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-[11px] text-slate-800 space-y-1">
-            <div>UPSTASH_REDIS_REST_URL = https://your-redis.upstash.io</div>
-            <div>UPSTASH_REDIS_REST_TOKEN = your_upstash_token</div>
+            <div><strong>ADMIN_USERNAME</strong> = your_chosen_username</div>
+            <div><strong>ADMIN_PASSWORD</strong> = your_chosen_password</div>
+            <div><strong>RESEND_API_KEY</strong> = re_... (for automated email dispatch)</div>
           </div>
         </div>
       </div>
@@ -452,58 +530,68 @@ export default function AdminSettingsPage() {
 
         {statusMessage && (
           <div
-            className={`p-4 rounded-2xl text-xs font-semibold flex items-center gap-2.5 ${
+            className={`p-3.5 rounded-xl text-xs font-medium flex items-center gap-2 ${
               statusMessage.type === "success"
                 ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                 : "bg-rose-50 text-rose-800 border border-rose-200"
             }`}
           >
             {statusMessage.type === "success" ? (
-              <CheckCircle2 size={16} />
+              <CheckCircle2 size={16} className="text-emerald-600" />
             ) : (
-              <AlertTriangle size={16} />
+              <AlertTriangle size={16} className="text-rose-600" />
             )}
             <span>{statusMessage.text}</span>
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl border border-slate-200 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Export Data Backup
-            </h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Download all page SEO tags, verification codes, and blog articles as a single JSON file.
-            </p>
-            <button
-              type="button"
-              onClick={handleDownloadBackup}
-              disabled={downloading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white px-4 py-2.5 text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
-            >
-              <Download size={14} />
-              <span>{downloading ? "Generating..." : "Download JSON Backup"}</span>
-            </button>
+          {/* Download JSON */}
+          <div className="p-5 rounded-2xl border border-slate-200/70 bg-slate-50/50 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">
+                Export Website Backup
+              </h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Download a complete JSON snapshot of all your on-page SEO tags, Google tracking codes, and published blog posts.
+              </p>
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={handleDownloadBackup}
+                disabled={downloading}
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 text-xs font-semibold shadow-sm transition-all disabled:opacity-50"
+              >
+                <Download size={14} />
+                <span>{downloading ? "Exporting..." : "Download JSON Snapshot"}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="p-4 rounded-2xl border border-slate-200 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Restore from Backup
-            </h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Upload a previously exported JSON backup file to instantly restore your content and SEO.
-            </p>
-            <label className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 hover:border-slate-400 bg-white text-slate-800 px-4 py-2.5 text-xs font-semibold shadow-xs cursor-pointer transition-all">
-              <Upload size={14} />
-              <span>{uploading ? "Restoring..." : "Select File to Restore"}</span>
-              <input
-                type="file"
-                accept=".json"
-                onChange={handleFileUpload}
-                disabled={uploading}
-                className="hidden"
-              />
-            </label>
+          {/* Upload JSON */}
+          <div className="p-5 rounded-2xl border border-slate-200/70 bg-slate-50/50 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">
+                Restore Website Backup
+              </h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Upload a previously exported JSON backup file to instantly restore your SEO configurations and blog posts.
+              </p>
+            </div>
+            <div>
+              <label className="inline-flex items-center gap-2 rounded-xl bg-white border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 px-4 py-2.5 text-xs font-semibold shadow-xs cursor-pointer transition-all">
+                <Upload size={14} />
+                <span>{uploading ? "Importing..." : "Upload JSON Backup"}</span>
+                <input
+                  type="file"
+                  accept=".json,application/json"
+                  className="hidden"
+                  onChange={handleFileUpload}
+                  disabled={uploading}
+                />
+              </label>
+            </div>
           </div>
         </div>
       </div>

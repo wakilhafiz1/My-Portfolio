@@ -3,6 +3,7 @@ import {
   isAdminAuthenticated,
   getAdminCredentials,
   setAdminSession,
+  setCustomCredentialsCookie,
 } from "@/lib/admin-auth";
 import { updateStoredAuthCredentials } from "@/lib/admin-store";
 
@@ -71,6 +72,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Save updated credentials
+    await setCustomCredentialsCookie(trimmedUsername, newPassword);
     await updateStoredAuthCredentials(trimmedUsername, newPassword);
 
     // Refresh active session token with new username
