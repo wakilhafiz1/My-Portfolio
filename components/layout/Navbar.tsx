@@ -10,7 +10,6 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
-  { href: "/tools", label: "Free tools" },
   { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
   { href: "/case-studies", label: "Case Studies" },
@@ -55,25 +54,27 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100/80 transition-shadow duration-200 ${
-        scrolled ? "shadow-sm" : ""
+      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100/90 transition-shadow duration-200 ${
+        scrolled ? "shadow-xs" : ""
       }`}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
+          {/* Logo (never truncated) */}
           <Link
             href="/"
-            className="flex items-center gap-2 sm:gap-2.5 font-bold text-slate-900 min-w-0 transition-all duration-200 hover:opacity-85 hover:-translate-y-0.5"
+            className="flex items-center gap-2.5 font-bold text-slate-900 shrink-0 whitespace-nowrap transition-all duration-200 hover:opacity-85 hover:-translate-y-0.5"
           >
-            <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
               SW
             </span>
-            <span className="text-[15px] sm:text-[17px] font-bold text-slate-950 truncate">{person.name}</span>
+            <span className="text-[15px] sm:text-[17px] font-bold text-slate-950 whitespace-nowrap">
+              {person.name}
+            </span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1.5" aria-label="Main navigation">
+          {/* Desktop Navigation (single line without wrapping) */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0" aria-label="Main navigation">
             {navLinks.map((link) => {
               const isServices = link.href === "/services";
               const active =
@@ -93,7 +94,7 @@ export function Navbar() {
                     <Link
                       href="/services"
                       onClick={() => setServicesDropdownOpen(false)}
-                      className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-all duration-200 ${
+                      className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 xl:px-3.5 py-2 text-[14px] xl:text-[15px] font-medium transition-all duration-200 ${
                         active
                           ? "text-slate-950 font-semibold bg-slate-100/90 shadow-2xs"
                           : "text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 hover:-translate-y-0.5"
@@ -110,7 +111,7 @@ export function Navbar() {
                         }`}
                       />
                       {active && (
-                        <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-indigo-600 rounded-full" />
+                        <span className="absolute bottom-1 left-3 xl:left-3.5 right-3 xl:right-3.5 h-0.5 bg-indigo-600 rounded-full" />
                       )}
                     </Link>
 
@@ -144,7 +145,7 @@ export function Navbar() {
                               .filter((item) => !item.isMain)
                               .map((item) => (
                                 <Link
-                                  key={item.title}
+                                   key={item.title}
                                   href={item.href}
                                   onClick={() => setServicesDropdownOpen(false)}
                                   className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-all group"
@@ -165,27 +166,27 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-full px-4 py-2 text-[15px] font-medium transition-all duration-200 ${
+                  className={`relative inline-flex items-center whitespace-nowrap rounded-full px-3 xl:px-3.5 py-2 text-[14px] xl:text-[15px] font-medium transition-all duration-200 ${
                     active
                       ? "text-slate-950 font-semibold bg-slate-100/90 shadow-2xs"
                       : "text-slate-600 hover:text-slate-950 hover:bg-slate-100/80 hover:-translate-y-0.5"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
                   {active && (
-                    <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-indigo-600 rounded-full" />
+                    <span className="absolute bottom-1 left-3 xl:left-3.5 right-3 xl:right-3.5 h-0.5 bg-indigo-600 rounded-full" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Hire me CTA */}
-          <div className="hidden md:block">
+          {/* Hire me CTA (always single line) */}
+          <div className="hidden lg:block shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 active:scale-95"
+              className="whitespace-nowrap inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 active:scale-95"
             >
               Hire me
             </Link>
@@ -193,13 +194,13 @@ export function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden rounded-md p-2 text-slate-600 hover:bg-slate-100 transition-colors"
+            className="lg:hidden rounded-xl p-2 text-slate-700 hover:bg-slate-100 transition-colors"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
@@ -207,7 +208,7 @@ export function Navbar() {
         {open && (
           <nav
             id="mobile-menu"
-            className="md:hidden border-t border-slate-100 py-3"
+            className="lg:hidden border-t border-slate-100 py-3 space-y-1"
             aria-label="Mobile navigation"
           >
             {navLinks.map((link) => {
@@ -303,11 +304,11 @@ export function Navbar() {
                 </Link>
               );
             })}
-            <div className="mt-3 px-4">
+            <div className="mt-4 px-4 pt-2 border-t border-slate-100">
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="block text-center rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+                className="block text-center rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors shadow-xs"
               >
                 Hire me
               </Link>
