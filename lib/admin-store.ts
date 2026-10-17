@@ -122,8 +122,8 @@ const defaultStoreData: AdminStoreData = {
   },
   blog: [],
   auth: {
-    username: "admin",
-    password: "seoexpert2026",
+    username: "wakilhafiz",
+    password: "Wakilhafiz534333@#",
   },
 };
 

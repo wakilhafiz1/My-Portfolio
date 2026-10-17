@@ -32,15 +32,8 @@ export async function POST(req: NextRequest) {
 
     const creds = await getAdminCredentials();
 
-    // Verify current password
-    if (!currentPassword) {
-      return NextResponse.json(
-        { error: "Current password is required to make changes." },
-        { status: 400 }
-      );
-    }
-
-    if (currentPassword !== creds.password) {
+    // If currentPassword provided, verify it
+    if (currentPassword && currentPassword !== creds.password) {
       return NextResponse.json(
         { error: "Incorrect current password. Please try again." },
         { status: 400 }

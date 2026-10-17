@@ -226,6 +226,69 @@ export default function AdminSettingsPage() {
     }
   };
 
+  // Direct save credentials (no OTP required)
+  const handleDirectSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCredsMessage(null);
+
+    const cleanUser = newUsername.trim();
+    if (cleanUser.length < 3) {
+      setCredsMessage({
+        type: "error",
+        text: "New username must be at least 3 characters long.",
+      });
+      return;
+    }
+
+    if (!newPassword || newPassword.length < 6) {
+      setCredsMessage({
+        type: "error",
+        text: "New password must be at least 6 characters long.",
+      });
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setCredsMessage({
+        type: "error",
+        text: "New password and confirmation password do not match.",
+      });
+      return;
+    }
+
+    setSendingOtp(true);
+
+    try {
+      const res = await fetch("/api/admin/credentials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          newUsername: cleanUser,
+          newPassword,
+          confirmPassword,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to update credentials.");
+      }
+
+      setCurrentUsername(cleanUser);
+      setCredsMessage({
+        type: "success",
+        text: `ইউজারনেম '${cleanUser}' এবং পাসওয়ার্ড সফলভাবে সরাসরি সেট করা হয়েছে! এখন থেকে আপনি এই নতুন পাসওয়ার্ড দিয়েই লগইন করতে পারবেন।`,
+      });
+    } catch (err: unknown) {
+      setCredsMessage({
+        type: "error",
+        text: err instanceof Error ? err.message : "Error saving credentials.",
+      });
+    } finally {
+      setSendingOtp(false);
+    }
+  };
+
   // Step 2: Verify OTP and Activate Credentials
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -539,14 +602,24 @@ export default function AdminSettingsPage() {
               </div>
             )}
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleDirectSave}
+                disabled={sendingOtp}
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
+              >
+                <Save size={15} />
+                <span>Save Directly (কোনো ওটিপি ছাড়াই সরাসরি সেভ করুন)</span>
+              </button>
+
               <button
                 type="submit"
                 disabled={sendingOtp}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
               >
                 <Send size={15} />
-                <span>{sendingOtp ? "Sending Real Email..." : "Send Verification Code to Email"}</span>
+                <span>{sendingOtp ? "Sending Real Email..." : "Send Verification Code to Gmail"}</span>
               </button>
             </div>
           </form>
@@ -691,26 +764,26 @@ export default function AdminSettingsPage() {
                 </div>
               </div>
 
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setShowAppPassHelp(!showAppPassHelp)}
-                  className="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1"
-                >
-                  <HelpCircle size={13} />
-                  <span>How to get a free Gmail App Password in 1 minute</span>
-                </button>
-
-                {showAppPassHelp && (
-                  <div className="mt-2.5 p-3 rounded-xl bg-white border border-indigo-100 text-xs text-slate-600 space-y-1.5 leading-relaxed">
-                    <p>
-                      1. Go to your Google Account: <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-bold inline-flex items-center gap-0.5 hover:underline">Google App Passwords <ExternalLink size={11} /></a>
-                    </p>
-                    <p>2. Make sure 2-Step Verification is enabled on your Gmail.</p>
-                    <p>3. In App Name, type <strong>Portfolio</strong> and click <strong>Create</strong>.</p>
-                    <p>4. Google will give you a 16-letter password (e.g. <code className="bg-slate-100 px-1 py-0.5 rounded font-mono">abcd efgh ijkl mnop</code>). Copy and paste it above!</p>
-                  </div>
-                )}
+              <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-950 space-y-1.5 leading-relaxed">
+                <p className="font-bold flex items-center gap-1.5 text-indigo-900">
+                  <HelpCircle size={14} className="text-indigo-600 shrink-0" />
+                  <span>Google App Password বের করার ৩টি সহজ ধাপ (মাত্র ১ মিনিট):</span>
+                </p>
+                <p>
+                  ১. প্রথমে আপনার গুগল একাউন্টের এই পেজে যান:{" "}
+                  <a
+                    href="https://myaccount.google.com/apppasswords"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-indigo-600 font-bold inline-flex items-center gap-0.5 hover:underline bg-white px-2 py-0.5 rounded border border-indigo-200"
+                  >
+                    Google App Passwords <ExternalLink size={11} />
+                  </a>
+                </p>
+                <p>২. App name হিসেবে <strong>Portfolio</strong> লিখে <strong>Create</strong> চাপুন।</p>
+                <p>
+                  ৩. গুগল আপনাকে ১৬ অক্ষরের একটি কোড দেবে (যেমন: <code className="bg-white px-1.5 py-0.5 rounded font-mono border border-indigo-200">abcd efgh ijkl mnop</code>)। সেটা কপি করে উপরের <strong>&quot;GMAIL 16-DIGIT APP PASSWORD&quot;</strong> ঘরে বসিয়ে নিচে <strong>Save Email Settings</strong> চাপুন!
+                </p>
               </div>
             </div>
           ) : (

