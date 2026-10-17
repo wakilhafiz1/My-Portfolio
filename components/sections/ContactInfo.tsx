@@ -7,7 +7,11 @@ import { LinkedInIcon, FacebookIcon } from "@/components/ui/SocialIcons";
 import { person } from "@/lib/data";
 import portraitPhoto from "@/public/images/sayed.jpg";
 
-export function ContactInfo() {
+interface ContactInfoProps {
+  imageAlt?: string;
+}
+
+export function ContactInfo({ imageAlt }: ContactInfoProps = {}) {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -27,7 +31,7 @@ export function ContactInfo() {
         <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-full border-4 border-white shadow-md bg-slate-100">
           <Image
             src={portraitPhoto}
-            alt={person.name}
+            alt={imageAlt || person.name}
             fill
             sizes="80px"
             className="object-cover object-top"

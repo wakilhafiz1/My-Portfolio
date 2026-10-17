@@ -14,11 +14,13 @@ import {
   Menu,
   X,
   PlusCircle,
+  Image as ImageIcon,
 } from "lucide-react";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/seo", label: "On-Page SEO", icon: Search },
+  { href: "/admin/media", label: "Media & Images SEO", icon: ImageIcon },
   { href: "/admin/blog", label: "Blog Posts", icon: FileText, subItems: [{ href: "/admin/blog/new", label: "Add New Post" }] },
   { href: "/admin/snippets", label: "GSC & Code Snippets", icon: Code2 },
   { href: "/admin/settings", label: "Settings & Password", icon: Settings },

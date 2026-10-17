@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import portraitPhoto from "@/public/images/sayed.jpg";
+import { getMediaAlt } from "@/lib/admin-store";
 
-export function ClosingCta() {
+export async function ClosingCta() {
+  const ctaAlt = await getMediaAlt("closing-cta-avatar", "Sayed Waqilul Hafiz");
+
   return (
     <section className="bg-white pb-16 sm:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -11,7 +14,7 @@ export function ClosingCta() {
           <div className="mx-auto mb-5 h-16 w-16 overflow-hidden rounded-full ring-2 ring-white shadow-md">
             <Image
               src={portraitPhoto}
-              alt="Sayed Waqilul Hafiz"
+              alt={ctaAlt}
               width={64}
               height={64}
               className="h-full w-full object-cover object-top"

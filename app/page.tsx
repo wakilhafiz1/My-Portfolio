@@ -12,7 +12,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { person, faqItems } from "@/lib/data";
 
-import { getPageSeo } from "@/lib/admin-store";
+import { getPageSeo, getMediaAlt } from "@/lib/admin-store";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
@@ -89,14 +89,19 @@ const jsonLd = {
   ],
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const heroAlt = await getMediaAlt(
+    "hero-portrait",
+    "Sayed Waqilul Hafiz — SEO Expert and Digital Marketer, Dhaka, Bangladesh"
+  );
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HeroSection />
+      <HeroSection imageAlt={heroAlt} />
       <SkillsMarquee />
       <StatsStrip />
       <ServicesGrid />

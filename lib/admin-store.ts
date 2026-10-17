@@ -46,15 +46,104 @@ export interface AdminEmailConfig {
   resendApiKey?: string;
 }
 
+export interface MediaItem {
+  id: string;
+  title: string;
+  src: string;
+  alt: string;
+  focusKeyword?: string;
+  caption?: string;
+  description?: string;
+  usedIn: string;
+  width?: number;
+  height?: number;
+  fileSize?: string;
+  fileType?: string;
+}
+
 export interface AdminStoreData {
   seo: Record<string, PageSeo>;
   snippets: SnippetSettings;
   blog: BlogPost[];
   auth?: AdminAuthData;
   emailConfig?: AdminEmailConfig;
+  media?: MediaItem[];
 }
 
 const STORE_FILE = path.join(process.cwd(), "data", "admin-store.json");
+
+export const defaultMediaItems: MediaItem[] = [
+  {
+    id: "hero-portrait",
+    title: "Sayed Waqilul Hafiz - Main Hero Portrait Photo",
+    src: "/images/sayed.jpg",
+    alt: "Sayed Waqilul Hafiz — SEO Expert and Digital Marketer, Dhaka, Bangladesh",
+    focusKeyword: "SEO Expert Bangladesh",
+    caption: "Professional portrait headshot of Sayed Waqilul Hafiz",
+    description: "Featured on homepage hero section to build immediate trust and entity recognition in Google Knowledge Graph.",
+    usedIn: "Homepage Hero Section",
+    width: 800,
+    height: 1040,
+    fileSize: "177 KB",
+    fileType: "image/jpeg",
+  },
+  {
+    id: "about-portrait",
+    title: "Sayed Waqilul Hafiz - About Me Biography Portrait",
+    src: "/images/sayed.jpg",
+    alt: "Sayed Waqilul Hafiz, SEO expert and digital marketer in Dhaka",
+    focusKeyword: "Sayed Waqilul Hafiz",
+    caption: "Sayed Waqilul Hafiz profile image on About Me page",
+    description: "Biography section portrait reinforcing personal branding and E-E-A-T author signals.",
+    usedIn: "About Page (Bio Section)",
+    width: 800,
+    height: 1040,
+    fileSize: "177 KB",
+    fileType: "image/jpeg",
+  },
+  {
+    id: "contact-avatar",
+    title: "Sayed Waqilul Hafiz - Contact Header Avatar",
+    src: "/images/sayed.jpg",
+    alt: "Sayed Waqilul Hafiz",
+    focusKeyword: "Contact SEO Expert",
+    caption: "Circular portrait avatar above contact form and social handles",
+    description: "Avatar displayed on contact page giving visitors a personal connection when reaching out.",
+    usedIn: "Contact Page Header",
+    width: 80,
+    height: 80,
+    fileSize: "177 KB",
+    fileType: "image/jpeg",
+  },
+  {
+    id: "closing-cta-avatar",
+    title: "Sayed Waqilul Hafiz - Closing CTA Avatar",
+    src: "/images/sayed.jpg",
+    alt: "Sayed Waqilul Hafiz",
+    focusKeyword: "SEO Consultant",
+    caption: "Call-to-action circular avatar",
+    description: "Featured in the bottom CTA banner inviting clients to get in touch.",
+    usedIn: "Closing CTA Section",
+    width: 64,
+    height: 64,
+    fileSize: "177 KB",
+    fileType: "image/jpeg",
+  },
+  {
+    id: "og-image",
+    title: "Sayed Waqilul Hafiz - OpenGraph & Social Share Preview",
+    src: "/opengraph-image",
+    alt: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer Social Preview Card",
+    focusKeyword: "Sayed Waqilul Hafiz Portfolio",
+    caption: "Dynamic social media link preview card",
+    description: "Rendered automatically when website URLs are shared on Facebook, LinkedIn, X (Twitter), and WhatsApp.",
+    usedIn: "Social Media Sharing (OpenGraph / Twitter Cards)",
+    width: 1200,
+    height: 630,
+    fileSize: "Dynamic PNG",
+    fileType: "image/png",
+  },
+];
 
 // Default initial state
 const defaultStoreData: AdminStoreData = {
@@ -125,6 +214,7 @@ const defaultStoreData: AdminStoreData = {
     username: "wakilhafiz",
     password: "Wakilhafiz534333@#",
   },
+  media: defaultMediaItems,
 };
 
 // Memory cache to accelerate serverless read operations
@@ -147,6 +237,7 @@ export async function getAdminStoreData(): Promise<AdminStoreData> {
           snippets: { ...defaultStoreData.snippets, ...(data.snippets || {}) },
           blog: data.blog || [],
           auth: data.auth || defaultStoreData.auth,
+          media: data.media && Array.isArray(data.media) ? data.media : defaultStoreData.media,
         };
       }
     } catch (e) {
@@ -164,6 +255,7 @@ export async function getAdminStoreData(): Promise<AdminStoreData> {
         snippets: { ...defaultStoreData.snippets, ...(parsed.snippets || {}) },
         blog: parsed.blog || [],
         auth: parsed.auth || defaultStoreData.auth,
+        media: parsed.media && Array.isArray(parsed.media) ? parsed.media : defaultStoreData.media,
       };
       return memoryStoreCache;
     }
@@ -415,4 +507,87 @@ export async function updateStoredEmailConfig(
   store.emailConfig = updated;
   await saveAdminStoreData(store);
   return updated;
+}
+
+// Media Library & Image SEO Helpers
+export async function getMediaList(): Promise<MediaItem[]> {
+  const store = await getAdminStoreData();
+  return store.media || defaultMediaItems;
+}
+
+export async function getMediaItem(id: string): Promise<MediaItem | null> {
+  const list = await getMediaList();
+  return list.find((m) => m.id === id) || null;
+}
+
+export async function getMediaAlt(id: string, fallback: string): Promise<string> {
+  try {
+    const item = await getMediaItem(id);
+    return item?.alt?.trim() ? item.alt : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export async function updateMediaItem(
+  id: string,
+  updates: Partial<MediaItem>
+): Promise<MediaItem> {
+  const store = await getAdminStoreData();
+  const mediaList = [...(store.media || defaultMediaItems)];
+  const index = mediaList.findIndex((m) => m.id === id);
+
+  if (index === -1) {
+    const newItem: MediaItem = {
+      id,
+      title: updates.title || id,
+      src: updates.src || "/images/sayed.jpg",
+      alt: updates.alt || "",
+      focusKeyword: updates.focusKeyword || "",
+      caption: updates.caption || "",
+      description: updates.description || "",
+      usedIn: updates.usedIn || "Website Component",
+      width: updates.width,
+      height: updates.height,
+      fileSize: updates.fileSize,
+      fileType: updates.fileType,
+    };
+    mediaList.push(newItem);
+    store.media = mediaList;
+    await saveAdminStoreData(store);
+    return newItem;
+  }
+
+  const updated: MediaItem = {
+    ...mediaList[index],
+    ...updates,
+    id, // preserve id
+  };
+  mediaList[index] = updated;
+  store.media = mediaList;
+  await saveAdminStoreData(store);
+  return updated;
+}
+
+export async function addMediaItem(item: MediaItem): Promise<MediaItem> {
+  const store = await getAdminStoreData();
+  const mediaList = [...(store.media || defaultMediaItems)];
+  const existingIdx = mediaList.findIndex((m) => m.id === item.id);
+  if (existingIdx !== -1) {
+    mediaList[existingIdx] = item;
+  } else {
+    mediaList.push(item);
+  }
+  store.media = mediaList;
+  await saveAdminStoreData(store);
+  return item;
+}
+
+export async function deleteMediaItem(id: string): Promise<boolean> {
+  const store = await getAdminStoreData();
+  const mediaList = [...(store.media || defaultMediaItems)];
+  const filtered = mediaList.filter((m) => m.id !== id);
+  store.media = filtered;
+  await saveAdminStoreData(store);
+  return true;
 }

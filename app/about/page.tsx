@@ -6,7 +6,7 @@ import { SectionLabel, SectionHeading, Chip } from "@/components/ui";
 import { GraduationCap, Award, BookOpen, Layers } from "lucide-react";
 import portraitPhoto from "@/public/images/sayed.jpg";
 
-import { getPageSeo } from "@/lib/admin-store";
+import { getPageSeo, getMediaAlt } from "@/lib/admin-store";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
@@ -37,7 +37,12 @@ const jsonLd = {
 
 const courseIcons = [Award, BookOpen, Layers, GraduationCap];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const aboutAlt = await getMediaAlt(
+    "about-portrait",
+    "Sayed Waqilul Hafiz, SEO expert and digital marketer in Dhaka"
+  );
+
   return (
     <>
       <script
@@ -52,7 +57,7 @@ export default function AboutPage() {
               <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-slate-100">
                 <Image
                   src={portraitPhoto}
-                  alt="Sayed Waqilul Hafiz, SEO expert and digital marketer in Dhaka"
+                  alt={aboutAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"
                   priority

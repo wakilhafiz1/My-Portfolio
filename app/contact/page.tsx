@@ -3,7 +3,8 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactInfo } from "@/components/sections/ContactInfo";
 import { SectionLabel } from "@/components/ui";
 
-import { getPageSeo } from "@/lib/admin-store";
+import { getPageSeo, getMediaAlt } from "@/lib/admin-store";
+import { person } from "@/lib/data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
@@ -32,7 +33,9 @@ const jsonLd = {
   ],
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contactAlt = await getMediaAlt("contact-avatar", person.name);
+
   return (
     <>
       <script
@@ -51,7 +54,7 @@ export default function ContactPage() {
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6">
-              <ContactInfo />
+              <ContactInfo imageAlt={contactAlt} />
             </div>
             <div className="lg:col-span-6 sticky top-24">
               <ContactForm />

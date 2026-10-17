@@ -14,6 +14,7 @@ import {
   Sparkles,
   Shield,
   KeyRound,
+  Image as ImageIcon,
 } from "lucide-react";
 
 export default async function AdminDashboardPage() {
@@ -52,6 +53,13 @@ export default async function AdminDashboardPage() {
             >
               <Search size={14} />
               <span>Manage On-Page SEO</span>
+            </Link>
+            <Link
+              href="/admin/media"
+              className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 px-4 py-2 text-xs font-semibold transition-all"
+            >
+              <ImageIcon size={14} />
+              <span>Media &amp; Images SEO</span>
             </Link>
             <Link
               href="/admin/blog/new"
