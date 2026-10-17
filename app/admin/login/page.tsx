@@ -30,11 +30,11 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
 
   // Email OTP states
+  const [loginEmail, setLoginEmail] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState("");
   const [sendingOtp, setSendingOtp] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
-  const [devCodeNotice, setDevCodeNotice] = useState<string | null>(null);
   const [otpMessage, setOtpMessage] = useState<string | null>(null);
 
   // Handle Standard Password Login
@@ -70,14 +70,20 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setError("");
     setOtpMessage(null);
-    setDevCodeNotice(null);
+
+    const cleanEmail = loginEmail.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
     setSendingOtp(true);
 
     try {
       const res = await fetch("/api/admin/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ purpose: "login" }),
+        body: JSON.stringify({ purpose: "login", email: cleanEmail }),
       });
 
       const data = await res.json();
@@ -87,10 +93,7 @@ export default function AdminLoginPage() {
       }
 
       setOtpSent(true);
-      setOtpMessage(data.message || "Verification code sent to waqilhafiz333@gmail.com!");
-      if (data.isDevFallback && data.devCode) {
-        setDevCodeNotice(data.devCode);
-      }
+      setOtpMessage(data.message || `Verification code sent to ${cleanEmail}! Check your inbox.`);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to send code.");
     } finally {
@@ -189,18 +192,6 @@ export default function AdminLoginPage() {
             </div>
           )}
 
-          {devCodeNotice && (
-            <div className="mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between">
-              <div>
-                <span className="font-bold">Test/Dev OTP: </span>
-                <span className="font-mono bg-white px-2 py-0.5 rounded border border-amber-300 font-bold">
-                  {devCodeNotice}
-                </span>
-              </div>
-              <span className="text-[11px] text-amber-700">Enter code below</span>
-            </div>
-          )}
-
           {authMode === "password" ? (
             /* Mode 1: Standard Password Login */
             <form onSubmit={handlePasswordSubmit} className="space-y-4">
@@ -292,8 +283,31 @@ export default function AdminLoginPage() {
                   <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-950 space-y-1.5">
                     <p className="font-bold">Passwordless Email Verification</p>
                     <p className="text-[11px] text-indigo-800 leading-relaxed">
-                      A single-use 6-digit login code will be sent to your verified admin address: <strong>waqilhafiz333@gmail.com</strong>
+                      Enter your admin email address below to receive a secure, single-use 6-digit login verification code.
                     </p>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="login-email"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
+                    >
+                      Email Address
+                    </label>
+                    <div className="relative">
+                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <Mail size={16} />
+                      </span>
+                      <input
+                        id="login-email"
+                        type="email"
+                        required
+                        value={loginEmail}
+                        onChange={(e) => setLoginEmail(e.target.value)}
+                        placeholder="you@gmail.com"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-all"
+                      />
+                    </div>
                   </div>
 
                   <button

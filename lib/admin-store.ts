@@ -39,11 +39,19 @@ export interface AdminAuthData {
   password?: string;
 }
 
+export interface AdminEmailConfig {
+  provider?: "gmail" | "resend";
+  gmailUser?: string;
+  gmailAppPassword?: string;
+  resendApiKey?: string;
+}
+
 export interface AdminStoreData {
   seo: Record<string, PageSeo>;
   snippets: SnippetSettings;
   blog: BlogPost[];
   auth?: AdminAuthData;
+  emailConfig?: AdminEmailConfig;
 }
 
 const STORE_FILE = path.join(process.cwd(), "data", "admin-store.json");
@@ -355,4 +363,56 @@ export async function updateStoredAuthCredentials(
     password: cleanPassword,
   };
   return await saveAdminStoreData(store);
+}
+
+// Email Config helpers
+export async function getStoredEmailConfig(): Promise<AdminEmailConfig> {
+  // Check /tmp first for serverless updates
+  try {
+    const tmpEmailFile = path.join(os.tmpdir(), "admin-email-config.json");
+    if (fs.existsSync(tmpEmailFile)) {
+      const parsed = JSON.parse(fs.readFileSync(tmpEmailFile, "utf-8"));
+      return {
+        provider: parsed.provider || (process.env.GMAIL_USER ? "gmail" : "resend"),
+        gmailUser: parsed.gmailUser || process.env.GMAIL_USER,
+        gmailAppPassword: parsed.gmailAppPassword || process.env.GMAIL_APP_PASSWORD,
+        resendApiKey: parsed.resendApiKey || process.env.RESEND_API_KEY,
+      };
+    }
+  } catch {
+    // ignore
+  }
+
+  const store = await getAdminStoreData();
+  return {
+    provider: store.emailConfig?.provider || (process.env.GMAIL_USER ? "gmail" : "resend"),
+    gmailUser: store.emailConfig?.gmailUser || process.env.GMAIL_USER,
+    gmailAppPassword: store.emailConfig?.gmailAppPassword || process.env.GMAIL_APP_PASSWORD,
+    resendApiKey: store.emailConfig?.resendApiKey || process.env.RESEND_API_KEY,
+  };
+}
+
+export async function updateStoredEmailConfig(
+  config: Partial<AdminEmailConfig>
+): Promise<AdminEmailConfig> {
+  const current = await getStoredEmailConfig();
+  const updated: AdminEmailConfig = {
+    provider: config.provider || current.provider || "gmail",
+    gmailUser: config.gmailUser !== undefined ? config.gmailUser.trim() : current.gmailUser,
+    gmailAppPassword: config.gmailAppPassword !== undefined ? config.gmailAppPassword.trim() : current.gmailAppPassword,
+    resendApiKey: config.resendApiKey !== undefined ? config.resendApiKey.trim() : current.resendApiKey,
+  };
+
+  // Write to /tmp/admin-email-config.json for serverless persistence
+  try {
+    const tmpEmailFile = path.join(os.tmpdir(), "admin-email-config.json");
+    fs.writeFileSync(tmpEmailFile, JSON.stringify(updated, null, 2), "utf-8");
+  } catch (e) {
+    console.warn("Could not write /tmp/admin-email-config.json:", e);
+  }
+
+  const store = await getAdminStoreData();
+  store.emailConfig = updated;
+  await saveAdminStoreData(store);
+  return updated;
 }

@@ -1,8 +1,7 @@
 import crypto from "crypto";
+import nodemailer from "nodemailer";
 import { Resend } from "resend";
-import { person } from "@/lib/data";
-
-export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || person.email || "waqilhafiz333@gmail.com";
+import { getStoredEmailConfig } from "@/lib/admin-store";
 
 export function generate6DigitOtp(): string {
   // Generates a cryptographically strong 6-digit numeric string
@@ -20,18 +19,20 @@ export function maskEmail(email: string): string {
 }
 
 export async function sendOtpEmail({
-  toEmail = ADMIN_EMAIL,
+  toEmail,
   otp,
   purpose,
   newUsername,
 }: {
-  toEmail?: string;
+  toEmail: string;
   otp: string;
   purpose: "change_credentials" | "login";
   newUsername?: string;
-}): Promise<{ success: boolean; isDevFallback?: boolean; devCode?: string; error?: string }> {
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || "Sayed Portfolio <onboarding@resend.dev>";
+}): Promise<{ success: boolean; error?: string }> {
+  const cleanTargetEmail = (toEmail || "").trim();
+  if (!cleanTargetEmail || !cleanTargetEmail.includes("@")) {
+    return { success: false, error: "Please provide a valid recipient email address." };
+  }
 
   const isChange = purpose === "change_credentials";
   const subject = isChange
@@ -104,19 +105,55 @@ Your Verification Code: ${otp}
 If you did not request this, please ignore this message.
   `.trim();
 
-  if (resendApiKey) {
+  const emailConfig = await getStoredEmailConfig();
+
+  // Method 1: Gmail SMTP (via Nodemailer)
+  if (emailConfig.gmailUser && emailConfig.gmailAppPassword) {
     try {
-      const resend = new Resend(resendApiKey);
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+          user: emailConfig.gmailUser,
+          pass: emailConfig.gmailAppPassword.replace(/\s+/g, ""),
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"Sayed Admin Panel" <${emailConfig.gmailUser}>`,
+        to: cleanTargetEmail,
+        subject,
+        html: htmlBody,
+        text: textBody,
+      });
+
+      return { success: true };
+    } catch (err: unknown) {
+      console.error("Gmail SMTP send error:", err);
+      return {
+        success: false,
+        error:
+          err instanceof Error
+            ? `Gmail sending failed: ${err.message}`
+            : "Failed to send email via Gmail SMTP. Please check your Gmail App Password.",
+      };
+    }
+  }
+
+  // Method 2: Resend API
+  if (emailConfig.resendApiKey) {
+    try {
+      const resend = new Resend(emailConfig.resendApiKey);
+      const fromEmail = process.env.CONTACT_FROM_EMAIL || "Sayed Portfolio <onboarding@resend.dev>";
       const { error } = await resend.emails.send({
         from: fromEmail,
-        to: toEmail,
+        to: cleanTargetEmail,
         subject,
         html: htmlBody,
         text: textBody,
       });
 
       if (error) {
-        console.error("Resend OTP error:", error);
+        console.error("Resend API error:", error);
         return {
           success: false,
           error: error.message || "Failed to send email via Resend service.",
@@ -125,19 +162,18 @@ If you did not request this, please ignore this message.
 
       return { success: true };
     } catch (err: unknown) {
-      console.error("Resend exception:", err);
+      console.error("Resend send error:", err);
       return {
         success: false,
-        error: err instanceof Error ? err.message : "Failed to send email.",
+        error: err instanceof Error ? err.message : "Failed to send email via Resend.",
       };
     }
-  } else {
-    // If RESEND_API_KEY is not configured on Vercel yet, log and return dev fallback
-    console.log(`[DEV OTP NOTIFICATION] Code for ${toEmail}: ${otp}`);
-    return {
-      success: true,
-      isDevFallback: true,
-      devCode: otp,
-    };
   }
+
+  // If no email service is configured, inform user cleanly
+  return {
+    success: false,
+    error:
+      "ইমেইল সার্ভিস কনফিগার করা নেই। অনুগ্রহ করে Settings পেজ থেকে আপনার Gmail (App Password) অথবা Resend API Key যুক্ত করুন যাতে আপনার প্রবেশ করানো যেকোনো ইমেইলে ওটিপি কোড সরাসরি পাঠানো যায়।",
+  };
 }

@@ -17,18 +17,18 @@ import {
   Mail,
   Send,
   RefreshCw,
-  Sparkles,
+  HelpCircle,
+  ExternalLink,
 } from "lucide-react";
 
 export default function AdminSettingsPage() {
   // Credentials change states
   const [currentUsername, setCurrentUsername] = useState("admin");
-  const [currentPassword, setCurrentPassword] = useState("");
+  const [targetEmail, setTargetEmail] = useState("");
   const [newUsername, setNewUsername] = useState("admin");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -37,9 +37,23 @@ export default function AdminSettingsPage() {
   const [otpCode, setOtpCode] = useState("");
   const [sendingOtp, setSendingOtp] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
-  const [devCodeNotice, setDevCodeNotice] = useState<string | null>(null);
 
   const [credsMessage, setCredsMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  // Email / SMTP Settings State
+  const [emailProvider, setEmailProvider] = useState<"gmail" | "resend">("gmail");
+  const [gmailUser, setGmailUser] = useState("");
+  const [gmailAppPassword, setGmailAppPassword] = useState("");
+  const [resendApiKey, setResendApiKey] = useState("");
+  const [hasGmailPass, setHasGmailPass] = useState(false);
+  const [hasResendKey, setHasResendKey] = useState(false);
+  const [testRecipient, setTestRecipient] = useState("");
+  const [savingEmailConfig, setSavingEmailConfig] = useState(false);
+  const [showAppPassHelp, setShowAppPassHelp] = useState(false);
+  const [emailConfigMessage, setEmailConfigMessage] = useState<{
     type: "success" | "error";
     text: string;
   } | null>(null);
@@ -52,9 +66,10 @@ export default function AdminSettingsPage() {
     text: string;
   } | null>(null);
 
-  // Fetch current username on mount
+  // Fetch current username & email config on mount
   useEffect(() => {
     fetchCurrentCredentials();
+    fetchEmailConfig();
   }, []);
 
   const fetchCurrentCredentials = async () => {
@@ -74,11 +89,82 @@ export default function AdminSettingsPage() {
     }
   };
 
-  // Step 1: Send OTP to Email
+  const fetchEmailConfig = async () => {
+    try {
+      const res = await fetch("/api/admin/email-config");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.config) {
+          setEmailProvider(data.config.provider || "gmail");
+          setGmailUser(data.config.gmailUser || "");
+          setHasGmailPass(data.config.hasGmailAppPassword || false);
+          setHasResendKey(data.config.hasResendApiKey || false);
+          if (data.config.gmailUser && !targetEmail) {
+            setTargetEmail(data.config.gmailUser);
+          }
+        }
+      }
+    } catch (e) {
+      console.error("Error fetching email config:", e);
+    }
+  };
+
+  // Save Email Configuration
+  const handleSaveEmailConfig = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingEmailConfig(true);
+    setEmailConfigMessage(null);
+
+    try {
+      const res = await fetch("/api/admin/email-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          provider: emailProvider,
+          gmailUser: gmailUser.trim(),
+          gmailAppPassword: gmailAppPassword.trim() || undefined,
+          resendApiKey: resendApiKey.trim() || undefined,
+          testRecipient: testRecipient.trim() || undefined,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to save email configuration.");
+      }
+
+      setEmailConfigMessage({
+        type: "success",
+        text: data.message || "Email settings saved successfully!",
+      });
+
+      if (gmailAppPassword) setHasGmailPass(true);
+      if (resendApiKey) setHasResendKey(true);
+      setGmailAppPassword("");
+      setResendApiKey("");
+    } catch (err: unknown) {
+      setEmailConfigMessage({
+        type: "error",
+        text: err instanceof Error ? err.message : "Error saving email settings.",
+      });
+    } finally {
+      setSavingEmailConfig(false);
+    }
+  };
+
+  // Step 1: Send OTP to ANY Email Address
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setCredsMessage(null);
-    setDevCodeNotice(null);
+
+    const cleanEmail = targetEmail.trim();
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      setCredsMessage({
+        type: "error",
+        text: "Please enter a valid email address where the code will be sent.",
+      });
+      return;
+    }
 
     const cleanUser = newUsername.trim();
     if (cleanUser.length < 3) {
@@ -113,6 +199,7 @@ export default function AdminSettingsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           purpose: "change_credentials",
+          email: cleanEmail,
           newUsername: cleanUser,
           newPassword,
           confirmPassword,
@@ -125,13 +212,9 @@ export default function AdminSettingsPage() {
       }
 
       setOtpSent(true);
-      if (data.isDevFallback && data.devCode) {
-        setDevCodeNotice(data.devCode);
-      }
-
       setCredsMessage({
         type: "success",
-        text: data.message || "Verification code sent to your email! Please enter the 6 digits below.",
+        text: data.message || `Verification code sent to ${cleanEmail}! Please check your inbox or spam folder.`,
       });
     } catch (err: unknown) {
       setCredsMessage({
@@ -152,7 +235,7 @@ export default function AdminSettingsPage() {
     if (cleanOtp.length < 6) {
       setCredsMessage({
         type: "error",
-        text: "Please enter the complete 6-digit code.",
+        text: "Please enter the complete 6-digit code received in your email.",
       });
       return;
     }
@@ -173,16 +256,14 @@ export default function AdminSettingsPage() {
 
       setCredsMessage({
         type: "success",
-        text: "Congratulations! Your new username and password are now verified and active. You will use these new credentials to log in from now on.",
+        text: "Credentials verified & activated! You can now use your new username and password for all future logins.",
       });
 
       setCurrentUsername(data.username || newUsername.trim());
       setOtpSent(false);
       setOtpCode("");
-      setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-      setDevCodeNotice(null);
     } catch (err: unknown) {
       setCredsMessage({
         type: "error",
@@ -291,7 +372,7 @@ export default function AdminSettingsPage() {
           <span>Security &amp; System Settings</span>
         </h1>
         <p className="text-xs text-slate-500 mt-1">
-          Verify and set custom admin login credentials via email, monitor active sessions, and manage backups.
+          Set custom admin credentials via email verification, configure email delivery (Gmail SMTP / Resend), and manage site backups.
         </p>
       </div>
 
@@ -307,11 +388,11 @@ export default function AdminSettingsPage() {
                 <span>Set Custom Username &amp; Password</span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">
                   <Mail size={11} />
-                  <span>Email Verified</span>
+                  <span>Real Email OTP</span>
                 </span>
               </h2>
               <p className="text-xs text-slate-500">
-                Verify via <strong className="text-slate-700">waqilhafiz333@gmail.com</strong> to activate your new custom credentials
+                Enter your desired email to receive the code. Only with that code can new credentials be activated.
               </p>
             </div>
           </div>
@@ -339,24 +420,37 @@ export default function AdminSettingsPage() {
           </div>
         )}
 
-        {devCodeNotice && (
-          <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-2">
-            <div>
-              <span className="font-bold">Test/Dev Verification Code: </span>
-              <span className="font-mono bg-white px-2 py-0.5 rounded border border-amber-300 font-bold text-sm tracking-wider">
-                {devCodeNotice}
-              </span>
-            </div>
-            <span className="text-[11px] text-amber-700">
-              (Use this code below to verify)
-            </span>
-          </div>
-        )}
-
         {!otpSent ? (
-          /* Step 1: Input New Credentials Form */
+          /* Step 1: Input Email & New Credentials Form */
           <form onSubmit={handleSendOtp} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Custom Email Input */}
+            <div>
+              <label
+                htmlFor="targetEmail"
+                className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
+              >
+                Verification Email Address <span className="text-rose-500">*</span>
+              </label>
+              <div className="relative">
+                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <Mail size={15} />
+                </span>
+                <input
+                  id="targetEmail"
+                  type="email"
+                  required
+                  value={targetEmail}
+                  onChange={(e) => setTargetEmail(e.target.value)}
+                  placeholder="Enter any email address (e.g. yourname@gmail.com)"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                />
+              </div>
+              <p className="text-[11px] text-slate-500 mt-1">
+                You can write any email address here. The 6-digit confirmation code will be sent to this exact inbox.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
               {/* New Username */}
               <div>
                 <label
@@ -376,14 +470,6 @@ export default function AdminSettingsPage() {
                 />
               </div>
 
-              {/* Notification note */}
-              <div className="flex flex-col justify-end">
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 flex items-center gap-2">
-                  <Mail size={15} className="text-indigo-600 shrink-0" />
-                  <span>A 6-digit confirmation code will be sent to <strong>waqilhafiz333@gmail.com</strong></span>
-                </div>
-              </div>
-
               {/* New Password */}
               <div>
                 <label
@@ -399,7 +485,7 @@ export default function AdminSettingsPage() {
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Enter minimum 6 characters"
+                    placeholder="Min 6 characters"
                     className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                   />
                   <button
@@ -418,7 +504,7 @@ export default function AdminSettingsPage() {
                   htmlFor="confirmPassword"
                   className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
                 >
-                  Confirm New Password <span className="text-rose-500">*</span>
+                  Confirm Password <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <input
@@ -427,7 +513,7 @@ export default function AdminSettingsPage() {
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Re-enter new password"
+                    placeholder="Re-enter password"
                     className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                   />
                   <button
@@ -448,7 +534,7 @@ export default function AdminSettingsPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 text-xs font-semibold shadow-md transition-all disabled:opacity-50"
               >
                 <Send size={15} />
-                <span>{sendingOtp ? "Sending Verification Code..." : "Send Verification Code to Email"}</span>
+                <span>{sendingOtp ? "Sending Real Email..." : "Send Verification Code to Email"}</span>
               </button>
             </div>
           </form>
@@ -457,10 +543,10 @@ export default function AdminSettingsPage() {
           <form onSubmit={handleVerifyOtp} className="space-y-4">
             <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
               <p className="text-xs text-indigo-900 font-semibold mb-1">
-                Enter Verification Code
+                Enter Verification Code from Email
               </p>
               <p className="text-[11px] text-indigo-700 mb-3">
-                We sent a 6-digit confirmation code to <strong>waqilhafiz333@gmail.com</strong>.
+                A 6-digit confirmation code was sent to <strong>{targetEmail}</strong>. Please check your inbox or spam folder.
               </p>
 
               <div className="max-w-xs">
@@ -492,26 +578,174 @@ export default function AdminSettingsPage() {
                 onClick={() => setOtpSent(false)}
                 className="text-xs text-slate-500 hover:text-slate-800 px-3 py-2"
               >
-                ← Edit details
+                ← Change Email or Details
               </button>
             </div>
           </form>
         )}
+      </div>
 
-        <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-950 space-y-2">
-          <div className="flex items-center gap-1.5 font-bold text-indigo-900">
-            <Lock size={14} />
-            <span>Permanent Cross-Device Persistence (Optional Vercel Environment Variables)</span>
+      {/* Email Delivery / SMTP Configuration Card */}
+      <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
+          <div className="p-2.5 rounded-xl bg-purple-50 text-purple-600">
+            <Mail size={20} />
           </div>
-          <p className="text-indigo-800 leading-relaxed text-[11px]">
-            Once verified, your credentials stay permanently active on this device. If you also want universal sync across every device without cookies, you can set them in your Vercel Dashboard (<code className="bg-white px-1 py-0.5 rounded font-mono">Settings &rarr; Environment Variables</code>):
-          </p>
-          <div className="bg-white/80 p-3 rounded-xl border border-indigo-200/60 font-mono text-[11px] text-indigo-900 space-y-1">
-            <div><strong>ADMIN_USERNAME</strong> = your_chosen_username</div>
-            <div><strong>ADMIN_PASSWORD</strong> = your_chosen_password</div>
-            <div><strong>RESEND_API_KEY</strong> = re_... (for automated email dispatch)</div>
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              Email Delivery Service (Gmail SMTP / Resend)
+            </h2>
+            <p className="text-xs text-slate-500">
+              Configure your email sender so verification codes can be dispatched to any recipient email address
+            </p>
           </div>
         </div>
+
+        {emailConfigMessage && (
+          <div
+            className={`p-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+              emailConfigMessage.type === "success"
+                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                : "bg-rose-50 text-rose-800 border border-rose-200"
+            }`}
+          >
+            {emailConfigMessage.type === "success" ? (
+              <CheckCircle2 size={16} className="text-emerald-600" />
+            ) : (
+              <AlertTriangle size={16} className="text-rose-600" />
+            )}
+            <span>{emailConfigMessage.text}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSaveEmailConfig} className="space-y-4">
+          <div className="flex items-center gap-3">
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+              <input
+                type="radio"
+                name="emailProvider"
+                value="gmail"
+                checked={emailProvider === "gmail"}
+                onChange={() => setEmailProvider("gmail")}
+                className="text-indigo-600"
+              />
+              <span>Gmail SMTP (Free, Recommended)</span>
+            </label>
+            <label className="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+              <input
+                type="radio"
+                name="emailProvider"
+                value="resend"
+                checked={emailProvider === "resend"}
+                onChange={() => setEmailProvider("resend")}
+                className="text-indigo-600"
+              />
+              <span>Resend API</span>
+            </label>
+          </div>
+
+          {emailProvider === "gmail" ? (
+            <div className="space-y-4 p-4 rounded-2xl bg-slate-50/70 border border-slate-200/80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Your Gmail Address
+                  </label>
+                  <input
+                    type="email"
+                    value={gmailUser}
+                    onChange={(e) => setGmailUser(e.target.value)}
+                    placeholder="e.g. waqilhafiz333@gmail.com"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:border-indigo-600"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5 flex items-center justify-between">
+                    <span>Gmail 16-Digit App Password</span>
+                    {hasGmailPass && (
+                      <span className="text-[10px] text-emerald-600 font-bold lowercase">
+                        (Active ✓)
+                      </span>
+                    )}
+                  </label>
+                  <input
+                    type="password"
+                    value={gmailAppPassword}
+                    onChange={(e) => setGmailAppPassword(e.target.value)}
+                    placeholder={hasGmailPass ? "•••••••••••••••• (leave blank to keep)" : "16-letter App Password"}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:border-indigo-600 font-mono"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setShowAppPassHelp(!showAppPassHelp)}
+                  className="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1"
+                >
+                  <HelpCircle size={13} />
+                  <span>How to get a free Gmail App Password in 1 minute</span>
+                </button>
+
+                {showAppPassHelp && (
+                  <div className="mt-2.5 p-3 rounded-xl bg-white border border-indigo-100 text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                    <p>
+                      1. Go to your Google Account: <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-bold inline-flex items-center gap-0.5 hover:underline">Google App Passwords <ExternalLink size={11} /></a>
+                    </p>
+                    <p>2. Make sure 2-Step Verification is enabled on your Gmail.</p>
+                    <p>3. In App Name, type <strong>Portfolio</strong> and click <strong>Create</strong>.</p>
+                    <p>4. Google will give you a 16-letter password (e.g. <code className="bg-slate-100 px-1 py-0.5 rounded font-mono">abcd efgh ijkl mnop</code>). Copy and paste it above!</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-3">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5 flex items-center justify-between">
+                  <span>Resend API Key</span>
+                  {hasResendKey && (
+                    <span className="text-[10px] text-emerald-600 font-bold lowercase">
+                      (Active ✓)
+                    </span>
+                  )}
+                </label>
+                <input
+                  type="password"
+                  value={resendApiKey}
+                  onChange={(e) => setResendApiKey(e.target.value)}
+                  placeholder={hasResendKey ? "re_•••••••••••• (leave blank to keep)" : "re_123456789..."}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:border-indigo-600 font-mono"
+                />
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Get a free API key at <a href="https://resend.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 font-bold hover:underline">resend.com</a> (3,000 free emails/month).
+              </p>
+            </div>
+          )}
+
+          {/* Test recipient */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <input
+              type="email"
+              value={testRecipient}
+              onChange={(e) => setTestRecipient(e.target.value)}
+              placeholder="Test email address (optional)"
+              className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 sm:w-64"
+            />
+
+            <button
+              type="submit"
+              disabled={savingEmailConfig}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 text-xs font-semibold shadow-xs transition-all disabled:opacity-50"
+            >
+              <Save size={14} />
+              <span>{savingEmailConfig ? "Saving & Testing..." : testRecipient ? "Save & Send Test Email" : "Save Email Settings"}</span>
+            </button>
+          </div>
+        </form>
       </div>
 
       {/* Backup & Restore Card */}

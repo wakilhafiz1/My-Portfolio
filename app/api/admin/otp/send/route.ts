@@ -6,7 +6,6 @@ import {
   getAdminSecret,
 } from "@/lib/admin-auth";
 import {
-  ADMIN_EMAIL,
   generate6DigitOtp,
   sendOtpEmail,
   maskEmail,
@@ -15,11 +14,20 @@ import {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { purpose, newUsername, newPassword, confirmPassword } = body;
+    const { purpose, email, newUsername, newPassword, confirmPassword } = body;
 
     if (purpose !== "change_credentials" && purpose !== "login") {
       return NextResponse.json(
         { error: "Invalid purpose specified." },
+        { status: 400 }
+      );
+    }
+
+    const cleanEmail = (email || "").toString().trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!cleanEmail || !emailRegex.test(cleanEmail)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address where you want to receive the verification code." },
         { status: 400 }
       );
     }
@@ -71,37 +79,36 @@ export async function POST(req: NextRequest) {
     await setOtpChallengeCookie({
       otpHash,
       purpose,
-      email: ADMIN_EMAIL,
+      email: cleanEmail,
       newUsername: purpose === "change_credentials" ? (newUsername || "").trim() : undefined,
       newPassword: purpose === "change_credentials" ? newPassword : undefined,
       expiresAt,
     });
 
-    // Send email to ADMIN_EMAIL
+    // Send email to ANY email specified by user
     const emailResult = await sendOtpEmail({
-      toEmail: ADMIN_EMAIL,
+      toEmail: cleanEmail,
       otp,
       purpose,
       newUsername: purpose === "change_credentials" ? (newUsername || "").trim() : undefined,
     });
 
-    if (!emailResult.success && !emailResult.isDevFallback) {
+    if (!emailResult.success) {
       return NextResponse.json(
         {
           error:
             emailResult.error ||
-            "Failed to send verification email. Please check your email configuration.",
+            "Failed to send email. Please check your email configuration.",
         },
-        { status: 500 }
+        { status: 400 }
       );
     }
 
     return NextResponse.json({
       success: true,
-      message: `Verification code sent to ${maskEmail(ADMIN_EMAIL)}.`,
-      emailMasked: maskEmail(ADMIN_EMAIL),
-      isDevFallback: emailResult.isDevFallback || false,
-      devCode: emailResult.devCode, // Only populated if RESEND_API_KEY is not set yet
+      message: `Verification code sent to ${cleanEmail}. Check your inbox or spam folder.`,
+      email: cleanEmail,
+      emailMasked: maskEmail(cleanEmail),
     });
   } catch (error) {
     console.error("OTP send error:", error);
