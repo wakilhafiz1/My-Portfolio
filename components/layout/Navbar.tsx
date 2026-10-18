@@ -190,7 +190,7 @@ export function Navbar() {
               href="/contact"
               className="whitespace-nowrap inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 active:scale-95"
             >
-              Hire me
+              Claim Free Audit
             </Link>
           </div>
 
@@ -315,7 +315,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block text-center rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition-colors shadow-xs"
               >
-                Hire me
+                Claim Free Audit
               </Link>
             </div>
           </nav>
