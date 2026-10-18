@@ -48,7 +48,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
               Google <span className="hero-gradient-text">and in AI<br />answers.</span>
             </h1>
 
-            <p className="text-[17px] sm:text-[19px] text-slate-600 leading-[1.65] mb-8 max-w-xl">
+            <p className="text-[17px] sm:text-[19px] text-slate-600 leading-[1.65] mb-8 max-w-xl text-justify [text-align-last:left]">
               {person.heroParagraph}
             </p>
 
@@ -101,19 +101,14 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
 
           {/* Right: photo */}
           <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[430px]">
-              {/* Soft pastel backdrop card */}
-              <div
-                className="absolute inset-[6%_-6%_-4%_8%] rounded-[36px] bg-gradient-to-br from-[#E4E7FB] via-[#F1E8FB] 55% to-[#DDF4E8] rotate-3"
-                aria-hidden="true"
-              />
-              {/* Foreground Photo Card */}
-              <div className="relative aspect-[4/5.2] w-full rounded-[30px] overflow-hidden border-[6px] border-white shadow-[0_30px_60px_rgba(11,18,32,0.14)] bg-[#E9ECF3]">
+            <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[420px]">
+              {/* Photo Card */}
+              <div className="relative aspect-[4/5.2] w-full rounded-[30px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
                 <Image
                   src={portraitPhoto}
                   alt={imageAlt || "Sayed Waqilul Hafiz — SEO Expert and Digital Marketer, Dhaka, Bangladesh"}
                   fill
-                  sizes="(max-width: 640px) 340px, 430px"
+                  sizes="(max-width: 640px) 340px, 420px"
                   priority
                   className="object-cover object-[50%_10%]"
                 />
