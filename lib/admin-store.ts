@@ -13,6 +13,7 @@ export interface PageSeo {
 
 export interface SnippetSettings {
   googleVerification: string;
+  bingVerification?: string;
   googleAnalyticsId: string;
   headerScripts: string;
   footerScripts: string;
@@ -214,6 +215,7 @@ const defaultStoreData: AdminStoreData = {
   },
   snippets: {
     googleVerification: "yr-vH4u5MSQr9veQaYOPiIWji0C91xwBi_1r7Ouz9Ks",
+    bingVerification: "7FF594A3440E288A079D7A7CC5D7E4B2",
     googleAnalyticsId: "",
     headerScripts: "",
     footerScripts: "",

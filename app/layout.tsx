@@ -61,6 +61,9 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: "/" },
     verification: {
       google: snippets.googleVerification || "yr-vH4u5MSQr9veQaYOPiIWji0C91xwBi_1r7Ouz9Ks",
+      other: {
+        "msvalidate.01": snippets.bingVerification || "7FF594A3440E288A079D7A7CC5D7E4B2",
+      },
     },
   };
 }
