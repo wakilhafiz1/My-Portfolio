@@ -213,7 +213,7 @@ const defaultStoreData: AdminStoreData = {
     },
   },
   snippets: {
-    googleVerification: "",
+    googleVerification: "yr-vH4u5MSQr9veQaYOPiIWji0C91xwBi_1r7Ouz9Ks",
     googleAnalyticsId: "",
     headerScripts: "",
     footerScripts: "",

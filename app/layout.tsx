@@ -59,9 +59,9 @@ export async function generateMetadata(): Promise<Metadata> {
       googleBot: { index: true, follow: true },
     },
     alternates: { canonical: "/" },
-    verification: snippets.googleVerification
-      ? { google: snippets.googleVerification }
-      : undefined,
+    verification: {
+      google: snippets.googleVerification || "yr-vH4u5MSQr9veQaYOPiIWji0C91xwBi_1r7Ouz9Ks",
+    },
   };
 }
 
@@ -80,9 +80,7 @@ export default async function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`,
           }}
         />
-        {snippets.googleVerification && (
-          <meta name="google-site-verification" content={snippets.googleVerification} />
-        )}
+
         {snippets.headerScripts && (
           <div
             style={{ display: "none" }}
