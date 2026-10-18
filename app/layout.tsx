@@ -24,14 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s",
     },
     description:
-      "Hire Sayed Waqilul Hafiz (Wakil Hafiz), expert SEO & AI-Search Strategist in Dhaka. Specialized in technical SEO, organic growth, GEO, AEO & AI search audits.",
+      "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, high-impact organic growth, AEO, GEO & AI search optimization.",
     keywords: [
       "Wakil Hafiz",
       "Sayed Waqilul Hafiz",
-      "SEO Strategist",
-      "AI Search Expert",
-      "GEO",
-      "AEO",
+      "SEO Expert",
+      "Technical SEO",
+      "Digital Marketing",
+      "Local SEO",
+      "Ecommerce SEO",
     ],
     authors: [{ name: "Sayed Waqilul Hafiz", url: siteUrl }],
     creator: "Sayed Waqilul Hafiz",
@@ -42,14 +43,14 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Sayed Waqilul Hafiz",
       title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
       description:
-        "Hire Sayed Waqilul Hafiz (Wakil Hafiz), expert SEO & AI-Search Strategist in Dhaka. Specialized in technical SEO, organic growth, GEO, AEO & AI search audits.",
+        "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, high-impact organic growth, AEO, GEO & AI search optimization.",
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
       description:
-        "Hire Sayed Waqilul Hafiz (Wakil Hafiz), expert SEO & AI-Search Strategist in Dhaka. Specialized in technical SEO, organic growth, GEO, AEO & AI search audits.",
+        "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, high-impact organic growth, AEO, GEO & AI search optimization.",
       images: ["/opengraph-image"],
     },
     robots: {

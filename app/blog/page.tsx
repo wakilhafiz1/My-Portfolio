@@ -14,10 +14,11 @@ export const metadata: Metadata = {
   keywords: [
     "Wakil Hafiz",
     "Sayed Waqilul Hafiz",
-    "SEO Strategist",
-    "AI Search Expert",
-    "GEO",
-    "AEO",
+    "SEO Expert",
+    "Technical SEO",
+    "Digital Marketing",
+    "Local SEO",
+    "Ecommerce SEO",
   ],
   alternates: { canonical: "/blog" },
   openGraph: {
