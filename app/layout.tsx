@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s",
     },
     description:
-      "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, high-impact organic growth, AEO, GEO & AI search optimization.",
+      "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, proven organic growth, AEO, GEO and AI search optimization.",
     keywords: [
       "Wakil Hafiz",
       "Sayed Waqilul Hafiz",
@@ -43,14 +43,14 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Sayed Waqilul Hafiz",
       title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
       description:
-        "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, high-impact organic growth, AEO, GEO & AI search optimization.",
+        "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, proven organic growth, AEO, GEO and AI search optimization.",
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
       title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
       description:
-        "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, high-impact organic growth, AEO, GEO & AI search optimization.",
+        "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, proven organic growth, AEO, GEO and AI search optimization.",
       images: ["/opengraph-image"],
     },
     robots: {
