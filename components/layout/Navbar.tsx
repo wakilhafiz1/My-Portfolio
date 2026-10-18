@@ -119,26 +119,26 @@ export function Navbar() {
                     {/* Desktop Dropdown Card */}
                     {servicesDropdownOpen && (
                       <div className="absolute top-full left-0 pt-2 w-76 sm:w-80 z-50">
-                        <div className="rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-md p-2 shadow-xl ring-1 ring-slate-900/5">
+                        <div className="services-dropdown-card rounded-2xl border border-slate-200/90 bg-white/95 dark:bg-[#0b1120] dark:border-slate-700/80 backdrop-blur-md p-2 shadow-xl dark:shadow-2xl ring-1 ring-slate-900/5 dark:ring-white/10">
                           {/* All Services Featured Item */}
                           <Link
                             href="/services"
                             onClick={() => setServicesDropdownOpen(false)}
-                            className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5 text-[13.5px] font-semibold text-slate-900 border border-slate-200/60 hover:bg-indigo-50/80 hover:border-indigo-200 hover:text-indigo-600 transition-all group"
+                            className="services-dropdown-all flex items-center justify-between rounded-xl bg-slate-50 dark:bg-indigo-950/40 px-3.5 py-2.5 text-[13.5px] font-bold text-slate-900 dark:text-white border border-slate-200/60 dark:border-indigo-500/40 hover:bg-indigo-50/80 dark:hover:bg-indigo-900/50 hover:border-indigo-200 dark:hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-white transition-all group"
                           >
                             <div className="flex items-center gap-2.5">
                               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-600 text-white text-[11px] font-bold shadow-xs">
                                 ✦
                               </span>
-                              <span>All Services</span>
+                              <span className="text-slate-900 dark:text-white font-bold">All Services</span>
                             </div>
                             <ArrowRight
                               size={14}
-                              className="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all"
+                              className="text-slate-400 dark:text-slate-300 group-hover:text-indigo-600 dark:group-hover:text-white group-hover:translate-x-0.5 transition-all"
                             />
                           </Link>
 
-                          <div className="my-1.5 border-t border-slate-100" />
+                          <div className="my-1.5 border-t border-slate-100 dark:border-slate-800" />
 
                           {/* Individual Services */}
                           <div className="space-y-0.5">
@@ -146,12 +146,12 @@ export function Navbar() {
                               .filter((item) => !item.isMain)
                               .map((item) => (
                                 <Link
-                                   key={item.title}
+                                  key={item.title}
                                   href={item.href}
                                   onClick={() => setServicesDropdownOpen(false)}
-                                  className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:text-indigo-600 hover:bg-slate-50 transition-all group"
+                                  className="services-dropdown-item flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-[13px] font-medium text-slate-700 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all group"
                                 >
-                                  <span className="h-1.5 w-1.5 rounded-full bg-slate-300 group-hover:bg-indigo-600 group-hover:scale-125 transition-all shrink-0" />
+                                  <span className="dropdown-dot h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-500 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-400 group-hover:scale-125 transition-all shrink-0" />
                                   <span className="truncate">{item.title}</span>
                                 </Link>
                               ))}
@@ -260,14 +260,14 @@ export function Navbar() {
                     </div>
 
                     {mobileServicesOpen && (
-                      <div className="ml-4 pl-3 border-l-2 border-indigo-100 space-y-1 py-1">
+                      <div className="ml-4 pl-3 border-l-2 border-indigo-100 dark:border-indigo-900/60 space-y-1 py-1">
                         <Link
                           href="/services"
                           onClick={() => {
                             setOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className="flex items-center justify-between px-3 py-2 text-xs font-bold text-indigo-600 bg-indigo-50/70 rounded-lg hover:bg-indigo-100 transition-colors"
+                          className="services-mobile-all flex items-center justify-between px-3 py-2 text-xs font-bold text-indigo-600 dark:text-white bg-indigo-50/70 dark:bg-indigo-950/50 border border-transparent dark:border-indigo-800/60 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
                         >
                           <span>All Services</span>
                           <ArrowRight size={12} />
@@ -282,7 +282,7 @@ export function Navbar() {
                                 setOpen(false);
                                 setMobileServicesOpen(false);
                               }}
-                              className="block px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-indigo-600 hover:bg-slate-50 rounded-lg transition-colors truncate"
+                              className="services-mobile-item block px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/80 rounded-lg transition-colors truncate"
                             >
                               {item.title}
                             </Link>

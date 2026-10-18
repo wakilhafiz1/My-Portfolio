@@ -285,12 +285,104 @@ body {
 
 /* Section Labels & Accents ("— WORKFLOW & STRATEGY", "— GET IN TOUCH") */
 .dark .text-indigo-600,
-.dark [class*="text-indigo-600"] {
+.dark [class~="text-indigo-600"] {
   color: #818cf8 !important;
 }
 
 .dark .bg-indigo-600 {
   background-color: #6366f1 !important;
+}
+
+/* ============================================================
+   Dark Mode: Services Dropdown Menu
+   High-contrast, crystal clear readability, elegant design
+   ============================================================ */
+
+.dark .services-dropdown-card {
+  background-color: #0b1120 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* "All Services" Featured Item */
+.dark .services-dropdown-all,
+.dark a.services-dropdown-all {
+  background-color: rgba(99, 102, 241, 0.16) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+.dark .services-dropdown-all:hover,
+.dark a.services-dropdown-all:hover {
+  background-color: rgba(99, 102, 241, 0.3) !important;
+  border-color: #818cf8 !important;
+}
+
+.dark .services-dropdown-all span,
+.dark a.services-dropdown-all span {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.dark .services-dropdown-all svg {
+  color: #c7d2fe !important;
+}
+
+/* Individual Service Items */
+.dark .services-dropdown-item,
+.dark a.services-dropdown-item {
+  color: #f1f5f9 !important;
+}
+
+.dark .services-dropdown-item:hover,
+.dark a.services-dropdown-item:hover {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+}
+
+.dark .services-dropdown-item span.truncate,
+.dark a.services-dropdown-item span.truncate {
+  color: #f1f5f9 !important;
+  font-weight: 500 !important;
+}
+
+.dark .services-dropdown-item:hover span.truncate,
+.dark a.services-dropdown-item:hover span.truncate {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.dark .services-dropdown-item span.dropdown-dot {
+  background-color: #64748b !important;
+}
+
+.dark .services-dropdown-item:hover span.dropdown-dot {
+  background-color: #818cf8 !important;
+}
+
+/* Mobile Services Dropdown */
+.dark .services-mobile-all,
+.dark a.services-mobile-all {
+  background-color: rgba(99, 102, 241, 0.2) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+.dark .services-mobile-all span {
+  color: #ffffff !important;
+}
+
+.dark .services-mobile-all svg {
+  color: #c7d2fe !important;
+}
+
+.dark .services-mobile-item,
+.dark a.services-mobile-item {
+  color: #e2e8f0 !important;
+}
+
+.dark .services-mobile-item:hover,
+.dark a.services-mobile-item:hover {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
 }
 
 .dark .text-emerald-600 {
