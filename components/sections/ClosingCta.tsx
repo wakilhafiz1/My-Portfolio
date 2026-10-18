@@ -25,18 +25,17 @@ export async function ClosingCta() {
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            Need more organic traffic?
+            Need more organic search traffic?
           </h2>
-          <p className="mt-3 text-slate-500 text-sm max-w-sm mx-auto">
-            Tell me about your website and goals. I&apos;ll get back to you with
-            a clear next step.
+          <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            Work with SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) to diagnose crawl bottlenecks, dominate high-intent keywords, and unlock sustainable organic revenue.
           </p>
 
           <Link
             href="/contact"
-            className="mt-7 inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+            className="mt-7 inline-flex items-center rounded-full bg-slate-950 px-7 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
           >
-            Get in touch
+            Claim Free Audit
           </Link>
         </div>
       </div>

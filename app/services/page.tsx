@@ -49,8 +49,27 @@ const jsonLd = {
       "@id": `${siteUrl}/#person`,
       name: "Sayed Waqilul Hafiz",
       alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
-      jobTitle: "SEO & AI-Search Strategist",
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
       url: `${siteUrl}/services`,
+      knowsAbout: [
+        "Search Engine Optimization (SEO)",
+        "Technical SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)",
+        "E-Commerce SEO",
+        "Local SEO",
+      ],
+    },
+    {
+      "@type": "Service",
+      name: "Professional SEO Services & AI Search Strategy",
+      provider: { "@id": `${siteUrl}/#person` },
+      serviceType: "Search Engine Optimization",
+      areaServed: "Global",
+      description:
+        "High-impact technical SEO, on-page semantic architecture, off-page authority building, and AEO/GEO optimization provided by Sayed Waqilul Hafiz (Wakil Hafiz).",
     },
     {
       "@type": "BreadcrumbList",
@@ -83,12 +102,11 @@ export default function ServicesPage() {
       <section className="bg-white pt-14 pb-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionLabel>Services</SectionLabel>
-          <h1 className="mt-3 text-4xl font-extrabold text-slate-900 sm:text-5xl">
-            What I can do for you
+          <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Professional SEO Services &amp; AI Search Strategy
           </h1>
-          <p className="mt-4 text-slate-500 max-w-2xl text-base">
-            From a first audit to ongoing monthly reporting — every step of the
-            SEO workflow covered.
+          <p className="mt-4 text-slate-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+            Data-driven search engine optimization, technical crawl audits, and generative AI search (AEO &amp; GEO) engineered by Sayed Waqilul Hafiz (Wakil Hafiz) — SEO Expert and Technical SEO Specialist.
           </p>
         </div>
       </section>

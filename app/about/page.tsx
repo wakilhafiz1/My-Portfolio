@@ -48,11 +48,27 @@ const jsonLd = {
       "@id": `${siteUrl}/#person`,
       name: "Sayed Waqilul Hafiz",
       alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
-      jobTitle: "SEO & AI-Search Strategist",
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
       description:
-        "Sayed Waqilul Hafiz (Wakil Hafiz) is an expert SEO & AI-Search Strategist in Dhaka specializing in technical SEO, organic traffic growth, AEO, and GEO.",
+        "Sayed Waqilul Hafiz (Wakil Hafiz) is an expert SEO Expert, Technical SEO Specialist, and AI-Search Strategist in Dhaka specializing in technical SEO, organic traffic growth, AEO, and GEO.",
       url: `${siteUrl}/about`,
       image: `${siteUrl}/images/sayed.jpg`,
+      knowsAbout: [
+        "Search Engine Optimization (SEO)",
+        "Technical SEO",
+        "On-page SEO",
+        "Off-page SEO",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)",
+        "Core Web Vitals",
+        "Google Search Console",
+        "Google Analytics 4",
+      ],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressCountry: "BD",
+      },
     },
     {
       "@type": "BreadcrumbList",
@@ -124,17 +140,20 @@ export default async function AboutPage() {
 
             <div className="lg:col-span-7">
               <SectionLabel>About me</SectionLabel>
-              <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-                About me
+              <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+                About Sayed Waqilul Hafiz — SEO Expert &amp; Specialist
               </h1>
 
               {/* Justified Bio text */}
               <div className="mt-6 space-y-4 text-base sm:text-lg text-slate-600 leading-relaxed text-justify [text-align-last:left]">
                 <p>
-                  SEO and digital marketing professional with deep hands-on experience in on-page, technical and off-page SEO, keyword research, website audits, competitor analysis and content optimisation. I am committed to helping businesses and digital brands build sustainable organic growth, resolve crawl/indexation bottlenecks, and outrank competitors in competitive SERPs.
+                  <strong>Sayed Waqilul Hafiz (Wakil Hafiz)</strong> is an SEO Expert, Technical SEO Specialist, and AI-Search Strategist based in Mirpur-2, Dhaka, Bangladesh. With a strong analytical foundation holding a BSc in Physics, he approaches search engine optimization with scientific rigor, mathematical keyword clustering, data forensics, and deep algorithmic understanding.
                 </p>
                 <p>
-                  I am actively expanding into Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), AI search optimisation and AI automation—combining traditional search dominance with emerging AI-powered answer engines like Google AI Overviews and Perplexity.
+                  As an active SEO Executive at ScaleUp Ads Agency, he directs end-to-end organic search campaigns across technical SEO audits, crawl budget architecture, indexation recovery, on-page semantic clustering, and high-authority link acquisition. He has successfully engineered a +211% organic click increase and +529% impression spike in competitive international healthcare and enterprise markets.
+                </p>
+                <p>
+                  At the cutting edge of search evolution, Sayed specializes in Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), and AI Overviews readiness—ensuring modern brands achieve top SERP rankings while earning trusted source citations in Google AI Overviews, Perplexity AI, ChatGPT Search, and Claude.
                 </p>
               </div>
 

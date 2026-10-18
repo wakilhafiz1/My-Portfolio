@@ -44,8 +44,18 @@ const jsonLd = {
       "@id": `${siteUrl}/#person`,
       name: "Sayed Waqilul Hafiz",
       alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
-      jobTitle: "SEO & AI-Search Strategist",
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
       url: `${siteUrl}/experience`,
+      knowsAbout: [
+        "Search Engine Optimization (SEO)",
+        "Technical SEO Auditing",
+        "On-Page Optimization",
+        "Off-Page Link Building",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)",
+        "Google Search Console",
+        "Google Analytics 4",
+      ],
     },
     {
       "@type": "BreadcrumbList",
@@ -66,12 +76,12 @@ export default function ExperiencePage() {
       />
       <div className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <SectionLabel>Experience</SectionLabel>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Experience
+          <SectionLabel>Career &amp; Growth</SectionLabel>
+          <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Professional SEO Career &amp; Experience
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-500 max-w-2xl leading-relaxed">
-            My path in SEO and digital marketing.
+          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            Professional track record of Sayed Waqilul Hafiz (Wakil Hafiz) as an SEO Expert and Technical SEO Specialist executing data-driven organic growth and AI search optimization.
           </p>
 
           <div className="mt-12 relative border-l-2 border-[#E4E8F2] ml-4 sm:ml-6 pl-6 sm:pl-8 space-y-12">

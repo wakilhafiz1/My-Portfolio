@@ -115,11 +115,15 @@ export default async function BlogPostDetailPage({ params }: Props) {
     author: {
       "@type": "Person",
       name: item.author || "Sayed Waqilul Hafiz",
+      alternateName: ["Wakil Hafiz", "Sayed Hafiz"],
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
       url: siteUrl,
     },
     publisher: {
       "@type": "Person",
       name: "Sayed Waqilul Hafiz",
+      alternateName: ["Wakil Hafiz", "Sayed Hafiz"],
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
       url: siteUrl,
     },
     mainEntityOfPage: {

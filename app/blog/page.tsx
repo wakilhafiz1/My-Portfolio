@@ -36,6 +36,35 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Sayed Waqilul Hafiz",
+      alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
+      url: `${siteUrl}/blog`,
+    },
+    {
+      "@type": "Blog",
+      name: "SEO Expert & AI Search Strategy Blog",
+      url: `${siteUrl}/blog`,
+      author: { "@id": `${siteUrl}/#person` },
+      description:
+        "Actionable organic search strategies, technical breakdowns, and algorithmic insights by Sayed Waqilul Hafiz (Wakil Hafiz) — SEO Expert and Technical SEO Specialist.",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+      ],
+    },
+  ],
+};
+
 export default async function BlogPage() {
   const adminPosts = await getBlogPosts(true);
   const mdxPosts = getMdxFiles("blog");
@@ -61,18 +90,23 @@ export default async function BlogPage() {
   ];
 
   return (
-    <div className="bg-white py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl">
-          <SectionLabel>Articles &amp; Research</SectionLabel>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            SEO &amp; AI Search Blog
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-500 leading-relaxed">
-            Actionable strategies, technical breakdowns, and algorithmic insights on Google AI Overviews, Perplexity, ChatGPT Search, and traditional organic rankings.
-          </p>
-        </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="max-w-3xl">
+            <SectionLabel>Articles &amp; Research</SectionLabel>
+            <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+              SEO Expert &amp; AI Search Strategy Blog
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+              Actionable organic search strategies, technical breakdowns, and algorithmic insights by Sayed Waqilul Hafiz (Wakil Hafiz) — SEO Expert and Technical SEO Specialist.
+            </p>
+          </div>
 
         {/* Articles List */}
         {combinedPosts.length === 0 ? (
@@ -140,5 +174,6 @@ export default async function BlogPage() {
         )}
       </div>
     </div>
-  );
+  </>
+);
 }

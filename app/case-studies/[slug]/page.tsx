@@ -132,12 +132,51 @@ export default async function CaseStudyDetailPage({ params }: Props) {
   const metrics = staticItem?.metrics || [];
   const tags = staticItem?.tags || [category, client];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: "Sayed Waqilul Hafiz",
+        alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
+        jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
+        url: siteUrl,
+      },
+      {
+        "@type": "Article",
+        headline: title,
+        description: summary,
+        author: { "@id": `${siteUrl}/#person` },
+        publisher: { "@id": `${siteUrl}/#person` },
+        url: `${siteUrl}/case-studies/${slug}`,
+        image: staticItem?.gscImages?.compare3Months
+          ? `${siteUrl}${staticItem.gscImages.compare3Months}`
+          : `${siteUrl}/opengraph-image`,
+        mainEntityOfPage: `${siteUrl}/case-studies/${slug}`,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Case Studies", item: `${siteUrl}/case-studies` },
+          { "@type": "ListItem", position: 3, name: title, item: `${siteUrl}/case-studies/${slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
-    <article className="bg-white dark:bg-slate-950 py-12 sm:py-18 transition-colors">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Navigation Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
-          <Link
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <article className="bg-white dark:bg-slate-950 py-12 sm:py-18 transition-colors">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          {/* Navigation Breadcrumb */}
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
+            <Link
             href="/case-studies"
             className="inline-flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
           >
@@ -923,5 +962,6 @@ export default async function CaseStudyDetailPage({ params }: Props) {
         </div>
       </div>
     </article>
+  </>
   );
 }

@@ -3,7 +3,8 @@
 export const person = {
   name: "Sayed Waqilul Hafiz",
   firstName: "Sayed",
-  title: "SEO & AI-Search Strategist",
+  title: "SEO Expert & AI-Search Strategist",
+  designation: "SEO Specialist & AI-Search Strategist",
   currentRole: "SEO Executive at ScaleUp Ads Agency",
   location: "Mirpur-2, Dhaka, Bangladesh",
   timezone: "GMT+6",
@@ -15,9 +16,9 @@ export const person = {
   linkedin: "https://linkedin.com/in/sayed-waqilul/",
   facebook: "https://www.facebook.com/profile.php?id=61552136623404",
   summary:
-    "Sayed Waqilul Hafiz (Wakil Hafiz) is an SEO & AI-Search Strategist with deep expertise in on-page architecture, technical indexation, off-page authority, Google Search Console audits, and cutting-edge AEO/GEO generative answer engine optimization.",
+    "Sayed Waqilul Hafiz (Wakil Hafiz) is an SEO Expert, Technical SEO Specialist, and AI-Search Strategist based in Dhaka, Bangladesh. With a scientific foundation in Physics, he specializes in Google Search Console audits, technical crawlability, semantic keyword clustering, high-authority backlink building, and cutting-edge AEO & GEO optimization for Google SERPs and generative AI answer engines.",
   heroParagraph:
-    "I'm Sayed Waqilul Hafiz (Wakil Hafiz), an SEO & AI-Search Strategist in Dhaka. I engineer scalable organic search visibility, high rankings and qualified traffic through technical auditing, semantic content architecture, AEO, and GEO.",
+    "I'm Sayed Waqilul Hafiz (Wakil Hafiz), an SEO Expert, Technical SEO Specialist, and AI-Search Strategist in Dhaka, Bangladesh. I engineer scalable organic search visibility, high Google rankings, and AI citations through technical site audits, semantic content architecture, AEO, and GEO.",
   heroHeadline: "SEO that wins in Google and in AI answers.",
 };
 
@@ -33,47 +34,47 @@ export const services = [
     id: "on-page-seo",
     title: "On-page SEO",
     description:
-      "Titles, headings, content and internal links tuned so every page matches what people search.",
-    bullets: ["Title tag", "Meta description", "H1 & headings", "Internal links"],
+      "Semantic entity optimization, search intent matching, header hierarchy (H1-H3), keyword clustering, and internal linking to rank in Google & AI Overviews.",
+    bullets: ["Title tag & meta", "Search intent", "H1 & headings", "Internal links"],
     visual: "onpage",
   },
   {
     id: "technical-seo",
     title: "Technical SEO",
     description:
-      "Crawling, indexing and site structure checked so search engines can read your pages.",
-    bullets: ["Crawlable", "Indexable", "Fast & mobile-ready"],
+      "Crawl budget, indexation, XML sitemaps, robots.txt, canonicalization, Core Web Vitals (LCP, INP, CLS), and Schema.org structured data markup.",
+    bullets: ["Crawl & index health", "Core Web Vitals", "Schema markup"],
     visual: "technical",
   },
   {
     id: "off-page-seo",
     title: "Off-page SEO",
     description:
-      "Building authority and trust signals beyond your own website.",
-    bullets: ["Authority", "Trust signals", "Brand mentions"],
+      "High-authority contextual backlinks, brand entity trust signals, unlinked brand mentions, and strategic digital PR that sustain long-term rankings.",
+    bullets: ["Domain authority", "Trust signals", "Brand citations"],
     visual: "offpage",
   },
   {
     id: "keyword-research",
     title: "Keyword research",
     description:
-      "Finding the searches that bring the right visitors, then assigning them to pages.",
-    bullets: ["Informational", "Navigational", "Commercial", "Transactional"],
+      "In-depth search intent mapping across informational, commercial, transactional, and AI conversational queries with competitor gap analysis.",
+    bullets: ["Search intent mapping", "Topical clusters", "Competitor gaps"],
     visual: "keyword",
   },
   {
     id: "analytics-reporting",
     title: "Analytics & reporting",
     description:
-      "Tracking rankings and traffic so progress is clear and decisions are based on data.",
-    bullets: ["Search Console", "Google Analytics", "Monthly reports"],
+      "Data-driven GSC performance tracking, GA4 event conversion attribution, click-through rate (CTR) modeling, and actionable monthly ROI reports.",
+    bullets: ["Search Console", "GA4 conversion tracking", "Monthly ROI reports"],
     visual: "analytics",
   },
   {
     id: "aeo-geo-ai",
     title: "AEO, GEO & AI search",
     description:
-      "Making content easy for AI answer engines to understand, trust and cite.",
+      "Formatting and structuring your brand content so answer engines like Google AI Overviews, Perplexity, ChatGPT Search, and Claude trust and cite you as the source.",
     bullets: ["Answer Engine Optimisation", "Generative Engine Optimisation", "AI-friendly content"],
     visual: "ai",
   },
@@ -114,50 +115,50 @@ export const serviceDropdownItems = [
 export const allServices = [
   {
     id: "technical-seo",
-    title: "Technical SEO",
+    title: "Technical SEO & Crawl Architecture",
     description:
-      "Crawling, indexing, Core Web Vitals, and site architecture checked and perfected so search engines can read and index your pages.",
-    bullets: ["Crawlable & indexable", "Core Web Vitals & speed", "Schema markup & robots.txt"],
+      "Comprehensive technical audits, crawl budget optimization, indexation recovery, XML sitemaps, robots.txt directives, Canonicalization, Core Web Vitals (LCP, INP, CLS), and JSON-LD schema markup to maximize search bot efficiency.",
+    bullets: ["Crawl budget & indexability audit", "Core Web Vitals & INP speed tuning", "Schema.org structured data & robots.txt"],
     visual: "technical",
   },
   {
     id: "on-page-seo",
-    title: "On-Page SEO & Content Strategy",
+    title: "On-Page SEO & Semantic Architecture",
     description:
-      "Titles, headings, content structure, and internal links tuned so every page matches exactly what your audience searches.",
-    bullets: ["Title tags & meta descriptions", "H1 & content optimization", "Internal linking & keyword mapping"],
+      "Search intent matching, entity-based topical clustering, structured heading hierarchy (H1-H3), content optimization, internal link graph modeling, and Google-calibrated metadata to dominate top SERP positions.",
+    bullets: ["Entity-based topical clustering", "Search intent & heading hierarchy", "Internal link graph & metadata tuning"],
     visual: "onpage",
   },
   {
     id: "aeo-geo",
-    title: "AI Search Optimization (AEO / GEO)",
+    title: "AI Search Optimization (AEO / GEO / XEO)",
     description:
-      "Making your content easy for AI answer engines (ChatGPT, Perplexity, Gemini, Google AI Overviews) to understand, trust, and cite.",
-    bullets: ["Answer Engine Optimization (AEO)", "Generative Engine Optimization (GEO)", "AI entity trust & citation readiness"],
+      "Formatting, structuring, and engineering brand content for generative answer engines (Google AI Overviews, Perplexity AI, ChatGPT Search, Claude) to earn trusted source citations and brand authority.",
+    bullets: ["Answer Engine Optimization (AEO)", "Generative Engine Optimization (GEO)", "AI entity trust & citation modeling"],
     visual: "ai",
   },
   {
     id: "ecommerce-seo",
-    title: "E-commerce SEO",
+    title: "E-Commerce SEO & Revenue Optimization",
     description:
-      "Product category optimization, faceted navigation indexing, rich product schema, and conversion-focused organic traffic growth.",
-    bullets: ["Category & product page SEO", "Product & review schema", "Faceted navigation architecture"],
+      "Category hierarchy clustering, faceted navigation indexing, rich product schema, commercial keyword capture, and conversion-oriented organic search growth for online storefronts.",
+    bullets: ["Category & product silo SEO", "Product, Offer & Review schema", "Faceted navigation architecture"],
     visual: "analytics",
   },
   {
     id: "local-seo",
-    title: "Local SEO / Google Business Profile",
+    title: "Local SEO & Google Business Profile",
     description:
-      "Optimizing Google Business Profile, local citations, and geo-targeted landing pages to dominate local map pack rankings.",
-    bullets: ["Google Business Profile optimization", "Local citations & NAP consistency", "Local keyword & map pack rankings"],
+      "Google Business Profile optimization, local citation consistency (NAP), localized landing page architecture, and review generation strategy to dominate Google Local 3-Pack rankings.",
+    bullets: ["Google Business Profile optimization", "Local citation building & NAP audit", "Local 3-Pack map rankings"],
     visual: "keyword",
   },
   {
     id: "off-page-seo",
-    title: "Off-Page SEO & Authority Building",
+    title: "Off-Page SEO & Domain Authority Building",
     description:
-      "Building genuine domain authority, brand mentions, and high-quality backlink signals that sustain long-term organic rankings.",
-    bullets: ["High-authority link acquisition", "Digital PR & brand mentions", "Backlink profile audit & cleanup"],
+      "Acquiring high-authority editorial backlinks, entity trust citations, digital PR mentions, and backlink audit cleanup that establish sustained domain authority and algorithmic trust.",
+    bullets: ["High-authority editorial links", "Digital PR & brand entity mentions", "Toxic backlink audits & disavow"],
     visual: "offpage",
   },
 ];
@@ -165,37 +166,38 @@ export const allServices = [
 export const experience = [
   {
     id: "scaleup",
-    role: "SEO Executive",
+    role: "SEO Executive & AI-Search Strategist",
     company: "ScaleUp Ads Agency",
     period: "Jan 2026 – Present",
     current: true,
     bullets: [
-      "Executes on-page, technical and off-page SEO across client projects.",
-      "Performs keyword research, keyword mapping, audits and competitor analysis.",
-      "Improves rankings and organic traffic; monitors via Search Console and Analytics.",
+      "Leads comprehensive on-page, technical, and off-page SEO campaigns for international and domestic enterprise clients.",
+      "Performs in-depth technical site audits, Google Search Console data forensics, crawl error resolution, and semantic keyword mapping.",
+      "Engineered +211% click growth and +529% impression spikes in enterprise niche markets through technical fixes and entity optimization.",
+      "Pioneered agency-wide implementation of Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) for AI search visibility.",
     ],
   },
   {
     id: "intellec",
-    role: "Jr. SEO Executive",
+    role: "Jr. SEO Executive & Technical Specialist",
     company: "Intellec IT Ltd.",
     period: "Aug 2025 – Dec 2025",
     current: false,
     bullets: [
-      "Implemented SEO strategies to improve visibility, rankings and traffic.",
-      "Handled optimisation tasks per individual project needs.",
-      "Supported on-page, technical and off-page SEO initiatives.",
+      "Executed technical and on-page SEO tasks, auditing indexation hurdles, canonical tags, and XML sitemaps.",
+      "Implemented keyword research strategies targeting commercial, informational, and transactional search intent.",
+      "Conducted competitor backlink gap analyses and supported off-page digital outreach to build domain authority.",
     ],
   },
   {
     id: "bizmappers",
-    role: "Digital Marketer",
+    role: "Digital Marketer & SEO Associate",
     company: "BizMappers Ltd.",
     period: "Feb 2024 – Jun 2024",
     current: false,
     bullets: [
-      "Contributed to digital marketing strategies.",
-      "Supported campaign planning and execution.",
+      "Managed search marketing, meta tag optimization, keyword tracking, and analytics reporting.",
+      "Collaborated on multi-channel digital marketing campaigns, aligning organic search strategy with paid social initiatives.",
     ],
   },
 ];
@@ -224,6 +226,8 @@ export const skills = [
 ];
 
 export const marqueeSkills = [
+  "SEO Expert",
+  "SEO Specialist",
   "On-page SEO",
   "Technical SEO",
   "Off-page SEO",
@@ -291,47 +295,55 @@ export const language = {
 
 export const faqItems = [
   {
+    q: "Who is Sayed Waqilul Hafiz (Wakil Hafiz)?",
+    a: "Sayed Waqilul Hafiz (widely known as Wakil Hafiz) is a professional SEO Expert, Technical SEO Specialist, and AI-Search Strategist based in Dhaka, Bangladesh. Combining a scientific background in Physics with advanced SEO engineering, he specializes in Google Search Console audits, Core Web Vitals, semantic content architecture, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO).",
+  },
+  {
+    q: "Why hire a specialized SEO Expert and Technical SEO Specialist?",
+    a: "Hiring a specialized SEO expert ensures your website achieves top organic rankings on Google while also earning prominent source citations in AI answer engines like Google AI Overviews, Perplexity AI, and ChatGPT Search. An expert eliminates technical crawl/index hurdles, creates topical authority through semantic keyword clusters, builds high-trust entity signals, and drives measurable organic revenue.",
+  },
+  {
     q: "What is AEO (Answer Engine Optimisation)?",
-    a: "AEO focuses on optimising content so that AI-powered answer engines—like Google's AI Overviews, Perplexity and ChatGPT—can extract and cite your content as a trusted answer. It involves clear structure, authoritative writing and schema markup.",
+    a: "AEO focuses on structuring web content with clear definitions, direct answers, and rich Schema.org markup so AI-powered answer engines—such as Google AI Overviews, Perplexity AI, and ChatGPT Search—can instantly understand, extract, and cite your website as the definitive source.",
   },
   {
     q: "What is GEO (Generative Engine Optimisation)?",
-    a: "GEO is the practice of shaping how large language models (LLMs) and generative AI tools represent your brand and content in their responses. It includes entity clarity, consistent brand signals and content that AI models are likely to surface.",
+    a: "GEO is the practice of shaping how Large Language Models (LLMs) and generative search tools perceive, synthesize, and recommend your brand. It relies on consistent entity signals, statistical evidence, authoritative quotations, and verified data citations across the semantic web.",
   },
   {
-    q: "Do I still need classic SEO?",
-    a: "Yes. Classic SEO—technical health, on-page relevance, backlinks and Core Web Vitals—remains the foundation. AI answer engines still rely on the web's link graph and well-structured pages. AEO and GEO build on top of a solid SEO base.",
+    q: "Do I still need classic SEO alongside AI search optimization?",
+    a: "Yes. Classic SEO—technical crawlability, indexation, fast Core Web Vitals, and authoritative backlinks—remains the indispensable foundation. AI answer engines and search bots still crawl HTML pages and evaluate the link graph before citing content in AI Overviews. AEO and GEO elevate and compound your existing SEO foundation.",
   },
   {
-    q: "What does an SEO audit cover?",
-    a: "A full SEO audit covers crawlability, indexation, page speed, Core Web Vitals, on-page elements (titles, headings, meta), content quality, internal linking, backlink profile, competitor gaps and structured data. You receive a prioritised action list.",
+    q: "What does a complete Technical SEO Audit cover?",
+    a: "A full technical SEO audit analyzes crawl budgets, server response codes (301 redirects, 404s, 500s), robots.txt directives, XML sitemaps, canonical tags, mobile usability, Core Web Vitals (INP, LCP, CLS), Schema structured data, internal linking graphs, and JavaScript rendering bottlenecks.",
   },
 ];
 
 export const process = [
   {
     step: "01",
-    title: "Audit",
+    title: "Technical Audit & GSC Forensics",
     description:
-      "A thorough review of your site's technical health, on-page signals, backlinks and keyword positions.",
+      "A comprehensive diagnostic review of your site's technical crawlability, indexation hurdles, Core Web Vitals, backlink health, and competitor ranking gaps.",
   },
   {
     step: "02",
-    title: "Plan",
+    title: "Semantic Strategy & Keyword Mapping",
     description:
-      "A prioritised roadmap of quick wins and longer-term actions tailored to your goals.",
+      "A prioritized roadmap establishing entity-based topic clusters, search intent mapping, and high-impact quick wins tailored to your growth goals.",
   },
   {
     step: "03",
-    title: "Optimise",
+    title: "On-Page, Technical & AEO Execution",
     description:
-      "Executing on-page, technical and off-page improvements, from title tags to link building.",
+      "Executing code-level technical fixes, heading hierarchy tuning, Schema.org graph markup, and AI-citation formatting.",
   },
   {
     step: "04",
-    title: "Report",
+    title: "Performance Tracking & Monthly ROI",
     description:
-      "Monthly progress reports with ranking changes, traffic trends and next steps.",
+      "Data-driven Search Console and GA4 reporting tracking keyword position gains, impression spikes, click growth, and clear next steps.",
   },
 ];
 

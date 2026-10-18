@@ -51,6 +51,35 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Sayed Waqilul Hafiz",
+      alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
+      url: `${siteUrl}/case-studies`,
+    },
+    {
+      "@type": "CollectionPage",
+      name: "Data-Driven SEO & AI Growth Case Studies",
+      url: `${siteUrl}/case-studies`,
+      creator: { "@id": `${siteUrl}/#person` },
+      description:
+        "Review verified Google Search Console SEO case studies by Sayed Waqilul Hafiz (Wakil Hafiz), demonstrating organic click and impression growth.",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "Case Studies", item: `${siteUrl}/case-studies` },
+      ],
+    },
+  ],
+};
+
 export default function CaseStudiesPage() {
   const mdxCaseStudies = getMdxFiles("case-studies");
 
@@ -78,23 +107,28 @@ export default function CaseStudiesPage() {
   const otherCaseStudies = combined.filter((cs) => cs.slug !== featured.slug);
 
   return (
-    <div className="bg-white py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Top Hero Section */}
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold mb-4">
-            <Sparkles size={13} />
-            <span>Verified Search &amp; AI-Engine Results</span>
-          </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          {/* Top Hero Section */}
+          <div className="text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold mb-4">
+              <Sparkles size={13} />
+              <span>Verified Search &amp; AI-Engine Results</span>
+            </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
-            Proven Organic SEO &amp;<br />
-            <span className="text-indigo-600">AI Growth Outcomes</span>
-          </h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+              Proven Organic SEO &amp;<br />
+              <span className="text-indigo-600">AI Growth Outcomes</span>
+            </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Real Google Search Console proof, technical indexation turnarounds, and AI answer engine visibility engineered by Sayed Waqilul Hafiz.
-          </p>
+            <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+              Real Google Search Console proof, technical indexation turnarounds, and AI answer engine visibility engineered by Sayed Waqilul Hafiz (Wakil Hafiz) — SEO Expert and Technical SEO Specialist.
+            </p>
 
           {/* Top 4 KPI Metrics Row */}
           <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4">
@@ -371,5 +405,6 @@ export default function CaseStudiesPage() {
         </div>
       </div>
     </div>
-  );
+  </>
+);
 }

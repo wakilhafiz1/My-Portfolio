@@ -46,8 +46,15 @@ const jsonLd = {
       "@id": `${siteUrl}/#person`,
       name: "Sayed Waqilul Hafiz",
       alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
-      jobTitle: "SEO & AI-Search Strategist",
+      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
       url: `${siteUrl}/contact`,
+    },
+    {
+      "@type": "ContactPage",
+      name: "Contact Sayed Waqilul Hafiz — SEO Expert & Specialist",
+      url: `${siteUrl}/contact`,
+      description:
+        "Get in touch with Sayed Waqilul Hafiz (Wakil Hafiz) for expert SEO consulting, technical audits, AEO/GEO readiness, and scalable organic growth solutions.",
     },
     {
       "@type": "BreadcrumbList",
@@ -73,12 +80,12 @@ export default async function ContactPage() {
       />
       <div className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <SectionLabel>Contact</SectionLabel>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Let&apos;s talk about your growth.
+          <SectionLabel>Get in Touch</SectionLabel>
+          <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Contact SEO Expert &amp; Claim Your Free Audit
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-500 max-w-2xl leading-relaxed">
-            Tell me about your website and what you want to achieve. I&apos;ll review it and come back with a clear next step.
+          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            Ready to scale your organic search traffic, outrank competitors, and dominate Google AI Overviews? Contact Sayed Waqilul Hafiz (Wakil Hafiz) today for an in-depth website audit and customized SEO growth strategy.
           </p>
 
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

@@ -28,7 +28,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
             <div className="mb-6 flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-default">
                 <span className="text-[13px] font-semibold text-slate-800">
-                  SEO &amp; AI-Search Strategist
+                  SEO Expert &amp; AI-Search Strategist
                 </span>
               </div>
               <div className="inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-default">
