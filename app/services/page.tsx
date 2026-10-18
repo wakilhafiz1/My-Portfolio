@@ -73,6 +73,23 @@ const jsonLd = {
         "High-impact technical SEO, on-page semantic architecture, off-page authority building, and AEO/GEO optimization provided by Sayed Waqilul Hafiz (Wakil Hafiz).",
     },
     {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/services#webpage`,
+      url: `${siteUrl}/services`,
+      name: "Professional SEO Services & AI Search Strategy — Sayed Waqilul Hafiz",
+      description:
+        "High-impact technical SEO, on-page semantic architecture, off-page authority building, and AEO/GEO optimization provided by Sayed Waqilul Hafiz (Wakil Hafiz).",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}/services` },
+        ],
+      },
+      inLanguage: "en-US",
+    },
+    {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },

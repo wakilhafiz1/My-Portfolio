@@ -149,7 +149,7 @@ export const defaultMediaItems: MediaItem[] = [
 const defaultStoreData: AdminStoreData = {
   seo: {
     home: {
-      title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
+      title: "Sayed Waqilul Hafiz — Top SEO Expert & AI Search Strategist",
       description:
         "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, proven organic growth, AEO, GEO and AI search optimization.",
       focusKeyword: "Wakil Hafiz SEO",

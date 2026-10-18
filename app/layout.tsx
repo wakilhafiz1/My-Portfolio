@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
+      default: "Sayed Waqilul Hafiz — Top SEO Expert & AI Search Strategist",
       template: "%s",
     },
     description:
@@ -41,14 +41,14 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       url: siteUrl,
       siteName: "Sayed Waqilul Hafiz",
-      title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
+      title: "Sayed Waqilul Hafiz — Top SEO Expert & AI Search Strategist",
       description:
         "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, proven organic growth, AEO, GEO and AI search optimization.",
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
+      title: "Sayed Waqilul Hafiz — Top SEO Expert & AI Search Strategist",
       description:
         "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, proven organic growth, AEO, GEO and AI search optimization.",
       images: ["/opengraph-image"],

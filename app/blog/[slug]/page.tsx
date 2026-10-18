@@ -110,27 +110,44 @@ export default async function BlogPostDetailPage({ params }: Props) {
   // Schema.org BlogPosting metadata
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: item.title,
-    description: item.description,
-    author: {
-      "@type": "Person",
-      name: item.author || "Sayed Waqilul Hafiz",
-      alternateName: ["Wakil Hafiz", "Sayed Hafiz"],
-      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
-      url: siteUrl,
-    },
-    publisher: {
-      "@type": "Person",
-      name: "Sayed Waqilul Hafiz",
-      alternateName: ["Wakil Hafiz", "Sayed Hafiz"],
-      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
-      url: siteUrl,
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${siteUrl}/blog/${item.slug}`,
-    },
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${siteUrl}/blog/${item.slug}#article`,
+        headline: item.title,
+        description: item.description,
+        image: [`${siteUrl}/opengraph-image`],
+        datePublished: "2026-01-15T09:00:00+06:00",
+        dateModified: "2026-03-01T12:00:00+06:00",
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": `${siteUrl}/blog/${item.slug}`,
+        },
+        author: {
+          "@type": "Person",
+          name: item.author || "Sayed Waqilul Hafiz",
+          alternateName: ["Wakil Hafiz", "Sayed Hafiz"],
+          jobTitle: ["Top SEO Expert", "Technical SEO Specialist", "AI-Search Strategist"],
+          url: siteUrl,
+        },
+        publisher: {
+          "@type": "Person",
+          name: "Sayed Waqilul Hafiz",
+          alternateName: ["Wakil Hafiz", "Sayed Hafiz"],
+          jobTitle: ["Top SEO Expert", "Technical SEO Specialist", "AI-Search Strategist"],
+          url: siteUrl,
+        },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+          { "@type": "ListItem", position: 3, name: item.title, item: `${siteUrl}/blog/${item.slug}` },
+        ],
+      },
+    ],
   };
 
   return (

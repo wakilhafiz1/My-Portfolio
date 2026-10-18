@@ -55,13 +55,23 @@ const jsonLd = {
       "@id": `${siteUrl}/#person`,
       name: person.name,
       alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
-      jobTitle: ["SEO Expert", "SEO Specialist", "AI-Search Strategist"],
+      jobTitle: ["Top SEO Expert", "Technical SEO Specialist", "AI-Search Strategist"],
       description:
-        "Sayed Waqilul Hafiz (Wakil Hafiz) is an expert SEO Expert, Technical SEO Specialist, and AI-Search Strategist in Dhaka, Bangladesh specializing in technical SEO, organic traffic growth, AEO, and GEO.",
+        "Sayed Waqilul Hafiz (Wakil Hafiz) is a Top SEO Expert, Technical SEO Specialist, and AI-Search Strategist in Dhaka, Bangladesh specializing in technical SEO audits, high-impact organic growth, AEO, and GEO.",
       email: person.email,
+      telephone: person.phone,
       url: siteUrl,
-      image: `${siteUrl}/images/sayed.jpg`,
-      sameAs: [person.linkedin, person.facebook],
+      image: {
+        "@type": "ImageObject",
+        "@id": `${siteUrl}/#personimage`,
+        url: `${siteUrl}/images/sayed.jpg`,
+        caption: "Sayed Waqilul Hafiz — Top SEO Expert & AI Search Strategist",
+      },
+      sameAs: [
+        person.linkedin,
+        person.facebook,
+        "https://github.com/wakilhafiz1",
+      ],
       knowsAbout: [
         "Search Engine Optimization (SEO)",
         "Technical SEO",
@@ -77,10 +87,13 @@ const jsonLd = {
         "Core Web Vitals",
         "Semantic SEO",
         "Entity SEO",
+        "E-Commerce SEO",
+        "Local SEO",
       ],
       worksFor: {
         "@type": "Organization",
         name: "ScaleUp Ads Agency",
+        url: siteUrl,
       },
       address: {
         "@type": "PostalAddress",
@@ -91,13 +104,104 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      name: "Sayed Waqilul Hafiz — SEO & AI-Search Strategist",
-      alternateName: "Wakil Hafiz Portfolio",
+      name: "Sayed Waqilul Hafiz",
+      alternateName: [
+        "Wakil Hafiz",
+        "Sayed Waqilul Hafiz — Top SEO Expert & AI Search Strategist",
+      ],
       url: siteUrl,
+      description:
+        "Official portfolio and professional SEO services of Sayed Waqilul Hafiz (Wakil Hafiz) — Top SEO Expert and AI-Search Strategist.",
       publisher: { "@id": `${siteUrl}/#person` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": ["WebPage", "ProfilePage"],
+      "@id": `${siteUrl}/#webpage`,
+      url: siteUrl,
+      name: "Sayed Waqilul Hafiz — Top SEO Expert & AI Search Strategist",
+      description:
+        "Top SEO Expert Sayed Waqilul Hafiz (Wakil Hafiz) in Dhaka. Specialized in technical SEO audits, proven organic growth, AEO, GEO and AI search optimization.",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#person` },
+      primaryImageOfPage: { "@id": `${siteUrl}/#personimage` },
+      breadcrumb: { "@id": `${siteUrl}/#breadcrumb` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Service",
+      "@id": `${siteUrl}/#service-seo`,
+      name: "Professional SEO Services & AI Search Optimization",
+      serviceType: "Search Engine Optimization (SEO) & AI Search Strategy (AEO/GEO)",
+      provider: { "@id": `${siteUrl}/#person` },
+      areaServed: "Worldwide",
+      description:
+        "High-impact technical SEO audits, semantic topical architecture, Core Web Vitals optimization, and generative engine optimization (AEO/GEO) provided by Sayed Waqilul Hafiz.",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "SEO & AI Search Capabilities",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Technical SEO & Crawl Architecture",
+              description:
+                "Comprehensive technical audits, crawl budget optimization, indexation recovery, and schema markup.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "AI Search Optimization (AEO & GEO)",
+              description:
+                "Generative engine optimization for citations across Google AI Overviews, Perplexity AI, and ChatGPT.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "On-Page SEO & Semantic Architecture",
+              description:
+                "Entity-first on-page optimization, search intent matching, and topical cluster authority.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "E-Commerce & Local SEO Growth",
+              description:
+                "Scalable organic search visibility and revenue growth for global brands and local businesses.",
+            },
+          },
+        ],
+      },
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": `${siteUrl}/blog/aeo-geo-future-of-seo#article`,
+      headline: "AEO & GEO: The Future of SEO in the Age of AI Search",
+      name: "AEO & GEO: The Future of SEO in the Age of AI Search",
+      description:
+        "Learn how Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) are shaping the future of organic search, AI overviews, and citations.",
+      image: [`${siteUrl}/opengraph-image`],
+      datePublished: "2026-01-15T09:00:00+06:00",
+      dateModified: "2026-03-01T12:00:00+06:00",
+      author: { "@id": `${siteUrl}/#person` },
+      publisher: { "@id": `${siteUrl}/#person` },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${siteUrl}/blog/aeo-geo-future-of-seo`,
+      },
+      url: `${siteUrl}/blog/aeo-geo-future-of-seo`,
+      inLanguage: "en-US",
     },
     {
       "@type": "BreadcrumbList",
+      "@id": `${siteUrl}/#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
       ],

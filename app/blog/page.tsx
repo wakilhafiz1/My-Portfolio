@@ -57,6 +57,23 @@ const jsonLd = {
         "Actionable organic search strategies, technical breakdowns, and algorithmic insights by Sayed Waqilul Hafiz (Wakil Hafiz) — SEO Expert and Technical SEO Specialist.",
     },
     {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/blog#webpage`,
+      url: `${siteUrl}/blog`,
+      name: "SEO, AEO & GEO Search Strategy Blog — Sayed Waqilul Hafiz",
+      description:
+        "Actionable organic search and AI optimization guides by Sayed Waqilul Hafiz. Master technical SEO audits, generative engine optimization, and search rankings.",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+        ],
+      },
+      inLanguage: "en-US",
+    },
+    {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },

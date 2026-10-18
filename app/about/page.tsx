@@ -72,6 +72,24 @@ const jsonLd = {
       },
     },
     {
+      "@type": ["WebPage", "AboutPage"],
+      "@id": `${siteUrl}/about#webpage`,
+      url: `${siteUrl}/about`,
+      name: "About Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
+      description:
+        "Learn about Sayed Waqilul Hafiz (Wakil Hafiz), expert SEO & AI-Search Strategist in Dhaka. Discover his background in physics, career milestones & expertise.",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#person` },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "About", item: `${siteUrl}/about` },
+        ],
+      },
+      inLanguage: "en-US",
+    },
+    {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
