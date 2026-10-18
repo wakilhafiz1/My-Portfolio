@@ -213,21 +213,26 @@ export const experience = [
 ];
 
 export const skills = [
+  "On-page SEO",
+  "Technical SEO",
+  "Off-page SEO",
+  "AEO & GEO Optimization",
+  "AI Search Optimization",
+  "Entity and Semantic SEO",
+  "AI-Friendly Content",
   "Google Search Console",
   "Google Analytics",
+  "Keyword Research & Mapping",
+  "Internal Linking",
+  "SEO Reporting",
+  "AI Automation",
+  "Social Media Marketing",
   "WordPress",
   "HTML",
   "CSS",
   "JavaScript",
   "Bootstrap",
   "React",
-  "AI Automation",
-  "Social Media Marketing",
-  "Internal Linking",
-  "Keyword Mapping",
-  "SEO Reporting",
-  "Entity and Semantic SEO",
-  "AI-Friendly Content",
 ];
 
 export const marqueeSkills = [
@@ -275,18 +280,15 @@ export const courses = [
 export const education = [
   {
     degree: "BSc Physics",
-    institution: "National University",
-    year: "Appeared 2026",
+    level: "Undergraduate Program",
   },
   {
     degree: "HSC Science",
-    institution: "Carmichael College Rangpur",
-    year: "2013",
+    level: "Higher Secondary Certificate",
   },
   {
     degree: "SSC Science",
-    institution: "Shathibari ML High School",
-    year: "2011",
+    level: "Secondary School Certificate",
   },
 ];
 

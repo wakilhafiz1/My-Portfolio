@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { person, courses, education, language, skills } from "@/lib/data";
 import { SectionLabel, SectionHeading, Chip } from "@/components/ui";
-import { GraduationCap, Award, BookOpen, Layers } from "lucide-react";
+import { GraduationCap, Award, BookOpen, Layers, MapPin, Mail, Languages, Sparkles } from "lucide-react";
+import { LinkedInIcon, FacebookIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
 import portraitPhoto from "@/public/images/sayed.jpg";
-
 import { getPageSeo, getMediaAlt } from "@/lib/admin-store";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
@@ -43,6 +43,33 @@ export default async function AboutPage() {
     "Sayed Waqilul Hafiz, SEO expert and digital marketer in Dhaka"
   );
 
+  // Group skills into SEO core priority and supporting tools/tech
+  const seoSkillsList = [
+    "On-page SEO",
+    "Technical SEO",
+    "Off-page SEO",
+    "AEO & GEO Optimization",
+    "AI Search Optimization",
+    "Entity and Semantic SEO",
+    "AI-Friendly Content",
+    "Google Search Console",
+    "Google Analytics",
+    "Keyword Research & Mapping",
+    "Internal Linking",
+    "SEO Reporting",
+  ];
+
+  const otherSkillsList = [
+    "AI Automation",
+    "Social Media Marketing",
+    "WordPress",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Bootstrap",
+    "React",
+  ];
+
   return (
     <>
       <script
@@ -71,35 +98,61 @@ export default async function AboutPage() {
               <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
                 About me
               </h1>
-              <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed">
-                SEO and digital marketing professional with experience in on-page, technical and off-page SEO, keyword research, audits, competitor analysis and content optimisation. I&apos;m now expanding into AEO, GEO, AI search optimisation and AI automation, to combine SEO with emerging AI-powered search.
-              </p>
-              <p className="mt-3 text-sm font-medium text-slate-500">
-                Based in Mirpur-2, Dhaka, Bangladesh.
-              </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              {/* Justified Bio text */}
+              <div className="mt-6 space-y-4 text-base sm:text-lg text-slate-600 leading-relaxed text-justify [text-align-last:left]">
+                <p>
+                  SEO and digital marketing professional with deep hands-on experience in on-page, technical and off-page SEO, keyword research, website audits, competitor analysis and content optimisation. I am committed to helping businesses and digital brands build sustainable organic growth, resolve crawl/indexation bottlenecks, and outrank competitors in competitive SERPs.
+                </p>
+                <p>
+                  I am actively expanding into Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), AI search optimisation and AI automation—combining traditional search dominance with emerging AI-powered answer engines like Google AI Overviews and Perplexity.
+                </p>
+              </div>
+
+              {/* Location Badge */}
+              <div className="mt-5 flex items-center gap-2 text-sm font-medium text-slate-500">
+                <MapPin size={16} className="text-indigo-600 shrink-0" />
+                <span>Based in Mirpur-2, Dhaka, Bangladesh ({person.timezone})</span>
+              </div>
+
+              {/* Contact & Social Profile Buttons */}
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-slate-700 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-slate-800 hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all"
                 >
-                  Contact me
+                  <Mail size={16} />
+                  <span>Contact me</span>
                 </Link>
+
+                <a
+                  href={person.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50/80 px-5 py-2.5 text-sm font-semibold text-emerald-800 shadow-2xs hover:bg-emerald-500 hover:text-white hover:border-emerald-500 hover:-translate-y-0.5 active:scale-95 transition-all"
+                >
+                  <WhatsAppIcon size={16} />
+                  <span>WhatsApp</span>
+                </a>
+
                 <a
                   href={person.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-2xs hover:border-indigo-300 hover:bg-indigo-50/80 hover:text-indigo-600 hover:-translate-y-0.5 active:scale-95 transition-all"
                 >
-                  LinkedIn
+                  <LinkedInIcon size={16} />
+                  <span>LinkedIn</span>
                 </a>
+
                 <a
                   href={person.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-2xs hover:border-blue-300 hover:bg-blue-50/80 hover:text-blue-600 hover:-translate-y-0.5 active:scale-95 transition-all"
                 >
-                  Facebook
+                  <FacebookIcon size={16} />
+                  <span>Facebook</span>
                 </a>
               </div>
             </div>
@@ -107,7 +160,7 @@ export default async function AboutPage() {
 
           {/* Courses & Certifications */}
           <div className="mt-20">
-            <SectionLabel>Learning</SectionLabel>
+            <SectionLabel>Professional Training</SectionLabel>
             <SectionHeading className="mt-2">Courses &amp; certifications</SectionHeading>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -116,7 +169,7 @@ export default async function AboutPage() {
                 return (
                   <div
                     key={course.id}
-                    className="rounded-2xl border border-[#E4E8F2] bg-white p-6 shadow-xs flex items-start gap-4"
+                    className="rounded-2xl border border-[#E4E8F2] bg-white p-6 shadow-xs flex items-start gap-4 hover:border-indigo-200 hover:shadow-sm transition-all"
                   >
                     <div className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#EEF0FF] text-indigo-600">
                       <IconComponent size={22} />
@@ -138,41 +191,96 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          {/* Education & Languages & Skills */}
+          {/* Education & Languages & Skills Grid */}
           <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Education: Only 3 course names in clean modern cards */}
             <div>
-              <SectionHeading className="text-2xl sm:text-3xl">Education</SectionHeading>
-              <div className="mt-6 divide-y divide-[#E4E8F2] border-t border-b border-[#E4E8F2]">
+              <SectionLabel>Academic Background</SectionLabel>
+              <SectionHeading className="text-2xl sm:text-3xl mt-1">Education</SectionHeading>
+              <p className="mt-2 text-sm text-slate-500">
+                Academic qualifications and foundational coursework.
+              </p>
+
+              <div className="mt-6 space-y-3.5">
                 {education.map((edu, idx) => (
-                  <div key={idx} className="py-4 flex justify-between items-baseline gap-4">
-                    <div>
-                      <h4 className="text-base font-bold text-slate-900">{edu.degree}</h4>
-                      <p className="text-sm text-slate-500">{edu.institution}</p>
+                  <div
+                    key={idx}
+                    className="group flex items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-2xs hover:border-indigo-300 hover:shadow-xs hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <GraduationCap size={20} />
+                      </div>
+                      <h4 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                        {edu.degree}
+                      </h4>
                     </div>
-                    <span className="text-xs font-medium text-slate-400 whitespace-nowrap">
-                      {edu.year}
+                    <span className="text-[11.5px] font-semibold px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-slate-600">
+                      {edu.level}
                     </span>
                   </div>
                 ))}
               </div>
             </div>
 
+            {/* Languages & Skills with SEO priority */}
             <div>
-              <SectionHeading className="text-2xl sm:text-3xl">Languages &amp; Skills</SectionHeading>
-              <div className="mt-6 border-t border-b border-[#E4E8F2] py-4">
-                <h4 className="text-base font-bold text-slate-900">{language.name}</h4>
-                <p className="text-sm text-slate-500 mt-0.5">
-                  Reading: {language.reading} · Writing: {language.writing} · Speaking: {language.speaking}
-                </p>
+              <SectionLabel>Capabilities</SectionLabel>
+              <SectionHeading className="text-2xl sm:text-3xl mt-1">Languages &amp; Skills</SectionHeading>
+              
+              {/* Language Card */}
+              <div className="mt-6 rounded-2xl border border-[#E4E8F2] bg-white p-4.5 shadow-2xs">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                    <Languages size={18} />
+                  </div>
+                  <h4 className="text-base font-bold text-slate-900">{language.name} Proficiency</h4>
+                </div>
+                <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-600 mt-2">
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70">
+                    Reading: <b className="text-slate-900">{language.reading}</b>
+                  </span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70">
+                    Writing: <b className="text-slate-900">{language.writing}</b>
+                  </span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/70">
+                    Speaking: <b className="text-slate-900">{language.speaking}</b>
+                  </span>
+                </div>
               </div>
 
-              <h4 className="mt-8 text-sm font-bold uppercase tracking-wider text-slate-400">
-                Core Competencies
-              </h4>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {skills.map((skill) => (
-                  <Chip key={skill}>{skill}</Chip>
-                ))}
+              {/* Skills with SEO Priority First */}
+              <div className="mt-6 space-y-4">
+                <div>
+                  <div className="flex items-center gap-1.5 mb-2.5">
+                    <Sparkles size={14} className="text-indigo-600" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                      SEO &amp; AI Search Core (Primary Focus)
+                    </h4>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {seoSkillsList.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/60 px-3.5 py-1.5 text-xs font-semibold text-indigo-900 shadow-2xs hover:bg-indigo-600 hover:text-white hover:border-indigo-600 hover:-translate-y-0.5 transition-all cursor-default"
+                      >
+                        <span className="text-indigo-500 font-bold text-[10px]">✦</span>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    Marketing, Tools &amp; Web Technologies
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {otherSkillsList.map((skill) => (
+                      <Chip key={skill}>{skill}</Chip>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
