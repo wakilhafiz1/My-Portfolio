@@ -60,6 +60,8 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
               <a
                 href="/cv.pdf"
                 download="Sayed-Waqilul-Hafiz-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 onMouseEnter={() => setHoveredBtn("cv")}
                 className={`inline-flex items-center gap-2 rounded-full px-5 sm:px-6 py-3 text-sm font-semibold transition-all duration-200 ${
                   activeBtn === "cv"
