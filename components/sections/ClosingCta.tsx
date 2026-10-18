@@ -4,7 +4,10 @@ import portraitPhoto from "@/public/images/sayed.jpg";
 import { getMediaAlt } from "@/lib/admin-store";
 
 export async function ClosingCta() {
-  const ctaAlt = await getMediaAlt("closing-cta-avatar", "Sayed Waqilul Hafiz");
+  const ctaAlt = await getMediaAlt(
+    "closing-cta-avatar",
+    "Sayed Waqilul Hafiz (Wakil Hafiz) — Organic Search Growth Consultant"
+  );
 
   return (
     <section className="bg-white pb-16 sm:pb-20">

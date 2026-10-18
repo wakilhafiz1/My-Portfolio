@@ -21,12 +21,26 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.title,
     description: seo.description,
+    keywords: [
+      "Wakil Hafiz",
+      "Sayed Waqilul Hafiz",
+      "SEO Strategist",
+      "AI Search Expert",
+      "GEO",
+      "AEO",
+    ],
     alternates: { canonical: seo.canonical || "/" },
     openGraph: {
       url: siteUrl,
       title: seo.title,
       description: seo.description,
       images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [seo.ogImage || "/opengraph-image"],
     },
     robots: seo.robots || "index, follow",
   };
@@ -39,7 +53,10 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: person.name,
-      jobTitle: person.title,
+      alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
+      jobTitle: "SEO & AI-Search Strategist",
+      description:
+        "Sayed Waqilul Hafiz (Wakil Hafiz) is an expert SEO & AI-Search Strategist in Dhaka specializing in technical SEO, organic traffic growth, AEO, and GEO.",
       email: person.email,
       url: siteUrl,
       image: `${siteUrl}/images/sayed.jpg`,
@@ -51,7 +68,8 @@ const jsonLd = {
         "Off-page SEO",
         "AEO",
         "GEO",
-        "AI search optimization",
+        "AI Search Optimization",
+        "AI Overviews",
         "Google Search Console",
         "Google Analytics",
       ],
@@ -68,7 +86,8 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      name: person.name,
+      name: "Sayed Waqilul Hafiz — SEO & AI-Search Strategist",
+      alternateName: "Wakil Hafiz Portfolio",
       url: siteUrl,
       publisher: { "@id": `${siteUrl}/#person` },
     },

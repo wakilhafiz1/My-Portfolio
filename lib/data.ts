@@ -3,7 +3,7 @@
 export const person = {
   name: "Sayed Waqilul Hafiz",
   firstName: "Sayed",
-  title: "SEO Expert / Digital Marketer",
+  title: "SEO & AI-Search Strategist",
   currentRole: "SEO Executive at ScaleUp Ads Agency",
   location: "Mirpur-2, Dhaka, Bangladesh",
   timezone: "GMT+6",
@@ -15,9 +15,9 @@ export const person = {
   linkedin: "https://linkedin.com/in/sayed-waqilul/",
   facebook: "https://www.facebook.com/profile.php?id=61552136623404",
   summary:
-    "SEO and digital marketing professional with experience in on-page, technical and off-page SEO, keyword research, website audits, competitor analysis, content optimisation, Google Search Console and Google Analytics. Specializing as an AEO, GEO, and AI search optimization expert.",
+    "Sayed Waqilul Hafiz (Wakil Hafiz) is an SEO & AI-Search Strategist with deep expertise in on-page architecture, technical indexation, off-page authority, Google Search Console audits, and cutting-edge AEO/GEO generative answer engine optimization.",
   heroParagraph:
-    "I'm Sayed Waqilul Hafiz, an SEO expert and digital marketer in Dhaka. I improve visibility, rankings and organic traffic with technical, on-page and off-page SEO, specializing as an expert in AEO, GEO and AI search optimization.",
+    "I'm Sayed Waqilul Hafiz (Wakil Hafiz), an SEO & AI-Search Strategist in Dhaka. I engineer scalable organic search visibility, high rankings and qualified traffic through technical auditing, semantic content architecture, AEO, and GEO.",
   heroHeadline: "SEO that wins in Google and in AI answers.",
 };
 

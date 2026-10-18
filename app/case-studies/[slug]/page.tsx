@@ -46,13 +46,50 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const staticItem = caseStudiesList.find((c) => c.slug === slug);
   const mdxItem = !staticItem ? getMdxBySlug("case-studies", slug) : null;
 
-  const title = staticItem?.title || mdxItem?.title || "Case Study";
+  const calibratedTitles: Record<string, string> = {
+    "german-healthcare-seo-growth":
+      "German Healthcare SEO Case Study — By Sayed Waqilul Hafiz",
+    "ecommerce-seo-traffic-revenue-growth":
+      "Ecommerce SEO Traffic & Revenue — By Sayed Waqilul Hafiz",
+    "aeo-geo-ai-overviews-perplexity-optimization":
+      "AEO & GEO Optimization Case Study — By Sayed Waqilul Hafiz",
+    "technical-seo-core-web-vitals-recovery":
+      "Technical SEO Core Web Vitals Fix — By Sayed Waqilul Hafiz",
+  };
+
+  const calibratedDescriptions: Record<string, string> = {
+    "german-healthcare-seo-growth":
+      "German healthcare SEO case study: +211% organic clicks and +529% impressions within 90 days. Real Google Search Console proof analyzed by Sayed Waqilul Hafiz.",
+    "ecommerce-seo-traffic-revenue-growth":
+      "Ecommerce SEO case study: +185% organic revenue and +240% non-brand traffic growth achieved through category clustering and indexation by Sayed Waqilul Hafiz.",
+    "aeo-geo-ai-overviews-perplexity-optimization":
+      "AEO and GEO case study: 38+ brand citations earned in Google AI Overviews and Perplexity search answers through semantic schema models by Sayed Waqilul Hafiz.",
+    "technical-seo-core-web-vitals-recovery":
+      "Technical SEO audit case study: resolving 1,200+ crawl errors and improving Core Web Vitals (INP, LCP) to restore lost organic traffic by Sayed Waqilul Hafiz.",
+  };
+
+  const title =
+    calibratedTitles[slug] ||
+    staticItem?.title ||
+    mdxItem?.title ||
+    "SEO Case Study";
   const description =
-    staticItem?.summary || mdxItem?.description || "SEO Case Study breakdown";
+    calibratedDescriptions[slug] ||
+    staticItem?.summary ||
+    mdxItem?.description ||
+    "SEO Case Study breakdown";
 
   return {
-    title: `${title} | Sayed Waqilul Hafiz`,
+    title,
     description,
+    keywords: [
+      "Wakil Hafiz",
+      "Sayed Waqilul Hafiz",
+      "SEO Strategist",
+      "AI Search Expert",
+      "GEO",
+      "AEO",
+    ],
     alternates: { canonical: `/case-studies/${slug}` },
     openGraph: {
       type: "article",
@@ -67,6 +104,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           height: 630,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [staticItem?.gscImages?.compare3Months || "/opengraph-image"],
     },
   };
 }
@@ -447,7 +490,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
                   <Image
                     src="/images/german-healthcare-gsc-3-months.png"
-                    alt="Google Search Console 3-Month Compare Report showing 548 clicks vs 176 and 18.8K impressions vs 2.99K"
+                    alt="Google Search Console 3-Month Report showing +211% click increase and +529% impressions by Sayed Waqilul Hafiz (Wakil Hafiz)"
                     width={1400}
                     height={700}
                     className="w-full h-auto object-cover"
@@ -523,7 +566,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
                   <Image
                     src="/images/german-healthcare-gsc-28-days.png"
-                    alt="Google Search Console 28-Day Performance Report showing 186 clicks and 10.8K impressions"
+                    alt="Google Search Console 28-Day Performance Snapshot showing 186 clicks and 10.8K impressions by Sayed Waqilul Hafiz (Wakil Hafiz)"
                     width={1400}
                     height={700}
                     className="w-full h-auto object-cover"
@@ -651,7 +694,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
                   <Image
                     src="/images/german-healthcare-gsc-7-days-pages.png"
-                    alt="Google Search Console 7-Day Pages Performance Report showing Clicks and Impressions with client domain blurred"
+                    alt="Google Search Console 7-Day Landing Pages Report with client domain masked for privacy by Sayed Waqilul Hafiz (Wakil Hafiz)"
                     width={1400}
                     height={700}
                     className="w-full h-auto object-cover"
@@ -713,7 +756,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                 <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
                   <Image
                     src="/images/german-healthcare-gsc-7-days-queries.png"
-                    alt="Google Search Console 7-Day Queries Performance Report showing Clicks and Impressions with brand queries blurred"
+                    alt="Google Search Console 7-Day Top Search Queries Report with brand queries masked by Sayed Waqilul Hafiz (Wakil Hafiz)"
                     width={1400}
                     height={700}
                     className="w-full h-auto object-cover"

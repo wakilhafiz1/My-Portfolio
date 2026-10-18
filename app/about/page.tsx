@@ -15,6 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: seo.title,
     description: seo.description,
+    keywords: [
+      "Wakil Hafiz",
+      "Sayed Waqilul Hafiz",
+      "SEO Strategist",
+      "AI Search Expert",
+      "GEO",
+      "AEO",
+    ],
     alternates: { canonical: seo.canonical || "/about" },
     openGraph: {
       url: `${siteUrl}/about`,
@@ -22,16 +30,37 @@ export async function generateMetadata(): Promise<Metadata> {
       description: seo.description,
       images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [seo.ogImage || "/opengraph-image"],
+    },
     robots: seo.robots || "index, follow",
   };
 }
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-    { "@type": "ListItem", position: 2, name: "About", item: `${siteUrl}/about` },
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Sayed Waqilul Hafiz",
+      alternateName: ["Wakil Hafiz", "Sayed Hafiz", "Waqil Hafiz"],
+      jobTitle: "SEO & AI-Search Strategist",
+      description:
+        "Sayed Waqilul Hafiz (Wakil Hafiz) is an expert SEO & AI-Search Strategist in Dhaka specializing in technical SEO, organic traffic growth, AEO, and GEO.",
+      url: `${siteUrl}/about`,
+      image: `${siteUrl}/images/sayed.jpg`,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+        { "@type": "ListItem", position: 2, name: "About", item: `${siteUrl}/about` },
+      ],
+    },
   ],
 };
 
@@ -40,7 +69,7 @@ const courseIcons = [Award, BookOpen, Layers, GraduationCap];
 export default async function AboutPage() {
   const aboutAlt = await getMediaAlt(
     "about-portrait",
-    "Sayed Waqilul Hafiz, SEO expert and digital marketer in Dhaka"
+    "Sayed Waqilul Hafiz (Wakil Hafiz) — Professional SEO & AI-Search Strategist in Dhaka, Bangladesh"
   );
 
   // Group skills into SEO core priority and supporting tools/tech

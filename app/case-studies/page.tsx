@@ -23,15 +23,31 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com"
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Proven Organic SEO & AI Growth Outcomes — Sayed Waqilul Hafiz",
+  title: "Proven SEO Case Studies & AI Growth — Sayed Waqilul Hafiz",
   description:
-    "Explore proven organic SEO case studies and AI growth outcomes with verified Google Search Console proof. German healthcare, technical indexation, and AI search optimization results by Sayed Waqilul Hafiz.",
+    "Review data-driven SEO case studies by Sayed Waqilul Hafiz (Wakil Hafiz). Explore verified Google Search Console proof, traffic growth, and AI search impact.",
+  keywords: [
+    "Wakil Hafiz",
+    "Sayed Waqilul Hafiz",
+    "SEO Strategist",
+    "AI Search Expert",
+    "GEO",
+    "AEO",
+  ],
   alternates: { canonical: "/case-studies" },
   openGraph: {
     url: `${siteUrl}/case-studies`,
-    title: "Proven Organic SEO & AI Growth Outcomes — Sayed Waqilul Hafiz",
+    title: "Proven SEO Case Studies & AI Growth — Sayed Waqilul Hafiz",
     description:
-      "Explore proven organic SEO case studies and AI growth outcomes with verified Google Search Console proof by Sayed Waqilul Hafiz.",
+      "Review data-driven SEO case studies by Sayed Waqilul Hafiz (Wakil Hafiz). Explore verified Google Search Console proof, traffic growth, and AI search impact.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Proven SEO Case Studies & AI Growth — Sayed Waqilul Hafiz",
+    description:
+      "Review data-driven SEO case studies by Sayed Waqilul Hafiz (Wakil Hafiz). Explore verified Google Search Console proof, traffic growth, and AI search impact.",
+    images: ["/opengraph-image"],
   },
 };
 

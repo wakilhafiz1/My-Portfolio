@@ -20,19 +20,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
-      template: "%s | Sayed Waqilul Hafiz",
+      default: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
+      template: "%s",
     },
     description:
-      "Sayed Waqilul Hafiz is an SEO expert and digital marketer in Dhaka, Bangladesh, specialising in on-page, technical and off-page SEO, AEO, GEO and AI search optimisation.",
+      "Hire Sayed Waqilul Hafiz (Wakil Hafiz), expert SEO & AI-Search Strategist in Dhaka. Specialized in technical SEO, organic growth, GEO, AEO & AI search audits.",
     keywords: [
-      "SEO expert Bangladesh",
-      "digital marketer Dhaka",
-      "on-page SEO",
-      "technical SEO",
-      "AEO",
+      "Wakil Hafiz",
+      "Sayed Waqilul Hafiz",
+      "SEO Strategist",
+      "AI Search Expert",
       "GEO",
-      "AI search optimisation",
+      "AEO",
     ],
     authors: [{ name: "Sayed Waqilul Hafiz", url: siteUrl }],
     creator: "Sayed Waqilul Hafiz",
@@ -41,16 +40,16 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       url: siteUrl,
       siteName: "Sayed Waqilul Hafiz",
-      title: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
+      title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
       description:
-        "On-page, technical and off-page SEO, plus AEO, GEO and AI search optimisation. Based in Dhaka, Bangladesh.",
+        "Hire Sayed Waqilul Hafiz (Wakil Hafiz), expert SEO & AI-Search Strategist in Dhaka. Specialized in technical SEO, organic growth, GEO, AEO & AI search audits.",
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Sayed Waqilul Hafiz — SEO Expert & Digital Marketer",
+      title: "Sayed Waqilul Hafiz — Expert SEO & AI-Search Strategist",
       description:
-        "On-page, technical and off-page SEO, plus AEO, GEO and AI search optimisation.",
+        "Hire Sayed Waqilul Hafiz (Wakil Hafiz), expert SEO & AI-Search Strategist in Dhaka. Specialized in technical SEO, organic growth, GEO, AEO & AI search audits.",
       images: ["/opengraph-image"],
     },
     robots: {

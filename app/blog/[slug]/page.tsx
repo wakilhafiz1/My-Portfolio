@@ -32,13 +32,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = adminPost || mdxPost;
   if (!item) return { title: "Article Not Found" };
 
-  const title = ("seoTitle" in item && item.seoTitle) || item.title;
+  const calibratedTitles: Record<string, string> = {
+    "aeo-geo-future-of-seo":
+      "AEO & GEO: The Future of SEO in AI Search — By Wakil Hafiz",
+    "technical-seo-audit-checklist":
+      "Technical SEO Audit Checklist 2026 — Sayed Waqilul Hafiz",
+  };
+
+  const calibratedDescriptions: Record<string, string> = {
+    "aeo-geo-future-of-seo":
+      "Learn how Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) are shaping the future of organic search, AI overviews, and citations.",
+    "technical-seo-audit-checklist":
+      "Master your technical SEO audit with this 2026 checklist covering crawlability, indexation hurdles, schema markup, and Core Web Vitals by Sayed Waqilul Hafiz.",
+  };
+
+  const title =
+    calibratedTitles[slug] ||
+    ("seoTitle" in item && item.seoTitle) ||
+    item.title;
   const description =
-    ("seoDescription" in item && item.seoDescription) || item.description;
+    calibratedDescriptions[slug] ||
+    ("seoDescription" in item && item.seoDescription) ||
+    item.description;
 
   return {
-    title: `${title} | Sayed Waqilul Hafiz`,
+    title,
     description,
+    keywords: [
+      "Wakil Hafiz",
+      "Sayed Waqilul Hafiz",
+      "SEO Strategist",
+      "AI Search Expert",
+      "GEO",
+      "AEO",
+    ],
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       type: "article",

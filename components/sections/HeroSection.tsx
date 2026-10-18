@@ -28,7 +28,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
             <div className="mb-6 flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-default">
                 <span className="text-[13px] font-semibold text-slate-800">
-                  SEO Expert
+                  SEO &amp; AI-Search Strategist
                 </span>
               </div>
               <div className="inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-default">
@@ -108,7 +108,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
               <div className="relative aspect-[4/5.2] w-full rounded-[30px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
                 <Image
                   src={portraitPhoto}
-                  alt={imageAlt || "Sayed Waqilul Hafiz — SEO Expert and Digital Marketer, Dhaka, Bangladesh"}
+                  alt={imageAlt || "Sayed Waqilul Hafiz (Wakil Hafiz) — SEO & AI-Search Strategist in Dhaka, Bangladesh"}
                   fill
                   sizes="(max-width: 640px) 340px, 420px"
                   priority

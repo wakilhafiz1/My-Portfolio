@@ -8,15 +8,31 @@ import { ArrowRight, Calendar, User, Tag, Sparkles } from "lucide-react";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
-  title: "Blog & Insights — SEO, AEO & AI Search",
+  title: "SEO, AEO & GEO Search Strategy Blog — Sayed Waqilul Hafiz",
   description:
-    "Actionable articles on SEO, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), and AI search strategy by Sayed Waqilul Hafiz.",
+    "Actionable organic search and AI optimization guides by Sayed Waqilul Hafiz. Master technical SEO audits, generative engine optimization, and search rankings.",
+  keywords: [
+    "Wakil Hafiz",
+    "Sayed Waqilul Hafiz",
+    "SEO Strategist",
+    "AI Search Expert",
+    "GEO",
+    "AEO",
+  ],
   alternates: { canonical: "/blog" },
   openGraph: {
     url: `${siteUrl}/blog`,
-    title: "Blog & Insights — SEO, AEO & AI Search",
+    title: "SEO, AEO & GEO Search Strategy Blog — Sayed Waqilul Hafiz",
     description:
-      "Actionable articles on SEO, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), and AI search strategy.",
+      "Actionable organic search and AI optimization guides by Sayed Waqilul Hafiz. Master technical SEO audits, generative engine optimization, and search rankings.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SEO, AEO & GEO Search Strategy Blog — Sayed Waqilul Hafiz",
+    description:
+      "Actionable organic search and AI optimization guides by Sayed Waqilul Hafiz. Master technical SEO audits, generative engine optimization, and search rankings.",
+    images: ["/opengraph-image"],
   },
 };
 
