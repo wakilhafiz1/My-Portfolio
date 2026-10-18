@@ -277,17 +277,19 @@ export const courses = [
   },
 ];
 
-export const education = [
+export const education: { degree: string; group?: string; level: string }[] = [
   {
-    degree: "BSc Physics",
+    degree: "BSc in Physics",
     level: "Undergraduate Program",
   },
   {
-    degree: "HSC Science",
+    degree: "HSC",
+    group: "Science",
     level: "Higher Secondary Certificate",
   },
   {
-    degree: "SSC Science",
+    degree: "SSC",
+    group: "Science",
     level: "Secondary School Certificate",
   },
 ];

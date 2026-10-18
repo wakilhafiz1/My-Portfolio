@@ -205,17 +205,24 @@ export default async function AboutPage() {
                 {education.map((edu, idx) => (
                   <div
                     key={idx}
-                    className="group flex items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-2xs hover:border-indigo-300 hover:shadow-xs hover:-translate-y-0.5 transition-all duration-200"
+                    className="group flex items-center justify-between gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-2xs hover:border-indigo-300 hover:shadow-xs hover:-translate-y-0.5 transition-all duration-200"
                   >
-                    <div className="flex items-center gap-3.5">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
                         <GraduationCap size={20} />
                       </div>
-                      <h4 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                        {edu.degree}
-                      </h4>
+                      <div className="min-w-0">
+                        <h4 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                          {edu.degree}
+                        </h4>
+                        {edu.group && (
+                          <p className="text-xs font-semibold text-slate-500 mt-0.5">
+                            {edu.group}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <span className="text-[11.5px] font-semibold px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-slate-600">
+                    <span className="shrink-0 text-[11.5px] font-semibold px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80 text-slate-600">
                       {edu.level}
                     </span>
                   </div>
