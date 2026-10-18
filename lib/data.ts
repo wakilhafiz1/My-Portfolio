@@ -86,10 +86,6 @@ export const serviceDropdownItems = [
     isMain: true,
   },
   {
-    title: "SEO Audit & Strategy",
-    href: "/services#seo-audit",
-  },
-  {
     title: "Technical SEO",
     href: "/services#technical-seo",
   },
@@ -116,14 +112,6 @@ export const serviceDropdownItems = [
 ];
 
 export const allServices = [
-  {
-    id: "seo-audit",
-    title: "SEO Audit & Strategy",
-    description:
-      "In-depth technical and content audits to identify crawl issues, ranking bottlenecks, and high-impact growth opportunities.",
-    bullets: ["Technical & crawl health check", "Competitor gap analysis", "Actionable priority roadmap"],
-    visual: "technical",
-  },
   {
     id: "technical-seo",
     title: "Technical SEO",
