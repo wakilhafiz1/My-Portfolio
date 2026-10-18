@@ -17,15 +17,12 @@ import {
   ArrowRight,
   Clock,
   Sparkles,
-  Globe2,
-  Target,
-  BarChart3,
   Layers,
   Search,
-  Check,
-  FileCheck2,
   ShieldCheck,
   Zap,
+  Target,
+  FileText,
 } from "lucide-react";
 
 interface Props {
@@ -139,7 +136,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               <Sparkles size={18} className="text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold block text-xs uppercase tracking-wider text-cyan-800 dark:text-cyan-300 mb-1">
-                  Executive Takeaway
+                  SEO &amp; AI-Search Strategist Perspective
                 </span>
                 <p>{summary}</p>
               </div>
@@ -155,14 +152,14 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             </div>
             <div>
               <div className="font-bold text-slate-900 dark:text-slate-200">Sayed Waqilul Hafiz</div>
-              <div className="text-[11px] text-slate-400">SEO &amp; AI-Search Optimization Expert</div>
+              <div className="text-[11px] text-slate-400">SEO &amp; AI-Search Strategist</div>
             </div>
           </div>
 
           <div className="flex items-center gap-4 text-[11.5px]">
             <span className="flex items-center gap-1">
               <Calendar size={13} />
-              <span>Updated Oct 2026</span>
+              <span>Campaign: Oct 2026</span>
             </span>
             <span className="flex items-center gap-1">
               <Clock size={13} />
@@ -170,7 +167,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-100 dark:border-emerald-800">
               <CheckCircle2 size={11} />
-              <span>GSC Verified</span>
+              <span>Verified Search Data</span>
             </span>
           </div>
         </div>
@@ -213,7 +210,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             <div className="space-y-1">
               <span className="text-slate-400 font-medium">Core Scope of Work:</span>
               <p className="font-bold text-slate-800 dark:text-slate-200 text-sm">
-                Technical Crawl Audit, Entity Schema, Healthcare Intent Clustering
+                Technical Crawl Hygiene, Entity Schema, Healthcare Intent Clustering
               </p>
             </div>
             <div className="space-y-1 sm:col-span-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
@@ -247,7 +244,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
 
         {/* Rich Structured Breakdown */}
         {isGermanHealthcare ? (
-          <div className="mt-12 space-y-12 text-slate-700 dark:text-slate-300">
+          <div className="mt-12 space-y-14 text-slate-700 dark:text-slate-300">
             {/* Section 1: The Initial State */}
             <section className="space-y-4">
               <div className="flex items-center gap-2">
@@ -260,7 +257,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               </div>
 
               <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                The German healthcare and nursing care platform possessed in-depth medical guides and care consultation resources. However, organic search visibility was stalled below 60 clicks a month. Google&apos;s crawlers were facing severe indexing friction, and the site was failing to capture families urgently searching for nursing care advice across German federal states.
+                The platform possessed in-depth medical guides and care consultation resources. However, organic search visibility was stalled below 60 clicks a month. Google&apos;s crawlers were facing severe indexing friction, and the site was failing to capture families urgently searching for nursing care advice across German federal states.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
@@ -310,7 +307,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             <section className="space-y-4">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900">
-                  Execution Roadmap
+                  Strategic Roadmap
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   What did we do, and when?
@@ -616,7 +613,149 @@ export default async function CaseStudyDetailPage({ params }: Props) {
               </div>
             </section>
 
-            {/* Section 5: Strategic Lessons Learned */}
+            {/* Section 5: Which Pages and Queries Brought the Results? (Stacked 7-Day Reports) */}
+            <section className="space-y-8 pt-2">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900">
+                    Query &amp; Landing Page Breakdown
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                    Which pages and queries brought the results?
+                  </h2>
+                </div>
+
+                <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                  Examining the recent 7-day Google Search Console performance data illustrates how traffic is distributed across high-converting service guides, statutory care consultation pages, and transactional queries (domain and brand terms protected for client confidentiality; CTR &amp; position metrics omitted to highlight volume):
+                </p>
+              </div>
+
+              {/* 1. Top Pages Report (Stacked First) */}
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-sm space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                  <div>
+                    <h3 className="font-bold text-slate-900 dark:text-white text-base">
+                      1. Top Landing Pages (7-Day GSC Performance)
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Filtered by 7-Day Performance Window • Showing Clicks &amp; Impressions
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold text-xs shrink-0 self-start sm:self-auto">
+                    <FileText size={13} />
+                    <span>Domain Masked for Privacy</span>
+                  </span>
+                </div>
+
+                {/* Screenshot Container */}
+                <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
+                  <Image
+                    src="/images/german-healthcare-gsc-7-days-pages.png"
+                    alt="Google Search Console 7-Day Pages Performance Report showing Clicks and Impressions with client domain blurred"
+                    width={1400}
+                    height={700}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 italic text-center">
+                  Figure 3: Verified Google Search Console 7-day Pages report showing organic clicks and impressions across top landing pages (domain blurred for client privacy).
+                </p>
+
+                {/* Semantic Table for Pages */}
+                {staticItem?.topPages7Days && (
+                  <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200/80 dark:border-slate-700">
+                        <tr>
+                          <th className="py-2.5 px-3.5">Top Landing Page</th>
+                          <th className="py-2.5 px-3.5 text-right">Clicks (7 Days)</th>
+                          <th className="py-2.5 px-3.5 text-right">Impressions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
+                        {staticItem.topPages7Days.map((item, idx) => (
+                          <tr key={idx} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
+                            <td className="py-2 px-3.5 font-mono text-[11.5px] text-indigo-600 dark:text-indigo-400 truncate max-w-xs sm:max-w-md">
+                              {item.page}
+                            </td>
+                            <td className="py-2 px-3.5 text-right font-bold text-slate-900 dark:text-white">
+                              {item.clicks}
+                            </td>
+                            <td className="py-2 px-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {item.impressions.toLocaleString()}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              {/* 2. Top Queries Report (Stacked Second - Right Below) */}
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-sm space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                  <div>
+                    <h3 className="font-bold text-slate-900 dark:text-white text-base">
+                      2. Top Search Queries (7-Day GSC Performance)
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      High-Intent Healthcare Keywords • Brand Masked • Showing Clicks &amp; Impressions
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs shrink-0 self-start sm:self-auto">
+                    <Search size={13} />
+                    <span>Targeted Keyword Clusters</span>
+                  </span>
+                </div>
+
+                {/* Screenshot Container */}
+                <div className="relative overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-900">
+                  <Image
+                    src="/images/german-healthcare-gsc-7-days-queries.png"
+                    alt="Google Search Console 7-Day Queries Performance Report showing Clicks and Impressions with brand queries blurred"
+                    width={1400}
+                    height={700}
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 italic text-center">
+                  Figure 4: Verified Google Search Console 7-day Queries report displaying top organic queries (brand queries masked for client confidentiality).
+                </p>
+
+                {/* Semantic Table for Queries */}
+                {staticItem?.topQueries7Days && (
+                  <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200/80 dark:border-slate-700">
+                        <tr>
+                          <th className="py-2.5 px-3.5">Top Organic Search Query</th>
+                          <th className="py-2.5 px-3.5 text-right">Clicks (7 Days)</th>
+                          <th className="py-2.5 px-3.5 text-right">Impressions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
+                        {staticItem.topQueries7Days.map((item, idx) => (
+                          <tr key={idx} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
+                            <td className="py-2 px-3.5 font-medium text-slate-800 dark:text-slate-200">
+                              {item.query}
+                            </td>
+                            <td className="py-2 px-3.5 text-right font-bold text-slate-900 dark:text-white">
+                              {item.clicks}
+                            </td>
+                            <td className="py-2 px-3.5 text-right text-slate-600 dark:text-slate-300">
+                              {item.impressions.toLocaleString()}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </section>
+
+            {/* Section 6: Strategic Lessons Learned */}
             <section className="space-y-4">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900">

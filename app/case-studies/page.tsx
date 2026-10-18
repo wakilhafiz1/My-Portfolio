@@ -66,16 +66,16 @@ export default function CaseStudiesPage() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold mb-4">
             <Sparkles size={13} />
-            <span>Proven Engineering &amp; Organic Outcomes</span>
+            <span>Verified SEO &amp; AI-Search Outcomes</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
-            Measurable Engineering &amp;<br />
-            <span className="text-indigo-600">Organic Outcomes</span>
+            Measurable Search &amp;<br />
+            <span className="text-indigo-600">AI Growth Outcomes</span>
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            All metrics sourced directly from Google Search Console, verified crawl logs, and real-time organic ranking performance.
+            Real Google Search Console proof, technical indexation turnarounds, and AI answer engine visibility engineered by Sayed Waqilul Hafiz.
           </p>
 
           {/* Top 4 KPI Metrics Row */}
@@ -128,7 +128,7 @@ export default function CaseStudiesPage() {
             <div className="flex items-center gap-2 mb-4">
               <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Featured Live Sprint Showcase
+                Featured Client Growth Showcase
               </span>
             </div>
 

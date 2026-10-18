@@ -365,7 +365,11 @@ export interface CaseStudyItem {
   gscImages?: {
     compare3Months: string;
     performance28Days: string;
+    pages7Days?: string;
+    queries7Days?: string;
   };
+  topPages7Days?: { page: string; clicks: number; impressions: number }[];
+  topQueries7Days?: { query: string; clicks: number; impressions: number }[];
   quote?: string;
   quoteAuthor?: string;
   quoteRole?: string;
@@ -403,7 +407,31 @@ export const caseStudiesList: CaseStudyItem[] = [
     gscImages: {
       compare3Months: "/images/german-healthcare-gsc-3-months.png",
       performance28Days: "/images/german-healthcare-gsc-28-days.png",
+      pages7Days: "/images/german-healthcare-gsc-7-days-pages.png",
+      queries7Days: "/images/german-healthcare-gsc-7-days-queries.png",
     },
+    topPages7Days: [
+      { page: "/ (Homepage)", clicks: 16, impressions: 188 },
+      { page: "/hausnotruf-2026-anspruch-kosten-antrag", clicks: 8, impressions: 1222 },
+      { page: "/pflegebox-beantragen-2026-anspruch-tipps", clicks: 4, impressions: 378 },
+      { page: "/pflegebox-2026-anspruch-kosten-inhalt", clicks: 3, impressions: 350 },
+      { page: "/hausnotruf", clicks: 3, impressions: 100 },
+      { page: "/pflegehilfsmittel-anspruch-antrag-kosten", clicks: 2, impressions: 293 },
+      { page: "/hausnotruf-2026-kosten-mobil-pflegekasse-explained", clicks: 2, impressions: 178 },
+      { page: "/pflegegrad-2", clicks: 1, impressions: 55 },
+      { page: "/inkontinenz", clicks: 1, impressions: 44 },
+      { page: "/pflegegrad-4", clicks: 0, impressions: 157 },
+    ],
+    topQueries7Days: [
+      { query: "[Protected Client Brand Searches]", clicks: 10, impressions: 13 },
+      { query: "pflegehilfsmittel beantragen", clicks: 0, impressions: 45 },
+      { query: "pflegegrad 5", clicks: 0, impressions: 39 },
+      { query: "pflegegrad 3", clicks: 0, impressions: 37 },
+      { query: "hausnotruf pflegegrad", clicks: 0, impressions: 31 },
+      { query: "pflegebox beantragen", clicks: 0, impressions: 28 },
+      { query: "inkontinenzversorgung", clicks: 0, impressions: 19 },
+      { query: "hausnotruf beantragen", clicks: 0, impressions: 19 },
+    ],
     summary:
       "A German healthcare and nursing care platform suffered from indexing bottlenecks and unranked medical service pages. By executing a targeted technical crawl audit, medical entity schema, and German healthcare intent mapping, organic clicks surged from 176 to 548 (+211%) and impressions grew from 2.99K to 18.8K (+529%) in 90 days.",
     problem:
@@ -422,7 +450,7 @@ export const caseStudiesList: CaseStudyItem[] = [
       "Recent 28-day sprint delivered 186 clicks and 10.8K impressions with sustained upward growth momentum.",
     ],
     quote:
-      "A clean technical audit, healthcare entity schema, and targeted German medical content moved this platform into striking distance of high-intent patient inquiries.",
+      "By eliminating crawl depth traps, structuring healthcare entity schema, and aligning content with German search intent, we unlocked substantial organic search and AI-answer visibility.",
     quoteAuthor: "Sayed Waqilul Hafiz",
     quoteRole: "SEO & AI-Search Strategist",
   },
