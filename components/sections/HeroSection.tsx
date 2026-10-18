@@ -58,8 +58,8 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
               onMouseLeave={() => setHoveredBtn(null)}
             >
               <a
-                href="/cv.pdf"
-                download="Sayed-Waqilul-Hafiz-CV.pdf"
+                href="/Sayed%20Waqilul%20Hafiz.pdf"
+                download="Sayed Waqilul Hafiz.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onMouseEnter={() => setHoveredBtn("cv")}

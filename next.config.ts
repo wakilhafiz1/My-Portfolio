@@ -12,6 +12,37 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        source: "/cv.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="Sayed Waqilul Hafiz.pdf"',
+          },
+        ],
+      },
+      {
+        source: "/Sayed%20Waqilul%20Hafiz.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="Sayed Waqilul Hafiz.pdf"',
+          },
+        ],
+      },
+      {
+        source: "/Sayed-Waqilul-Hafiz.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="Sayed Waqilul Hafiz.pdf"',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
