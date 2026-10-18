@@ -347,9 +347,85 @@ export interface CaseStudyItem {
   problem: string;
   solution: string[];
   results: string[];
+  featured?: boolean;
+  tags?: string[];
+  beforeAfter?: {
+    clicks: { before: string; after: string; growth: string };
+    impressions: { before: string; after: string; growth: string };
+    position: { before: string; after: string; growth: string };
+    keyDrivers: string;
+  };
+  performance28Days?: {
+    clicks: string;
+    impressions: string;
+    ctr: string;
+    position: string;
+    dateRange: string;
+  };
+  gscImages?: {
+    compare3Months: string;
+    performance28Days: string;
+  };
+  quote?: string;
+  quoteAuthor?: string;
+  quoteRole?: string;
 }
 
 export const caseStudiesList: CaseStudyItem[] = [
+  {
+    slug: "german-healthcare-seo-growth",
+    featured: true,
+    title: "German Healthcare & Nursing Care: From 176 to 548 Organic Clicks (+211%) in 3 Months",
+    client: "German Healthcare & Nursing Care Platform",
+    category: "Healthcare SEO & Technical Optimization",
+    tags: ["Healthcare & Medical Services", "Technical SEO & Crawl Architecture", "German Market (DE)"],
+    date: "Oct 2026",
+    period: "3-Month Sprint & 28-Day Performance",
+    metrics: [
+      { label: "Organic Clicks", value: "+211%" },
+      { label: "Search Impressions", value: "+529%" },
+      { label: "Avg Position", value: "+2.0 Pos" },
+      { label: "28-Day Clicks", value: "186 Clicks" },
+    ],
+    beforeAfter: {
+      clicks: { before: "176", after: "548", growth: "+211% GROWTH" },
+      impressions: { before: "2.99K", after: "18.8K", growth: "+529% JUMP" },
+      position: { before: "14.8", after: "12.8", growth: "+2.0 POS JUMP" },
+      keyDrivers: "German Healthcare & Nursing Care | Medical Entity & Technical SEO | Local Optimization",
+    },
+    performance28Days: {
+      clicks: "186",
+      impressions: "10.8K",
+      ctr: "1.7%",
+      position: "12.8",
+      dateRange: "Sep 18 – Oct 14, 2026",
+    },
+    gscImages: {
+      compare3Months: "/images/german-healthcare-gsc-3-months.png",
+      performance28Days: "/images/german-healthcare-gsc-28-days.png",
+    },
+    summary:
+      "A German healthcare and nursing care platform suffered from indexing bottlenecks and unranked medical service pages. By executing a targeted technical crawl audit, medical entity schema, and German healthcare intent mapping, organic clicks surged from 176 to 548 (+211%) and impressions grew from 2.99K to 18.8K (+529%) in 90 days.",
+    problem:
+      "The platform had valuable medical and nursing consultation content that was trapped behind unindexed URL structures and missing healthcare entity schema. Google struggled to understand the geographic relevance and medical authority across German federal states, resulting in low search visibility, poor click-through rates, and missed patient/caregiver inquiries.",
+    solution: [
+      "Conducted a comprehensive technical crawl audit resolving canonical conflicts, XML sitemap indexing bottlenecks, and 404 crawl waste.",
+      "Implemented structured MedicalBusiness and HealthcareService JSON-LD entity schema, reinforcing trust and regional authority.",
+      "Mapped German-language search intent for high-demand topics like Pflegeberatung, Pflegegrad, and ambulanter Pflegedienst.",
+      "Built an internal link hub connecting national healthcare guides to localized care provider service landing pages.",
+      "Optimized Core Web Vitals, mobile responsiveness, and page speed across key healthcare consultation templates.",
+    ],
+    results: [
+      "Organic clicks grew from 176 to 548 in 3 months (+211% increase verified in Google Search Console).",
+      "Total search impressions skyrocketed from 2.99K to 18.8K (+529% growth across relevant German healthcare terms).",
+      "Average SERP position improved from 14.8 to 12.8 across thousands of newly indexed medical queries.",
+      "Recent 28-day sprint delivered 186 clicks and 10.8K impressions with sustained upward growth momentum.",
+    ],
+    quote:
+      "A clean technical audit, healthcare entity schema, and targeted German medical content moved this platform into striking distance of high-intent patient inquiries.",
+    quoteAuthor: "Sayed Waqilul Hafiz",
+    quoteRole: "SEO & AI-Search Strategist",
+  },
   {
     slug: "ecommerce-seo-traffic-revenue-growth",
     title: "E-Commerce SEO Scaling: +185% Organic Clicks & 3.2x Non-Brand Rankings",
