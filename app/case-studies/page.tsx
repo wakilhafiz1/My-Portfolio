@@ -21,15 +21,15 @@ import {
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
-  title: "SEO Case Studies & Verified Client Growth — Sayed Waqilul Hafiz",
+  title: "Data-Driven SEO Case Studies & AI Growth Results — Sayed Waqilul Hafiz",
   description:
-    "Explore real-world SEO case studies with verified Google Search Console proof. German healthcare, e-commerce scaling, and AI search optimization results by Sayed Waqilul Hafiz.",
+    "Explore data-driven SEO case studies with verified Google Search Console proof. German healthcare, technical indexation, and AI search optimization results by Sayed Waqilul Hafiz.",
   alternates: { canonical: "/case-studies" },
   openGraph: {
     url: `${siteUrl}/case-studies`,
-    title: "SEO Case Studies & Verified Client Growth — Sayed Waqilul Hafiz",
+    title: "Data-Driven SEO Case Studies & AI Growth Results — Sayed Waqilul Hafiz",
     description:
-      "Explore real-world SEO case studies with verified Google Search Console proof by Sayed Waqilul Hafiz.",
+      "Explore data-driven SEO case studies with verified Google Search Console proof by Sayed Waqilul Hafiz.",
   },
 };
 
@@ -66,12 +66,12 @@ export default function CaseStudiesPage() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold mb-4">
             <Sparkles size={13} />
-            <span>Verified SEO &amp; AI-Search Outcomes</span>
+            <span>Verified Search &amp; AI-Engine Results</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
-            Measurable Search &amp;<br />
-            <span className="text-indigo-600">AI Growth Outcomes</span>
+            Data-Driven SEO &amp;<br />
+            <span className="text-indigo-600">AI Growth Case Studies</span>
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
