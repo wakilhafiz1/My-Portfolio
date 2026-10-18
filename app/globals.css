@@ -395,6 +395,27 @@ body {
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
+.dark footer .bg-slate-50,
+.dark footer [class*="bg-slate-50"],
+.dark footer [class*="bg-emerald-50"] {
+  background-color: #131c31 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark footer .bg-white {
+  background-color: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark footer [class*="text-emerald-700"] {
+  color: #34d399 !important;
+}
+
+.dark footer [class*="bg-emerald-100"] {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+
 /* Glowing Background in Dark Mode */
 .dark .glow-bg {
   background: radial-gradient(600px 360px at 12% 0, rgba(79, 70, 229, 0.22), transparent 70%),

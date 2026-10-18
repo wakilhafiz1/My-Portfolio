@@ -8,6 +8,10 @@ export const person = {
   location: "Mirpur-2, Dhaka, Bangladesh",
   timezone: "GMT+6",
   email: "waqilhafiz333@gmail.com",
+  phone: "+8801791959794",
+  phoneDisplay: "+880 1791 959794",
+  whatsapp: "+8801791959794",
+  whatsappUrl: "https://wa.me/8801791959794",
   linkedin: "https://linkedin.com/in/sayed-waqilul/",
   facebook: "https://www.facebook.com/profile.php?id=61552136623404",
   summary:
