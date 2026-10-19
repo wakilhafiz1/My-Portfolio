@@ -18,8 +18,12 @@ const nextConfig: NextConfig = {
         source: "/cv.pdf",
         headers: [
           {
+            key: "Content-Type",
+            value: "application/pdf",
+          },
+          {
             key: "Content-Disposition",
-            value: 'attachment; filename="Sayed Waqilul Hafiz.pdf"',
+            value: 'inline; filename="Sayed Waqilul Hafiz.pdf"',
           },
         ],
       },
@@ -27,8 +31,12 @@ const nextConfig: NextConfig = {
         source: "/Sayed%20Waqilul%20Hafiz.pdf",
         headers: [
           {
+            key: "Content-Type",
+            value: "application/pdf",
+          },
+          {
             key: "Content-Disposition",
-            value: 'attachment; filename="Sayed Waqilul Hafiz.pdf"',
+            value: 'inline; filename="Sayed Waqilul Hafiz.pdf"',
           },
         ],
       },
@@ -36,8 +44,12 @@ const nextConfig: NextConfig = {
         source: "/Sayed-Waqilul-Hafiz.pdf",
         headers: [
           {
+            key: "Content-Type",
+            value: "application/pdf",
+          },
+          {
             key: "Content-Disposition",
-            value: 'attachment; filename="Sayed Waqilul Hafiz.pdf"',
+            value: 'inline; filename="Sayed Waqilul Hafiz.pdf"',
           },
         ],
       },
