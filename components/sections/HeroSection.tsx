@@ -21,7 +21,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
       <div className="glow-bg" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center lg:items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center lg:items-stretch">
           {/* Left: text */}
           <div className="order-2 lg:order-1 lg:col-span-7">
             {/* Pills */}
@@ -101,15 +101,15 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
           </div>
 
           {/* Right: photo */}
-          <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[375px]">
+          <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end lg:h-full">
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[395px] lg:h-full flex flex-col">
               {/* Photo Card */}
-              <div className="relative aspect-[4/5.1] w-full rounded-[28px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
+              <div className="relative aspect-[4/5.1] lg:aspect-auto w-full lg:h-full rounded-[28px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
                 <Image
                   src={portraitPhoto}
                   alt={imageAlt || "Sayed Waqilul Hafiz (Wakil Hafiz) — SEO & AI-Search Strategist in Dhaka, Bangladesh"}
                   fill
-                  sizes="(max-width: 640px) 320px, 375px"
+                  sizes="(max-width: 640px) 340px, 400px"
                   priority
                   className="object-cover object-[50%_10%]"
                 />
