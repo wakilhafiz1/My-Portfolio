@@ -73,7 +73,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
                     activeBtn === "cv" ? "text-white" : "text-indigo-600"
                   }`}
                 />
-                Download CV
+                Get My Resume
               </a>
               <Link
                 href="/contact"
