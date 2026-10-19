@@ -18,7 +18,7 @@ export const person = {
   summary:
     "Sayed Waqilul Hafiz (Wakil Hafiz) is an SEO Expert, Technical SEO Specialist, and AI-Search Strategist based in Dhaka, Bangladesh. With a scientific foundation in Physics, he specializes in Google Search Console audits, technical crawlability, semantic keyword clustering, high-authority backlink building, and cutting-edge AEO & GEO optimization for Google SERPs and generative AI answer engines.",
   heroParagraph:
-    "I'm Sayed Waqilul Hafiz (Wakil Hafiz), an SEO Expert, Technical SEO Specialist, and AI-Search Strategist in Dhaka, Bangladesh. I engineer scalable organic search visibility, high Google rankings, and AI citations through technical site audits, semantic content architecture, AEO, and GEO.",
+    "I'm Sayed Waqilul Hafiz (Wakil Hafiz), an SEO Expert, Technical SEO Specialist, and AI-Search Strategist in Dhaka, Bangladesh. I build scalable organic search visibility, high Google rankings, and AI citations through technical site audits, semantic content architecture, AEO, and GEO.",
   heroHeadline: "SEO that wins in Google and in AI answers.",
 };
 
