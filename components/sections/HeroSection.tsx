@@ -21,9 +21,9 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
       <div className="glow-bg" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left: text */}
-          <div className="order-2 lg:order-1">
+          <div className="order-2 lg:order-1 lg:col-span-7">
             {/* Pills */}
             <div className="mb-6 flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 border border-slate-200/90 shadow-[0_2px_8px_rgba(11,18,32,0.05)] transition-all duration-200 hover:border-slate-300 hover:shadow-sm cursor-default">
@@ -54,7 +54,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
 
             {/* Interactive Hero Buttons Row */}
             <div
-              className="flex flex-wrap items-center gap-3.5"
+              className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3"
               onMouseLeave={() => setHoveredBtn(null)}
             >
               <a
@@ -62,7 +62,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onMouseEnter={() => setHoveredBtn("cv")}
-                className={`inline-flex items-center gap-2 rounded-full px-5 sm:px-6 py-3 text-sm font-semibold transition-all duration-200 ${
+                className={`inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeBtn === "cv"
                     ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
                     : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
@@ -78,7 +78,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
               <Link
                 href="/contact"
                 onMouseEnter={() => setHoveredBtn("work")}
-                className={`inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 ${
+                className={`inline-flex items-center rounded-full px-4 sm:px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeBtn === "work"
                     ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
                     : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
@@ -89,7 +89,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
               <Link
                 href="/experience"
                 onMouseEnter={() => setHoveredBtn("exp")}
-                className={`inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 ${
+                className={`inline-flex items-center rounded-full px-4 sm:px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeBtn === "exp"
                     ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
                     : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
@@ -101,7 +101,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
           </div>
 
           {/* Right: photo */}
-          <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+          <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[420px]">
               {/* Photo Card */}
               <div className="relative aspect-[4/5.2] w-full rounded-[30px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
