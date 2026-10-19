@@ -21,7 +21,7 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
       <div className="glow-bg" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center lg:items-start">
           {/* Left: text */}
           <div className="order-2 lg:order-1 lg:col-span-7">
             {/* Pills */}
