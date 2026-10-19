@@ -102,14 +102,14 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
 
           {/* Right: photo */}
           <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end lg:h-full">
-            <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[395px] lg:h-full flex flex-col">
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[410px] lg:h-full flex flex-col">
               {/* Photo Card */}
-              <div className="relative aspect-[4/5.1] lg:aspect-auto w-full lg:h-full rounded-[28px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
+              <div className="relative aspect-[4/5] lg:aspect-[4/4.6] w-full lg:h-full rounded-[28px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
                 <Image
                   src={portraitPhoto}
                   alt={imageAlt || "Sayed Waqilul Hafiz (Wakil Hafiz) — SEO & AI-Search Strategist in Dhaka, Bangladesh"}
                   fill
-                  sizes="(max-width: 640px) 340px, 400px"
+                  sizes="(max-width: 640px) 340px, (max-width: 1024px) 380px, 420px"
                   priority
                   className="object-cover object-[50%_10%]"
                 />
