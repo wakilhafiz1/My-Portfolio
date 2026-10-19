@@ -64,9 +64,9 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
                 onMouseEnter={() => setHoveredBtn("cv")}
                 className={`inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeBtn === "cv"
-                    ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
+                    ? "bg-slate-950 text-white shadow-md border border-slate-950"
                     : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
-                }`}
+                } ${hoveredBtn === "cv" ? "-translate-y-0.5" : "translate-y-0"}`}
               >
                 <Download
                   className={`h-4 w-4 transition-colors ${
@@ -80,9 +80,9 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
                 onMouseEnter={() => setHoveredBtn("work")}
                 className={`inline-flex items-center rounded-full px-4 sm:px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeBtn === "work"
-                    ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
+                    ? "bg-slate-950 text-white shadow-md border border-slate-950"
                     : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
-                }`}
+                } ${hoveredBtn === "work" ? "-translate-y-0.5" : "translate-y-0"}`}
               >
                 Work With Me
               </Link>
@@ -91,9 +91,9 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
                 onMouseEnter={() => setHoveredBtn("exp")}
                 className={`inline-flex items-center rounded-full px-4 sm:px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeBtn === "exp"
-                    ? "bg-slate-950 text-white shadow-md -translate-y-0.5 border border-slate-950"
+                    ? "bg-slate-950 text-white shadow-md border border-slate-950"
                     : "border border-slate-200/90 bg-white text-slate-800 shadow-xs hover:border-slate-300"
-                }`}
+                } ${hoveredBtn === "exp" ? "-translate-y-0.5" : "translate-y-0"}`}
               >
                 See My Experience
               </Link>
@@ -102,14 +102,14 @@ export function HeroSection({ imageAlt }: HeroSectionProps = {}) {
 
           {/* Right: photo */}
           <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[420px]">
+            <div className="relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[375px]">
               {/* Photo Card */}
-              <div className="relative aspect-[4/5.2] w-full rounded-[30px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
+              <div className="relative aspect-[4/5.1] w-full rounded-[28px] overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-[0_25px_50px_-12px_rgba(11,18,32,0.14)] dark:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] bg-[#E9ECF3] dark:bg-slate-800 transition-all duration-300">
                 <Image
                   src={portraitPhoto}
                   alt={imageAlt || "Sayed Waqilul Hafiz (Wakil Hafiz) — SEO & AI-Search Strategist in Dhaka, Bangladesh"}
                   fill
-                  sizes="(max-width: 640px) 340px, 420px"
+                  sizes="(max-width: 640px) 320px, 375px"
                   priority
                   className="object-cover object-[50%_10%]"
                 />
