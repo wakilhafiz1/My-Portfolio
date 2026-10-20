@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/postbuild-minify.js",
+    "build": "next build",
+    "postbuild": "node scripts/postbuild-minify.js",
     "start": "next start",
     "lint": "eslint"
   },
