@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  compress: true,
+  compiler: {
+    removeConsole:
+      process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },
@@ -36,6 +41,32 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/sayed-waqilul-hafiz-resume.pdf",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/pdf",
+          },
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="Sayed-Waqilul-Hafiz-Resume.pdf"',
+          },
+        ],
+      },
+      {
+        source: "/sayed-waqilul-hafiz-cv.pdf",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/pdf",
+          },
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="Sayed-Waqilul-Hafiz-Resume.pdf"',
+          },
+        ],
+      },
+      {
         source: "/cv.pdf",
         headers: [
           {
@@ -44,7 +75,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Disposition",
-            value: 'inline; filename="Sayed Waqilul Hafiz.pdf"',
+            value: 'inline; filename="Sayed-Waqilul-Hafiz-Resume.pdf"',
           },
         ],
       },
@@ -57,7 +88,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Disposition",
-            value: 'inline; filename="Sayed Waqilul Hafiz.pdf"',
+            value: 'inline; filename="Sayed-Waqilul-Hafiz-Resume.pdf"',
           },
         ],
       },
@@ -70,7 +101,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Disposition",
-            value: 'inline; filename="Sayed Waqilul Hafiz.pdf"',
+            value: 'inline; filename="Sayed-Waqilul-Hafiz-Resume.pdf"',
           },
         ],
       },
@@ -78,6 +109,21 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/Sayed%20Waqilul%20Hafiz.pdf",
+        destination: "/sayed-waqilul-hafiz-resume.pdf",
+        permanent: true,
+      },
+      {
+        source: "/Sayed-Waqilul-Hafiz.pdf",
+        destination: "/sayed-waqilul-hafiz-resume.pdf",
+        permanent: true,
+      },
+      {
+        source: "/cv.pdf",
+        destination: "/sayed-waqilul-hafiz-resume.pdf",
+        permanent: true,
+      },
       {
         source: "/privacy",
         destination: "/privacy-policy",
