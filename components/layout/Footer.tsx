@@ -219,10 +219,28 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {year} {person.name}. All rights reserved.</p>
+
+          {/* Legal / Policy Links */}
+          <div className="flex items-center gap-4 text-xs">
+            <Link
+              href="/privacy-policy"
+              className="text-slate-500 hover:text-indigo-600 transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-slate-300" aria-hidden="true">•</span>
+            <Link
+              href="/terms-and-conditions"
+              className="text-slate-500 hover:text-indigo-600 transition-colors"
+            >
+              Terms &amp; Conditions
+            </Link>
+          </div>
+
           <p className="flex items-center gap-2">
-            <span>Built for high performance, SEO & AEO optimization.</span>
+            <span>Built for high performance, SEO &amp; AEO optimization.</span>
           </p>
         </div>
       </div>
