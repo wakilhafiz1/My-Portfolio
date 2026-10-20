@@ -49,5 +49,7 @@
 - Blog & Publications: https://www.wakilhafiz.com/blog
 - Interactive SEO Tools: https://www.wakilhafiz.com/tools
 - Contact & Free Audit: https://www.wakilhafiz.com/contact
+- Privacy Policy: https://www.wakilhafiz.com/privacy-policy
+- Terms & Conditions: https://www.wakilhafiz.com/terms-and-conditions
 - Sitemap XML: https://www.wakilhafiz.com/sitemap.xml
 - Robots TXT: https://www.wakilhafiz.com/robots.txt

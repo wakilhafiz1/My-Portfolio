@@ -6,22 +6,22 @@ import { person } from "@/lib/data";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Sayed Waqilul Hafiz — SEO Services & Consulting",
+  title: "Terms & Conditions — Sayed Waqilul Hafiz | SEO Services",
   description:
-    "Terms and Conditions governing the use of Sayed Waqilul Hafiz's (Wakil Hafiz) website and professional SEO, technical audits, and AEO/GEO consulting services.",
+    "Terms and Conditions governing Sayed Waqilul Hafiz's website, professional SEO consulting, technical audits, and search algorithm disclaimer.",
   alternates: {
     canonical: `${siteUrl}/terms-and-conditions`,
   },
   openGraph: {
     url: `${siteUrl}/terms-and-conditions`,
-    title: "Terms & Conditions | Sayed Waqilul Hafiz — SEO Services",
+    title: "Terms & Conditions — Sayed Waqilul Hafiz | SEO Services",
     description:
       "Review the terms, service agreements, and search engine algorithm disclaimers for Sayed Waqilul Hafiz's website and client consulting engagements.",
     images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms & Conditions | Sayed Waqilul Hafiz",
+    title: "Terms & Conditions — Sayed Waqilul Hafiz | SEO Services",
     description:
       "Terms of service, intellectual property, and consulting conditions for Sayed Waqilul Hafiz's SEO website.",
     images: [`${siteUrl}/opengraph-image`],

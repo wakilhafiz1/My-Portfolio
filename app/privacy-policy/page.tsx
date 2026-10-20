@@ -6,22 +6,22 @@ import { person } from "@/lib/data";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.wakilhafiz.com";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Sayed Waqilul Hafiz — SEO & AI-Search Strategist",
+  title: "Privacy Policy — Sayed Waqilul Hafiz | Top SEO Expert",
   description:
-    "Privacy Policy for Sayed Waqilul Hafiz (Wakil Hafiz). Learn how personal data, technical analytics, and client inquiries are collected, protected, and handled with strict privacy standards.",
+    "Privacy Policy for Sayed Waqilul Hafiz (Wakil Hafiz). Understand how personal data, technical analytics, and client inquiries are securely handled.",
   alternates: {
     canonical: `${siteUrl}/privacy-policy`,
   },
   openGraph: {
     url: `${siteUrl}/privacy-policy`,
-    title: "Privacy Policy | Sayed Waqilul Hafiz — SEO & AI-Search Strategist",
+    title: "Privacy Policy — Sayed Waqilul Hafiz | Top SEO Expert",
     description:
       "Understand how your personal data and client communications are securely handled on Sayed Waqilul Hafiz's official portfolio website.",
     images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Policy | Sayed Waqilul Hafiz",
+    title: "Privacy Policy — Sayed Waqilul Hafiz | Top SEO Expert",
     description:
       "Privacy policy and data handling standards for Sayed Waqilul Hafiz's website and SEO consulting services.",
     images: [`${siteUrl}/opengraph-image`],
