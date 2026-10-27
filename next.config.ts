@@ -144,6 +144,62 @@ const nextConfig: NextConfig = {
         destination: "/terms-and-conditions",
         permanent: true,
       },
+      // German Healthcare Case Study Legacy / Speculative Crawl Paths (Fix 404s)
+      {
+        source: "/pflegegrad-2",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/pflegegrad-3",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/pflegegrad-4",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/pflegegrad-5",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/hausnotruf",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/pflegebox-beantragen-2026-anspruch-tipps",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/pflegebox-2026-anspruch-kosten-inhalt",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/hausnotruf-2026-kosten-mobil-pflegekasse-explained",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/inkontinenz",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/pflegehilfsmittel-anspruch-antrag-kosten",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
+      {
+        source: "/hausnotruf-2026-anspruch-kosten-antrag",
+        destination: "/case-studies/german-healthcare-seo-growth",
+        permanent: true,
+      },
     ];
   },
 };

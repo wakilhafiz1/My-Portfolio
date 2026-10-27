@@ -750,7 +750,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
                     <table className="w-full text-left text-xs">
                       <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider border-b border-slate-200/80 dark:border-slate-700">
                         <tr>
-                          <th className="py-2.5 px-3.5">Top Landing Page</th>
+                          <th className="py-2.5 px-3.5">Client Landing Page (Audited Domain)</th>
                           <th className="py-2.5 px-3.5 text-right">Clicks (7 Days)</th>
                           <th className="py-2.5 px-3.5 text-right">Impressions</th>
                         </tr>
