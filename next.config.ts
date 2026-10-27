@@ -44,6 +44,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/favicon.ico",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex",
+          },
+        ],
+      },
+      {
         source: "/sayed-waqilul-hafiz-resume.pdf",
         headers: [
           {
@@ -125,6 +134,17 @@ const nextConfig: NextConfig = {
       {
         source: "/cv.pdf",
         destination: "/sayed-waqilul-hafiz-resume.pdf",
+        permanent: true,
+      },
+      {
+        source: "/favicon.ico",
+        has: [
+          {
+            type: "query",
+            key: "favicon",
+          },
+        ],
+        destination: "/favicon.ico",
         permanent: true,
       },
       {

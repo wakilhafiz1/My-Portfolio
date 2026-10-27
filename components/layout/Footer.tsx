@@ -25,7 +25,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5 font-bold text-slate-900 transition-opacity hover:opacity-85"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
-                SW
+                WH
               </span>
               <span className="text-lg font-bold text-slate-950">
                 {person.name}
@@ -128,6 +128,9 @@ export function Footer() {
               </Link>
               <Link href="/blog" className="text-sm text-slate-600 hover:text-indigo-600 hover:translate-x-0.5 transition-all">
                 Blog
+              </Link>
+              <Link href="/tools" className="text-sm text-slate-600 hover:text-indigo-600 hover:translate-x-0.5 transition-all">
+                Free Tools
               </Link>
               <Link href="/contact" className="text-sm text-slate-600 hover:text-indigo-600 hover:translate-x-0.5 transition-all">
                 Contact

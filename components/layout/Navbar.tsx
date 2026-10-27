@@ -13,6 +13,7 @@ const navLinks = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
   { href: "/case-studies", label: "Case Studies" },
+  { href: "/tools", label: "Tools" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
@@ -67,7 +68,7 @@ export function Navbar() {
             className="flex items-center gap-2.5 font-bold text-slate-900 shrink-0 whitespace-nowrap transition-all duration-200 hover:opacity-85 hover:-translate-y-0.5"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white text-[13px] font-extrabold tracking-normal">
-              SW
+              WH
             </span>
             <span className="text-[15px] sm:text-[17px] font-bold text-slate-950 whitespace-nowrap">
               {person.name}
