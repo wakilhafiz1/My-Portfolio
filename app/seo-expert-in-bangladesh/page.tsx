@@ -442,7 +442,7 @@ export default function SeoExpertBangladeshPage() {
                       Sayed Waqilul Hafiz (Wakil Hafiz)
                     </div>
                     <div className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mb-3">
-                      SEO Executive at ScaleUp Ads Agency · AI Search Strategist
+                      SEO Expert &amp; AI-Search Strategist
                     </div>
                     <div className="flex flex-wrap gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
                       <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">
