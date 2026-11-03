@@ -238,21 +238,23 @@ export default function SeoExpertBangladeshPage() {
               {/* Left Column: Headline, Copy & CTAs */}
               <div className="lg:col-span-7">
                 {/* Eyebrow Badge */}
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime-500/30 bg-lime-500/10 dark:bg-lime-950/40 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-lime-700 dark:text-lime-400">
-                  <span className="h-2 w-2 rounded-full bg-lime-500 animate-pulse" />
-                  <span>TOP RATED SEARCH STRATEGIST · SCALEUP ADS AGENCY</span>
+                <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-indigo-200/90 dark:border-indigo-900/60 bg-indigo-50/80 dark:bg-indigo-950/40 px-3.5 py-1.5 shadow-2xs backdrop-blur-xs">
+                  <span className="h-2 w-2 rounded-full bg-[#0E9F6E] shadow-[0_0_0_3px_#D3F3E6] dark:shadow-[0_0_0_3px_rgba(14,159,110,0.3)] animate-pulse" />
+                  <span className="text-xs sm:text-[13px] font-bold text-indigo-900 dark:text-indigo-300">
+                    TOP RATED SEARCH STRATEGIST · SCALEUP ADS AGENCY
+                  </span>
                 </div>
 
                 {/* Main H1 */}
                 <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black uppercase tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-4">
                   BEST SEO EXPERT IN BANGLADESH FOR{" "}
-                  <span className="text-[#84cc16] dark:text-[#a3e635]">
+                  <span className="hero-gradient-text">
                     GOOGLE RANKINGS AND AI SEARCH VISIBILITY
                   </span>
                 </h1>
 
                 {/* Subtitle */}
-                <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-6">
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-6">
                   SEO · AEO · GEO · AI Search Specialist
                 </p>
 
@@ -270,10 +272,10 @@ export default function SeoExpertBangladeshPage() {
                 </div>
 
                 {/* CTAs Row */}
-                <div className="flex flex-wrap items-center gap-4 mb-6">
+                <div className="flex flex-wrap items-center gap-3.5 mb-6">
                   <a
                     href="#audit-form"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#84cc16] hover:bg-[#65a30d] text-slate-950 font-bold px-7 py-3.5 text-sm sm:text-base shadow-lg shadow-lime-500/20 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white font-bold px-7 py-3.5 text-sm sm:text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                   >
                     <span>Get Free SEO Audit</span>
                     <ArrowRight className="h-4 w-4" />
@@ -281,7 +283,7 @@ export default function SeoExpertBangladeshPage() {
 
                   <a
                     href="#case-studies"
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 px-7 py-3.5 text-sm sm:text-base font-bold shadow-xs hover:-translate-y-0.5 transition-all duration-200"
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 px-7 py-3.5 text-sm sm:text-base font-bold shadow-xs hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <span>View Case Studies</span>
                     <ArrowRight className="h-4 w-4" />
@@ -306,7 +308,7 @@ export default function SeoExpertBangladeshPage() {
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="text-xl sm:text-2xl font-black text-[#84cc16] dark:text-[#a3e635]">
+                <span className="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400">
                   +211%
                 </span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
