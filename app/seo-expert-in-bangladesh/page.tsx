@@ -235,146 +235,101 @@ export default function SeoExpertBangladeshPage() {
 
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-              {/* Left Column: Headline & CTAs */}
+              {/* Left Column: Headline, Copy & CTAs */}
               <div className="lg:col-span-7">
                 {/* Eyebrow Badge */}
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-200/90 dark:border-indigo-900/60 bg-indigo-50/80 dark:bg-indigo-950/40 px-4 py-1.5 shadow-2xs backdrop-blur-xs">
-                  <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                  <span className="text-xs sm:text-[13px] font-bold text-indigo-900 dark:text-indigo-300">
-                    Best SEO Expert in Bangladesh · AIO, AEO &amp; GEO Specialist
-                  </span>
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime-500/30 bg-lime-500/10 dark:bg-lime-950/40 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-lime-700 dark:text-lime-400">
+                  <span className="h-2 w-2 rounded-full bg-lime-500 animate-pulse" />
+                  <span>TOP RATED SEARCH STRATEGIST · SCALEUP ADS AGENCY</span>
                 </div>
 
                 {/* Main H1 */}
-                <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.12] tracking-tight text-slate-900 dark:text-white mb-6">
-                  Best SEO Expert in Bangladesh for{" "}
-                  <span className="hero-gradient-text">Google Rankings</span> and{" "}
-                  <span className="hero-gradient-text">AI Search Visibility</span>
+                <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black uppercase tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-4">
+                  BEST SEO EXPERT IN BANGLADESH FOR{" "}
+                  <span className="text-[#84cc16] dark:text-[#a3e635]">
+                    GOOGLE RANKINGS AND AI SEARCH VISIBILITY
+                  </span>
                 </h1>
 
                 {/* Subtitle */}
-                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-xl text-justify [text-align-last:left]">
-                  Scale your organic inbound pipeline and dominate modern search engines with{" "}
-                  <strong className="font-bold text-slate-900 dark:text-white">Sayed Waqilul Hafiz (Wakil Hafiz)</strong>. Combining physics-grounded data forensics, deep technical crawl architecture, Core Web Vitals optimization, and generative AI search readiness (Google AI Overviews, ChatGPT, Perplexity).
+                <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-6">
+                  SEO · AEO · GEO · AI Search Specialist
                 </p>
 
+                {/* 3 High-Impact Introductory Paragraphs */}
+                <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-xl text-justify [text-align-last:left]">
+                  <p>
+                    I&apos;m Sayed Waqilul Hafiz, an SEO, AIO, AEO, GEO and AI Search specialist from Bangladesh helping businesses rank higher on Google, appear in ChatGPT answers, improve Google AI Overviews visibility, and turn websites into trusted search assets that generate real business growth.
+                  </p>
+                  <p>
+                    Your website shouldn&apos;t just exist online. It should attract qualified traffic, build authority, generate leads, increase sales, and appear wherever your customers are searching, including Google, Google Maps, ChatGPT, Google AI Overviews, Gemini, Copilot, Perplexity, Claude, Grok, featured snippets and voice search.
+                  </p>
+                  <p>
+                    If your website is not ranking, not generating enough organic traffic, not converting visitors, or not being found in AI search, the problem is usually not one single thing. It is the strategy behind your entire search presence.
+                  </p>
+                </div>
+
                 {/* CTAs Row */}
-                <div className="flex flex-wrap items-center gap-3 mb-10">
+                <div className="flex flex-wrap items-center gap-4 mb-6">
                   <a
-                    href="#free-audit"
-                    className="inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white px-6 py-3.5 text-sm sm:text-base font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                    href="#audit-form"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#84cc16] hover:bg-[#65a30d] text-slate-950 font-bold px-7 py-3.5 text-sm sm:text-base shadow-lg shadow-lime-500/20 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                   >
-                    <span>Claim Free SEO Audit</span>
+                    <span>Get Free SEO Audit</span>
                     <ArrowRight className="h-4 w-4" />
                   </a>
 
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 px-6 py-3.5 text-sm sm:text-base font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200"
-                  >
-                    <span>Work With Wakil</span>
-                  </Link>
-
                   <a
-                    href={person.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-emerald-300/80 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 px-5 py-3.5 text-sm sm:text-base font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200"
+                    href="#case-studies"
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 px-7 py-3.5 text-sm sm:text-base font-bold shadow-xs hover:-translate-y-0.5 transition-all duration-200"
                   >
-                    <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>WhatsApp Chat</span>
+                    <span>View Case Studies</span>
+                    <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
-
-                {/* Trust Proof Chips */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-100 dark:border-slate-800">
-                  <div className="flex flex-col">
-                    <span className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-                      100%
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                      White-Hat SEO
-                    </span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-lg sm:text-xl font-extrabold text-indigo-600 dark:text-indigo-400">
-                      +211%
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                      Organic Click Surge
-                    </span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-                      AEO · GEO
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                      AI Search Ready
-                    </span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-                      Dhaka, BD
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                      Global Delivery
-                    </span>
-                  </div>
-                </div>
               </div>
 
-              {/* Right Column: Profile Card */}
+              {/* Right Column: Free Audit Intake Form Card */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-sm rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xl shadow-slate-200/50 dark:shadow-none">
-                  {/* Photo with rounded framing */}
-                  <div className="relative aspect-[4/4.8] w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800 mb-5">
-                    <Image
-                      src={portraitPhoto}
-                      alt="Sayed Waqilul Hafiz — Best SEO Expert in Bangladesh"
-                      fill
-                      priority
-                      className="object-cover object-top"
-                      sizes="(max-width: 768px) 100vw, 400px"
-                    />
-                    <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700 shadow-xs">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>Accepting Projects</span>
-                    </div>
-                  </div>
-
-                  {/* Profile Meta */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
-                        Sayed Waqilul Hafiz
-                      </h3>
-                      <div className="flex items-center gap-1 text-amber-500">
-                        <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                          5.0 (Client Rated)
-                        </span>
-                      </div>
-                    </div>
-                    <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                      SEO Executive at ScaleUp Ads Agency · AI Search Strategist
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pt-1">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400" />
-                      <span>Mirpur-2, Dhaka, Bangladesh (Available Worldwide)</span>
-                    </p>
-                  </div>
-                </div>
+                <AuditForm />
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* ============================================================
-            SECTION 1: FREE SEO AUDIT LEAD MAGNET
-            ============================================================ */}
-        <section id="free-audit" className="py-16 sm:py-20 bg-slate-50/70 dark:bg-slate-900/40">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <AuditForm />
+            {/* Trust Proof Metrics Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-10 mt-8 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex flex-col">
+                <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                  100%
+                </span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  White-Hat SEO
+                </span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl sm:text-2xl font-black text-[#84cc16] dark:text-[#a3e635]">
+                  +211%
+                </span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  Organic Click Surge
+                </span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                  AEO · GEO
+                </span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  AI Search Ready
+                </span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                  Dhaka, BD
+                </span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  Global Delivery
+                </span>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -902,7 +857,7 @@ export default function SeoExpertBangladeshPage() {
         {/* ============================================================
             SECTION 12: WHAT BUSINESS OWNERS SAY (CLIENT FEEDBACK & PROOF)
             ============================================================ */}
-        <section className="py-16 sm:py-24 border-b border-slate-100 dark:border-slate-800">
+        <section id="case-studies" className="py-16 sm:py-24 border-b border-slate-100 dark:border-slate-800">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-14">
               <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
