@@ -26,6 +26,7 @@ import {
 import portraitPhoto from "@/public/images/sayed.jpg";
 import { person, caseStudiesList } from "@/lib/data";
 import { AuditForm } from "@/components/seo-expert/AuditForm";
+import { HeroCtaButtons } from "@/components/seo-expert/HeroCtaButtons";
 import { ServiceCards } from "@/components/seo-expert/ServiceCards";
 import { ComparisonTable } from "@/components/seo-expert/ComparisonTable";
 import { StrategyTimeline } from "@/components/seo-expert/StrategyTimeline";
@@ -271,24 +272,8 @@ export default function SeoExpertBangladeshPage() {
                   </p>
                 </div>
 
-                {/* CTAs Row */}
-                <div className="flex flex-wrap items-center gap-3.5 mb-6">
-                  <a
-                    href="#audit-form"
-                    className="inline-flex items-center gap-2 rounded-full bg-slate-950 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white font-bold px-7 py-3.5 text-sm sm:text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
-                  >
-                    <span>Get Free SEO Audit</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-
-                  <a
-                    href="#case-studies"
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 px-7 py-3.5 text-sm sm:text-base font-bold shadow-xs hover:-translate-y-0.5 transition-all duration-200"
-                  >
-                    <span>View Case Studies</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                </div>
+                {/* Interactive Hero CTAs Row */}
+                <HeroCtaButtons />
               </div>
 
               {/* Right Column: Free Audit Intake Form Card */}
