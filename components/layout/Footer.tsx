@@ -132,6 +132,9 @@ export function Footer() {
               <Link href="/tools" className="text-sm text-slate-600 hover:text-indigo-600 hover:translate-x-0.5 transition-all">
                 Free Tools
               </Link>
+              <Link href="/seo-expert-in-bangladesh" className="text-sm text-slate-600 hover:text-indigo-600 hover:translate-x-0.5 transition-all">
+                SEO Expert in Bangladesh
+              </Link>
               <Link href="/contact" className="text-sm text-slate-600 hover:text-indigo-600 hover:translate-x-0.5 transition-all">
                 Contact
               </Link>

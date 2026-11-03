@@ -148,6 +148,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/best-seo-expert-in-bangladesh",
+        destination: "/seo-expert-in-bangladesh",
+        permanent: true,
+      },
+      {
+        source: "/seo-expert-bangladesh",
+        destination: "/seo-expert-in-bangladesh",
+        permanent: true,
+      },
+      {
         source: "/privacy",
         destination: "/privacy-policy",
         permanent: true,
